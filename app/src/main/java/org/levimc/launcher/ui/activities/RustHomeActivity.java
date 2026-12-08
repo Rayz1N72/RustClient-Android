@@ -9,7 +9,6 @@ import android.view.View;
 import android.view.ViewTreeObserver;
 import android.widget.Toast;
 
-import org.json.JSONObject;
 import org.levimc.launcher.BuildConfig;
 import org.levimc.launcher.R;
 import org.levimc.launcher.core.auth.MsftAccountStore;
@@ -69,7 +68,6 @@ public class RustHomeActivity extends BaseActivity {
                 BuildConfig.VERSION_NAME, "1.0.0"));
         binding.heroVersion.setText(getString(R.string.version_prefix) + BuildConfig.VERSION_NAME);
         bindActions();
-        updateRustCoreStatus();
         showEulaIfNeeded();
     }
 
@@ -179,18 +177,6 @@ public class RustHomeActivity extends BaseActivity {
         binding.accountAction.setText(R.string.rust_home_manage);
     }
 
-    private void updateRustCoreStatus() {
-        if (!RustCore.INSTANCE.isAvailable()) {
-            binding.rustCoreStatus.setText(R.string.rust_home_core_unavailable);
-            binding.rustCoreDot.setAlpha(0.35f);
-            return;
-        }
-        List<RustCore.ModuleDef> modules = RustCore.INSTANCE.modules();
-        JSONObject config = RustCore.INSTANCE.config();
-        String profile = config == null ? "default" : config.optString("active_profile", "default");
-        binding.rustCoreStatus.setText(getString(R.string.rust_home_core_ready, modules.size(), profile));
-        binding.rustCoreDot.setAlpha(1f);
-    }
 
     private void ensureVersionManager() {
         if (versionManager != null) return;
