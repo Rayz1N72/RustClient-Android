@@ -92,10 +92,8 @@ public class RustHomeActivity extends BaseActivity {
         binding.launchButton.setOnClickListener(v -> launchMinecraft());
         binding.homeSettingsButton.setOnClickListener(v ->
                 startActivity(new Intent(this, SettingsActivity.class)));
-        binding.quickSettings.setOnClickListener(v ->
-                startActivity(new Intent(this, SettingsActivity.class)));
         binding.quickLanguage.setOnClickListener(v -> languageManager.showLanguageMenu(v));
-        binding.quickSupport.setOnClickListener(v -> openSupport());
+        binding.homeSupportButton.setOnClickListener(v -> openSupport());
         binding.homeModsButton.setOnClickListener(v ->
                 startActivity(new Intent(this, ModsFullscreenActivity.class)));
         binding.homeResourcePacksButton.setOnClickListener(v ->
@@ -137,7 +135,6 @@ public class RustHomeActivity extends BaseActivity {
 
     private void refreshMinecraftStatus() {
         MinecraftCompatibility.Result result = MinecraftCompatibility.evaluate(this);
-        binding.minecraftAbiValue.setText("arm64-v8a");
 
         switch (result.status) {
             case COMPATIBLE:
@@ -145,9 +142,7 @@ public class RustHomeActivity extends BaseActivity {
                 binding.minecraftStatusChip.setText(R.string.rust_home_compatible);
                 binding.minecraftStatusChip.setTextColor(getColor(R.color.primary_light));
                 binding.minecraftStatusTitle.setText(getString(R.string.rust_home_version, result.versionName));
-                binding.minecraftStatusDetail.setText(result.abiSupported
-                        ? getString(R.string.rust_home_auto) + " · arm64-v8a"
-                        : getString(R.string.rust_home_incompatible));
+                binding.minecraftStatusDetail.setText("");
                 binding.launchButton.setAlpha(1f);
                 break;
             case NOT_INSTALLED:
@@ -168,14 +163,6 @@ public class RustHomeActivity extends BaseActivity {
                 break;
         }
 
-        // Informational only: installation source never affects compatibility.
-        if ("com.android.vending".equals(result.installerSource)) {
-            binding.minecraftSourceValue.setText(R.string.rust_home_source_play);
-        } else if (!result.installerSource.isEmpty()) {
-            binding.minecraftSourceValue.setText(R.string.rust_home_source_apk);
-        } else {
-            binding.minecraftSourceValue.setText(R.string.rust_home_auto);
-        }
     }
 
     private void refreshAccount() {
@@ -183,7 +170,6 @@ public class RustHomeActivity extends BaseActivity {
         if (account == null) {
             binding.accountName.setText(R.string.rust_home_signed_out);
             binding.accountAction.setText(R.string.rust_home_sign_in);
-            binding.accountAvatar.setText("R");
             return;
         }
         String display = !TextUtils.isEmpty(account.xboxGamertag)
@@ -191,7 +177,6 @@ public class RustHomeActivity extends BaseActivity {
                 : (!TextUtils.isEmpty(account.minecraftUsername) ? account.minecraftUsername : account.msUserId);
         binding.accountName.setText(TextUtils.isEmpty(display) ? getString(R.string.rust_home_signed_out) : display);
         binding.accountAction.setText(R.string.rust_home_manage);
-        binding.accountAvatar.setText(TextUtils.isEmpty(display) ? "R" : display.substring(0, 1).toUpperCase());
     }
 
     private void updateRustCoreStatus() {

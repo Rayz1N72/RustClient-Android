@@ -1,176 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.5",
-  "summary": "Completed missing interface translations in 13 languages and corrected existing translation and formatting issues.",
+  "headline": "RUST CLIENT v1.8.11",
+  "summary": "Refreshed the home screen quick-access layout and Minecraft account presentation.",
   "sections": [
     {
-      "title": "v1.8.5 - Translation fixes",
+      "title": "v1.8.11 - Home screen updates",
       "items": [
         {
-          "text": "Added the missing interface strings across Arabic, Bangla, Spanish, French, Hindi, Indonesian, Japanese, Korean, Portuguese, Russian, Thai, Vietnamese, and Simplified Chinese."
+          "text": "Moved Support beside Settings and consolidated language, mods, and resource packs under QUICK ACCESS."
         },
         {
-          "text": "Corrected mistranslations, outdated Minecraft compatibility messages, grammar, and formatting placeholders across the supported locales."
+          "text": "Removed device architecture and detection-source details from the Minecraft status card."
         },
         {
-          "text": "Validated all locale resources against the English source and ran the Android debug build and unit tests."
-        }
-      ]
-    },
-    {
-      "title": "v1.8.4 - Light theme and Turkish localization",
-      "items": [
-        {
-          "text": "Removed the Personalization settings tab and theme toggle; the launcher now always uses the light theme."
-        },
-        {
-          "text": "Added missing Turkish translations for the RUST CLIENT home screen and the Minecraft compatibility dialog."
-        },
-        {
-          "text": "Localized labels and dialogs in the world editor, NBT editor, and mod runtime configuration UI."
-        },
-        {
-          "text": "Validated with the Android debug build and unit tests; physical-device testing was unavailable."
-        }
-      ]
-    },
-    {
-      "title": "v1.8.3 - Landscape gameplay",
-      "items": [
-        {
-          "text": "Minecraft gameplay now opens in landscape; the launcher and its screens remain portrait."
-        },
-        {
-          "text": "Removed the in-game portrait override so a version profile setting cannot switch Minecraft back to portrait."
-        },
-        {
-          "text": "Minecraft installation, licensing, and signature checks are unchanged."
-        },
-        {
-          "text": "This APK uses a new signing certificate; uninstall the previous RUST CLIENT before installing it."
-        }
-      ]
-    },
-    {
-      "title": "v1.8.2 - Launch and brand fixes",
-      "items": [
-        {
-          "text": "Restored the repository's known-good gxcore binary without the unavailable libdiscord_partner_sdk.so dependency, fixing native-library preparation for Minecraft launches."
-        },
-        {
-          "text": "Changed the default accent from emerald to violet and recolored the loading progress bar, button and terminal panel to the purple/black brand palette."
-        },
-        {
-          "text": "No Minecraft installation files or license/signature checks are bypassed; only the launcher-owned native helper binary was reverted to its last dependency-complete version."
-        }
-      ]
-    },
-    {
-      "title": "v1.8.1 - Home screen fixes",
-      "items": [
-        {
-          "text": "Fixed a full-screen layout issue where the generic camera-cutout padding helper could squeeze the RUST CLIENT home into a narrow column and leave unused black space."
-        },
-        {
-          "text": "Normal launcher starts and launcher restarts now return to the same single RUST CLIENT home screen."
-        },
-        {
-          "text": "Added direct home-screen cards for mod management/loading and resource-pack import/management."
-        }
-      ]
-    },
-    {
-      "title": "v1.8.0 - Rust core and portrait client",
-      "items": [
-        {
-          "text": "New Rust client core (rust-core) built for arm64-v8a and loaded through JNI: module registry, HUD runtime, profiles and JSON configuration."
-        },
-        {
-          "text": "Removed the Google Play installation-source requirement. Compatible APK installs now use exactly the same detection, launch and integration path as Play Store installs."
-        },
-        {
-          "text": "New portrait RUST CLIENT home screen with automatic Minecraft detection, account status and a single LAUNCH button."
-        },
-        {
-          "text": "Official RUST CLIENT artwork used for the app icon, adaptive icon, splash screen and home screen."
-        },
-        {
-          "text": "In-game round RUST CLIENT button with draggable position, purple ClickGUI with categories, search, module toggles and HUD settings, plus a profile manager."
-        },
-        {
-          "text": "Real-data HUD modules: FPS (native frame counter), CPS (real touch input). Ping and coordinates stay unavailable unless the game exposes a data source."
-        },
-        {
-          "text": "Release workflow now runs Rust format checks and tests, builds the JNI library, and only publishes a signed APK when the release keystore secrets are configured."
-        }
-      ]
-    },
-    {
-      "title": "Requirements",
-      "items": [
-        {
-          "text": "Android 9 (API 28) or newer on an arm64-v8a device."
-        },
-        {
-          "text": "Minecraft Bedrock Edition 1.21.80 or newer, installed from Google Play or a compatible APK. Both install types use the same code path."
-        },
-        {
-          "text": "A valid Microsoft/Xbox account and a legitimately purchased copy of Minecraft."
-        }
-      ]
-    },
-    {
-      "title": "Known issues",
-      "items": [
-        {
-          "text": "No physical device was available in the build environment, so Minecraft's landscape launch and gameplay have not been verified on a device."
-        },
-        {
-          "text": "Ping and coordinates HUD elements show -- until the game exposes a latency or position source; they never display fabricated values."
-        },
-        {
-          "text": "This release has a new signing certificate; uninstall the previous official release before installing it."
-        }
-      ]
-    },
-    {
-      "title": "v0.1.1 - RUST CLIENT",
-      "items": [
-        {
-          "text": "Added FPSUnlocker Inbuilt Module"
-        },
-        {
-          "text": "Mod configuration files are now edited as a tree: .json and .toml files at any depth below a mod's config folder (and its config.json or config.toml) can be viewed and edited, with titles, descriptions and error checks from a JSON Schema, and TOML comments are kept when saving."
-        },
-        {
-          "text": "Restored foreground service support to keep Minecraft running when switching apps.",
-          "url": "https://github.com/LiteLDev/LeviLauncher-Android/commit/10f4ff96464c245528cd7877259c50bfd2bc285e"
-        },
-        {
-          "text": "Added Thai, Korean, Bangla, and Modern Standard Arabic translations.",
-          "url": "https://github.com/LiteLDev/LeviLauncher-Android/commit/60f47e0d463f84c2d0b5a97d6d7f29bea9c7aa1a"
-        },
-        {
-          "text": "Added support for Minecraft 1.27.0.20 Beta.",
-          "url": "https://github.com/LiteLDev/LeviLauncher-Android/commit/05a22300c2b0ad4decb881a8fa409d008e81ab8d"
-        }
-      ]
-    },
-    {
-      "title": "v1.7.2 - Improvements",
-      "items": [
-        {
-          "text": "Added Android app category and game flags to identify LeviLauncher as a game.",
-          "url": "https://github.com/LiteLDev/LeviLauncher-Android/commit/971b6aa32c05fb4dfbad6e8c3971e7ef10b56973"
-        }
-      ]
-    },
-    {
-      "title": "v1.7.2 - Fixes",
-      "items": [
-        {
-          "text": "Fixed World Map screenshot and selection image exports generating empty PNG files. (#486)",
-          "url": "https://github.com/LiteLDev/LeviLauncher-Android/commit/da69feb0ab42de8e78b949fd2cbabf9244f55a6e"
+          "text": "Replaced the Xbox account initial with Minecraft artwork."
         }
       ]
     }

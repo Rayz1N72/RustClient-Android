@@ -41,7 +41,7 @@
     <string name="rust_home_mods_hint">Load or manage installed mods</string>
     <string name="rust_home_resource_packs_title">Resource packs</string>
     <string name="rust_home_resource_packs_hint">Import and manage packs</string>
-    <string name="rust_home_quick">QUICK ACCESS</string>
+    <string name="rust_home_quick">HIZLI ERİŞİM</string>
     <string name="rust_home_language">Language</string>
     <string name="rust_home_support">Support</string>
     <string name="rust_home_core_loading">Rust core starting…</string>

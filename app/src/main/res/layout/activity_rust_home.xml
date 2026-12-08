@@ -70,6 +70,17 @@
             </LinearLayout>
 
             <ImageButton
+                android:id="@+id/home_support_button"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_rust_icon"
+                android:contentDescription="@string/rust_home_support"
+                android:padding="11dp"
+                android:src="@drawable/ic_discord"
+                app:tint="@color/text_primary" />
+
+            <ImageButton
                 android:id="@+id/home_settings_button"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
@@ -205,64 +216,6 @@
                 android:layout_marginTop="20dp"
                 android:background="@color/divider" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
-                        android:text="@string/rust_home_architecture"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/minecraft_abi_value"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:fontFamily="@font/misans"
-                        android:text="arm64-v8a"
-                        android:textColor="@color/text_primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/misans"
-                        android:text="@string/rust_home_source_label"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/minecraft_source_value"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:fontFamily="@font/misans"
-                        android:text="@string/rust_home_auto"
-                        android:textColor="@color/text_primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </LinearLayout>
         </LinearLayout>
 
         <!-- Xbox account -->
@@ -279,17 +232,15 @@
             android:paddingEnd="12dp"
             android:paddingBottom="14dp">
 
-            <TextView
+            <ImageView
                 android:id="@+id/account_avatar"
                 android:layout_width="44dp"
                 android:layout_height="44dp"
                 android:background="@drawable/bg_rust_avatar"
-                android:fontFamily="@font/misans"
-                android:gravity="center"
-                android:text="R"
-                android:textColor="@color/on_primary"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:contentDescription="@string/rust_home_minecraft"
+                android:padding="4dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/minecraft_icon" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -352,116 +303,43 @@
             android:textStyle="bold" />
 
         <LinearLayout
+            android:id="@+id/quick_language"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="56dp"
             android:layout_marginTop="10dp"
-            android:baselineAligned="false"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:id="@+id/quick_settings"
+            android:background="@drawable/bg_rust_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp">
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/bg_rust_icon"
+                android:contentDescription="@null"
+                android:padding="9dp"
+                android:src="@drawable/ic_ui_globe"
+                app:tint="@color/primary_light" />
+            <TextView
                 android:layout_width="0dp"
-                android:layout_height="88dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_rust_quick"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:contentDescription="@null"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_settings"
-                    app:tint="@color/primary_light" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:fontFamily="@font/misans"
-                    android:text="@string/settings_title"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/quick_language"
-                android:layout_width="0dp"
-                android:layout_height="88dp"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_rust_quick"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:contentDescription="@null"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_ui_globe"
-                    app:tint="@color/primary_light" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:fontFamily="@font/misans"
-                    android:text="@string/rust_home_language"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/quick_support"
-                android:layout_width="0dp"
-                android:layout_height="88dp"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_rust_quick"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:contentDescription="@null"
-                    android:importantForAccessibility="no"
-                    android:src="@drawable/ic_discord"
-                    app:tint="@color/primary_light" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:fontFamily="@font/misans"
-                    android:text="@string/rust_home_support"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                android:fontFamily="@font/misans"
+                android:text="@string/rust_home_language"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_modmenu_chevron"
+                app:tint="@color/text_secondary" />
         </LinearLayout>
-
-        <!-- Direct mod and resource-pack actions -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:fontFamily="@font/misans"
-            android:letterSpacing="0.12"
-            android:text="@string/rust_home_content_tools"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp"
-            android:textStyle="bold" />
 
         <LinearLayout
             android:id="@+id/home_mods_button"
