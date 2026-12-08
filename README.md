@@ -33,7 +33,7 @@ Note: Use Rust Client only with a legitimately purchased copy of Minecraft Bedro
 DEVELOPMENT
 Requirements: Android Studio, JDK 21+, Android SDK (API 28+), and Android NDK and CMake if native code is built.
 
-git clone https://github.com/LiteLDev/LeviLauncher-Android.git
+git clone https://github.com/Rayz1N72/RustClient-Android
 cd LeviLauncher-Android
 ./gradlew assembleDebug
 
