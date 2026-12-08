@@ -1,7 +1,7 @@
-![Rust Client](https://raw.githubusercontent.com/Rayz1N72/images/main/e7fadff0-f31f-11f1-8b3a-d9c3ed939016.webp)
-
 RUST CLIENT
 An Android launcher and client for Minecraft Bedrock Edition
+
+![Rust Client](https://raw.githubusercontent.com/Rayz1N72/images/main/e7fadff0-f31f-11f1-8b3a-d9c3ed939016.webp)
 
 OVERVIEW
 Rust Client is an open-source launcher for Minecraft Bedrock Edition on Android. It lets you manage multiple game versions, load native mods, and organize your worlds and resource packs.
