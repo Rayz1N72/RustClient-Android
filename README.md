@@ -1,10 +1,6 @@
 RUST CLIENT
 An Android launcher and client for Minecraft Bedrock Edition
 
-Releases: https://github.com/LiteLDev/LeviLauncher-Android/releases
-Documentation: https://levimc.org/LeviLauncher/?platform=android
-Mod development: https://levimc.org/tutorials/develop/first-android-mod/
-
 OVERVIEW
 Rust Client is an open-source launcher for Minecraft Bedrock Edition on Android. It lets you manage multiple game versions, load native mods, and organize your worlds and resource packs.
 
