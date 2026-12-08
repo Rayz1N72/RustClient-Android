@@ -46,7 +46,6 @@ import org.levimc.launcher.preloader.PreloaderSignatureRulesManager;
 import org.levimc.launcher.settings.FeatureSettings;
 import org.levimc.launcher.ui.animation.DynamicAnim;
 import org.levimc.launcher.ui.dialogs.CustomAlertDialog;
-import org.levimc.launcher.ui.dialogs.LogcatOverlayManager;
 import org.levimc.launcher.ui.dialogs.SimpleTextWatcher;
 import org.levimc.launcher.ui.packages.SettingsCard;
 import org.levimc.launcher.ui.widget.SegmentedControl;
@@ -473,16 +472,6 @@ public class SettingsActivity extends BaseActivity {
                 })
                 .setNegativeButton(getString(R.string.cancel), null)
                 .show());
-
-        SwitchMaterial switchLogcat = findViewById(R.id.switch_logcat);
-        switchLogcat.setChecked(fs.isLogcatOverlayEnabled());
-        switchLogcat.setOnCheckedChangeListener((btn, checked) -> {
-            fs.setLogcatOverlayEnabled(checked);
-            try {
-                LogcatOverlayManager mgr = LogcatOverlayManager.getInstance();
-                if (mgr != null) mgr.refreshVisibility();
-            } catch (Throwable ignored) {}
-        });
 
         SwitchMaterial switchForegroundService = findViewById(R.id.switch_foreground_service);
         switchForegroundService.setChecked(fs.isForegroundServiceEnabled());

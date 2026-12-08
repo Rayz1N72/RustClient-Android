@@ -93,22 +93,6 @@
 
                             <TextView
                                 style="@style/settings_RowTitle"
-                                android:text="@string/show_logcat_overlay" />
-                        </LinearLayout>
-                        <com.google.android.material.switchmaterial.SwitchMaterial
-                            android:id="@+id/switch_logcat"
-                            style="@style/settings_Switch" />
-                    </LinearLayout>
-                    <View
-                        style="@style/settings_Divider" />
-                    <LinearLayout
-                        style="@style/settings_Row">
-
-                        <LinearLayout
-                            style="@style/settings_RowText">
-
-                            <TextView
-                                style="@style/settings_RowTitle"
                                 android:text="@string/foreground_service" />
                             <TextView
                                 style="@style/settings_RowDesc"

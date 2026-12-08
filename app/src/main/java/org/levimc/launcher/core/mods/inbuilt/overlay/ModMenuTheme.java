@@ -69,10 +69,8 @@ final class ModMenuTheme {
     ModMenuTheme(Context context) {
         this.context = context;
         ModMenuPreferences prefs = new ModMenuPreferences(context);
-        int night = (prefs.mode() == 0 ? android.content.res.Resources.getSystem().getConfiguration()
-                : context.getResources().getConfiguration()).uiMode & Configuration.UI_MODE_NIGHT_MASK;
-        dark = prefs.mode() == 1 || prefs.mode() == 0 && night == Configuration.UI_MODE_NIGHT_YES;
-        int index = prefs.palette();
+        dark = true;
+        int index = 0;
         int[] palette = colors(index, dark);
         surface = palette[0];
         sidebar = palette[1];
@@ -82,7 +80,7 @@ final class ModMenuTheme {
         outline = palette[4];
         text = palette[5];
         secondary = palette[6];
-        int seed = prefs.accentSource() == 1 ? prefs.customAccent() : palette[7];
+        int seed = 0xFFA78BFA;
         primary = readable(seed, Color.WHITE, 4.5, Color.BLACK);
         accent = readable(seed, raised, 3.0, dark ? Color.WHITE : Color.BLACK);
         radius = prefs.radius();
@@ -93,10 +91,7 @@ final class ModMenuTheme {
         if (source instanceof MenuContext) return source;
         ModMenuPreferences prefs = new ModMenuPreferences(source);
         Configuration config = new Configuration(source.getResources().getConfiguration());
-        int night = prefs.mode() == 0
-                ? android.content.res.Resources.getSystem().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK
-                : prefs.mode() == 1 ? Configuration.UI_MODE_NIGHT_YES : Configuration.UI_MODE_NIGHT_NO;
-        config.uiMode = (config.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | night;
+        config.uiMode = (config.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | Configuration.UI_MODE_NIGHT_YES;
         config.fontScale *= prefs.textScale() / 100f;
         return new MenuContext(source, config, prefs.textScale());
     }
