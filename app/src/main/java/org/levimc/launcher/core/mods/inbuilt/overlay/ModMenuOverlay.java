@@ -191,6 +191,11 @@ public class ModMenuOverlay {
         this.windowManager = (WindowManager) activity.getSystemService(Activity.WINDOW_SERVICE);
         this.notificationManager = new ModNotificationManager(activity);
     }
+
+    private String menuString(int resourceId, Object... formatArgs) {
+        Context stringsContext = menuContext != null ? menuContext : ModMenuTheme.wrap(activity);
+        return stringsContext.getString(resourceId, formatArgs);
+    }
     
     public void setCallback(ModMenuCallback callback) {
         this.callback = callback;
@@ -453,12 +458,12 @@ public class ModMenuOverlay {
         modMenuButtonOpacityText = overlayView.findViewById(R.id.text_mod_menu_button_opacity);
         int currentButtonOpacity = modManager.getModMenuButtonOpacity();
         modMenuButtonOpacitySeekBar.setProgress(currentButtonOpacity);
-        modMenuButtonOpacityText.setText(activity.getString(R.string.mod_menu_percent_value, currentButtonOpacity));
+        modMenuButtonOpacityText.setText(menuString(R.string.mod_menu_percent_value, currentButtonOpacity));
         modMenuButtonOpacitySeekBar.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(android.widget.SeekBar seekBar, int progress, boolean fromUser) {
                 if (fromUser) {
-                    modMenuButtonOpacityText.setText(activity.getString(R.string.mod_menu_percent_value, progress));
+                    modMenuButtonOpacityText.setText(menuString(R.string.mod_menu_percent_value, progress));
                     modManager.setModMenuButtonOpacity(progress);
                     if (callback != null) {
                         callback.onButtonOpacityChanged(progress);
@@ -550,7 +555,7 @@ public class ModMenuOverlay {
         if (keyCode == KeyEvent.KEYCODE_UNKNOWN) {
             modMenuKeybindValue.setText(R.string.mod_menu_keybind_unbound);
             TextView footer = overlayView.findViewById(R.id.menu_sidebar_footer);
-            if (footer != null) footer.setText(activity.getString(R.string.mw_shortcut_hint, modMenuKeybindValue.getText()));
+            if (footer != null) footer.setText(menuString(R.string.mw_shortcut_hint, modMenuKeybindValue.getText()));
             return;
         }
         String keyLabel = KeyEvent.keyCodeToString(keyCode);
@@ -559,12 +564,12 @@ public class ModMenuOverlay {
         }
         modMenuKeybindValue.setText(keyLabel == null ? "" : keyLabel.replace('_', ' '));
         TextView footer = overlayView.findViewById(R.id.menu_sidebar_footer);
-        if (footer != null) footer.setText(activity.getString(R.string.mw_shortcut_hint, modMenuKeybindValue.getText()));
+        if (footer != null) footer.setText(menuString(R.string.mw_shortcut_hint, modMenuKeybindValue.getText()));
     }
 
     private void showModMenuKeybindDialog() {
         ModMenuDialogs.keybind(overlayView.findViewById(R.id.setting_mod_menu_keybind),
-                activity.getString(R.string.mod_menu_keybind), InbuiltModManager.getInstance(activity).getModMenuKeybind(),
+                menuString(R.string.mod_menu_keybind), InbuiltModManager.getInstance(activity).getModMenuKeybind(),
                 KeyEvent.KEYCODE_M, key -> {
                     InbuiltModManager.getInstance(activity).setModMenuKeybind(key);
                     updateModMenuKeybindValue();
@@ -921,9 +926,9 @@ public class ModMenuOverlay {
     private void updateHudButtonSizeText(int size) {
         if (hudButtonSizeText == null) return;
         if (size <= 0) {
-            hudButtonSizeText.setText(activity.getString(R.string.overlay_button_size));
+            hudButtonSizeText.setText(menuString(R.string.overlay_button_size));
         } else {
-            hudButtonSizeText.setText(activity.getString(R.string.overlay_button_size_value, size));
+            hudButtonSizeText.setText(menuString(R.string.overlay_button_size_value, size));
         }
     }
 
@@ -936,8 +941,8 @@ public class ModMenuOverlay {
     private void showCompactFilterMenu(View anchor) {
         ModuleFilter[] filters = ModuleFilter.values();
         String[] labels = new String[filters.length];
-        for (int i = 0; i < filters.length; i++) labels[i] = activity.getString(getFilterLabelRes(filters[i]));
-        ModMenuDialogs.choices(anchor, activity.getString(R.string.mod_menu_modules), labels,
+        for (int i = 0; i < filters.length; i++) labels[i] = menuString(getFilterLabelRes(filters[i]));
+        ModMenuDialogs.choices(anchor, menuString(R.string.mod_menu_modules), labels,
                 activeFilter.ordinal(), null, index -> setModuleFilter(filters[index]));
     }
 
@@ -1116,7 +1121,7 @@ public class ModMenuOverlay {
     }
 
     private void updateModuleCount() {
-        String value = activity.getString(
+        String value = menuString(
             R.string.mod_menu_module_count,
             filteredMods.size(),
             allMods.size());

@@ -21,6 +21,9 @@ import android.widget.TextView;
 import androidx.appcompat.view.ContextThemeWrapper;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import org.levimc.launcher.R;
+import org.levimc.launcher.util.LanguageManager;
+
+import java.util.Locale;
 
 final class ModMenuTheme {
     static final String[] PRESETS = {"Graphite", "Midnight", "Ocean", "Forest", "Amethyst", "Rose", "Ember", "Sandstone", "Monokai"};
@@ -92,6 +95,9 @@ final class ModMenuTheme {
         ModMenuPreferences prefs = new ModMenuPreferences(source);
         Configuration config = new Configuration(source.getResources().getConfiguration());
         config.uiMode = (config.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | Configuration.UI_MODE_NIGHT_YES;
+        Locale locale = Locale.forLanguageTag(LanguageManager.getSavedLanguage(source));
+        config.setLocale(locale);
+        config.setLayoutDirection(locale);
         config.fontScale *= prefs.textScale() / 100f;
         return new MenuContext(source, config, prefs.textScale());
     }
