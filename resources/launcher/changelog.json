@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v0.1.0",
+  "headline": "RUST CLIENT v0.1.1",
   "summary": "RUST CLIENT Android rebrand with the purple dark theme, preserved Minecraft Bedrock launcher flows, and updated GitHub APK release naming.",
   "sections": [
     {
-      "title": "v0.1.0 - RUST CLIENT",
+      "title": "v0.1.1 - RUST CLIENT",
       "items": [
         {
           "text": "Added FPSUnlocker Inbuilt Module"
