@@ -1,8 +1,25 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.2",
-  "summary": "Fixed native-library preparation so Minecraft can launch, and aligned the default loading-screen accent with the purple brand palette.",
+  "headline": "RUST CLIENT v1.8.3",
+  "summary": "Minecraft now opens in landscape orientation while the launcher remains in portrait.",
   "sections": [
+    {
+      "title": "v1.8.3 - Landscape gameplay",
+      "items": [
+        {
+          "text": "Minecraft gameplay now opens in landscape; the launcher and its screens remain portrait."
+        },
+        {
+          "text": "Removed the in-game portrait override so a version profile setting cannot switch Minecraft back to portrait."
+        },
+        {
+          "text": "Minecraft installation, licensing, and signature checks are unchanged."
+        },
+        {
+          "text": "This APK uses a new signing certificate; uninstall the previous RUST CLIENT before installing it."
+        }
+      ]
+    },
     {
       "title": "v1.8.2 - Launch and brand fixes",
       "items": [
@@ -75,13 +92,13 @@
       "title": "Known issues",
       "items": [
         {
-          "text": "No physical device was available in the build environment, so in-game button placement, ClickGUI touch handling and portrait layouts were compiled and reviewed but not device-verified."
+          "text": "No physical device was available in the build environment, so Minecraft's landscape launch and gameplay have not been verified on a device."
         },
         {
           "text": "Ping and coordinates HUD elements show -- until the game exposes a latency or position source; they never display fabricated values."
         },
         {
-          "text": "This release is signed with a newly generated RUST CLIENT release key. Installing it over a build signed by a different key requires uninstalling the old build first."
+          "text": "This release has a new signing certificate; uninstall the previous official release before installing it."
         }
       ]
     },
