@@ -106,12 +106,13 @@ public class MainActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Intent incoming = getIntent();
-        boolean plainLaunch = incoming != null
-                && Intent.ACTION_MAIN.equals(incoming.getAction())
-                && incoming.getData() == null
-                && incoming.getExtras() == null;
-        if (plainLaunch) {
-            // The portrait RUST CLIENT home is the launcher entry point.
+        boolean instanceShortcut = incoming != null
+                && InstanceShortcutManager.ACTION_LAUNCH_INSTANCE.equals(incoming.getAction());
+        boolean incomingMinecraftContent = incoming != null
+                && Intent.ACTION_VIEW.equals(incoming.getAction())
+                && (incoming.getData() != null || incoming.hasExtra("MINECRAFT_URI"));
+        if (!instanceShortcut && !incomingMinecraftContent) {
+            // Always route normal/legacy launcher starts to the single RUST CLIENT home.
             startActivity(new Intent(this, RustHomeActivity.class));
             finish();
             return;

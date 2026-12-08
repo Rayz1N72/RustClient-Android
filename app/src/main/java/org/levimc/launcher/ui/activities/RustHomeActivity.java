@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.widget.Toast;
 
 import org.json.JSONObject;
@@ -23,6 +24,9 @@ import org.levimc.launcher.ui.dialogs.PlayStoreValidationDialog;
 import org.levimc.launcher.util.LanguageManager;
 
 import java.util.List;
+
+import static org.levimc.launcher.core.minecraft.MinecraftProcessRestarterKt.ACTION_MAIN_ACTIVITY_FIRST_DRAWN;
+import static org.levimc.launcher.core.minecraft.MinecraftProcessRestarterKt.EXTRA_CLOSE_RESTART_ACTIVITY_ON_FIRST_DRAW;
 
 /**
  * RUST CLIENT portrait home screen.
@@ -46,12 +50,19 @@ public class RustHomeActivity extends BaseActivity {
         return true;
     }
 
+    /** Do not let generic cutout padding shrink this full-screen page to a narrow column. */
+    @Override
+    protected boolean avoidsCutoutWithoutShell() {
+        return false;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         RustCore.INSTANCE.initialize(this);
         binding = ActivityRustHomeBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        closeLauncherRestartAfterFirstDraw();
         minecraftLauncher = new MinecraftLauncher(this);
         languageManager = new LanguageManager(this);
         binding.footerVersion.setText(getString(R.string.rust_home_version_footer,
@@ -60,6 +71,13 @@ public class RustHomeActivity extends BaseActivity {
         bindActions();
         updateRustCoreStatus();
         showEulaIfNeeded();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        closeLauncherRestartAfterFirstDraw();
     }
 
     @Override
@@ -78,6 +96,10 @@ public class RustHomeActivity extends BaseActivity {
                 startActivity(new Intent(this, SettingsActivity.class)));
         binding.quickLanguage.setOnClickListener(v -> languageManager.showLanguageMenu(v));
         binding.quickSupport.setOnClickListener(v -> openSupport());
+        binding.homeModsButton.setOnClickListener(v ->
+                startActivity(new Intent(this, ModsFullscreenActivity.class)));
+        binding.homeResourcePacksButton.setOnClickListener(v ->
+                startActivity(new Intent(this, ContentManagementActivity.class)));
         binding.accountCard.setOnClickListener(v ->
                 startActivity(new Intent(this, AccountsActivity.class)));
         binding.accountAction.setOnClickListener(v ->
@@ -90,6 +112,27 @@ public class RustHomeActivity extends BaseActivity {
         } catch (Exception e) {
             Toast.makeText(this, R.string.error_no_browser, Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void closeLauncherRestartAfterFirstDraw() {
+        Intent incoming = getIntent();
+        if (incoming == null || !incoming.getBooleanExtra(EXTRA_CLOSE_RESTART_ACTIVITY_ON_FIRST_DRAW, false)) return;
+        incoming.removeExtra(EXTRA_CLOSE_RESTART_ACTIVITY_ON_FIRST_DRAW);
+        setIntent(incoming);
+        View root = binding.getRoot();
+        root.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+            @Override
+            public boolean onPreDraw() {
+                if (root.getViewTreeObserver().isAlive()) {
+                    root.getViewTreeObserver().removeOnPreDrawListener(this);
+                }
+                root.post(() -> {
+                    hideSystemUI();
+                    sendBroadcast(new Intent(ACTION_MAIN_ACTIVITY_FIRST_DRAWN).setPackage(getPackageName()));
+                });
+                return true;
+            }
+        });
     }
 
     private void refreshMinecraftStatus() {

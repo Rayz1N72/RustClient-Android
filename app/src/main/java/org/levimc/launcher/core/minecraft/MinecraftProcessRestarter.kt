@@ -29,6 +29,7 @@ import androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED
 import org.levimc.launcher.R
 import org.levimc.launcher.ui.activities.BaseActivity
 import org.levimc.launcher.ui.activities.MainActivity
+import org.levimc.launcher.ui.activities.RustHomeActivity
 import org.levimc.launcher.util.PersonalizationManager
 import kotlin.system.exitProcess
 
@@ -140,7 +141,7 @@ class LauncherRestartActivity : BaseActivity() {
             mainHandler.postDelayed({ hideSystemUI() }, 360L)
             mainHandler.postDelayed({
                 hideSystemUI()
-                startActivity(Intent(this, MainActivity::class.java).apply {
+                startActivity(Intent(this, RustHomeActivity::class.java).apply {
                     addFlags(
                         Intent.FLAG_ACTIVITY_NEW_TASK or
                             Intent.FLAG_ACTIVITY_NO_ANIMATION

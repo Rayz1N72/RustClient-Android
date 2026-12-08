@@ -1141,4 +1141,9 @@
     <string name="bg_media_blur_unavailable">Android 12+</string>
     <string name="screenshot_saved">Ekran görüntüsü kaydedildi</string>
     <string name="backup_select_downloads">Yedekleri İndirilenler/RUST CLIENT/Yedekler konumuna kaydetmek için İndirilenler klasörünü seçin.</string>
+    <string name="rust_home_content_tools">İÇERİK VE MODLAR</string>
+    <string name="rust_home_mods_title">Modlar</string>
+    <string name="rust_home_mods_hint">Modları yükle veya yönet</string>
+    <string name="rust_home_resource_packs_title">Kaynak paketleri</string>
+    <string name="rust_home_resource_packs_hint">Paketleri içe aktar ve yönet</string>
 </resources>

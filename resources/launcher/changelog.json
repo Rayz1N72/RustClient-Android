@@ -1,8 +1,22 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.0",
-  "summary": "Portrait RUST CLIENT launcher with a real Rust client core (JNI), automatic Minecraft detection without a Play Store requirement, an in-game round button, ClickGUI, HUD and profile system.",
+  "headline": "RUST CLIENT v1.8.1",
+  "summary": "Fixed the portrait home screen width, standardized normal launcher routing, and added direct mod and resource-pack management shortcuts.",
   "sections": [
+    {
+      "title": "v1.8.1 - Home screen fixes",
+      "items": [
+        {
+          "text": "Fixed a full-screen layout issue where the generic camera-cutout padding helper could squeeze the RUST CLIENT home into a narrow column and leave unused black space."
+        },
+        {
+          "text": "Normal launcher starts and launcher restarts now return to the same single RUST CLIENT home screen."
+        },
+        {
+          "text": "Added direct home-screen cards for mod management/loading and resource-pack import/management."
+        }
+      ]
+    },
     {
       "title": "v1.8.0 - Rust core and portrait client",
       "items": [
