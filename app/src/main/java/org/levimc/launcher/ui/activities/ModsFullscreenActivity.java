@@ -21,7 +21,6 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.SimpleItemAnimator;
-import androidx.core.app.ActivityOptionsCompat;
 import org.levimc.launcher.R;
 import org.levimc.launcher.core.mods.FileHandler;
 import org.levimc.launcher.core.mods.Mod;
@@ -74,8 +73,6 @@ public class ModsFullscreenActivity extends BaseActivity {
     private final List<Mod> allMods = new ArrayList<>();
     private Map<String, InstalledFragment.Model.Row> pkgRowsByFolder = Collections.emptyMap();
     private static final int TAB_ALL = 0;
-    private static final int TAB_NORMAL = 1;
-    private static final int TAB_LEVIMC = 2;
     private static final int SORT_NONE = 0;
     private static final int SORT_ASC = 1;
     private static final int SORT_DESC = 2;
@@ -104,7 +101,6 @@ public class ModsFullscreenActivity extends BaseActivity {
         setupViews();
         setupRecyclerView();
         if (savedInstanceState != null) {
-            filterTabs.setSelectedIndex(bounded(savedInstanceState.getInt("mods_source", TAB_ALL)), false);
             searchInput.setText(savedInstanceState.getString("mods_query", ""));
         }
         setupViewModel();
@@ -129,7 +125,6 @@ public class ModsFullscreenActivity extends BaseActivity {
         MaterialButton addModButton = findViewById(R.id.add_mod_fullscreen_button);
         UiKit.applyPrimary(addModButton);
         addModButton.setOnClickListener(v -> startFilePicker());
-        findViewById(R.id.mods_get_button).setOnClickListener(this::showGetModsMenu);
         subtitle = findViewById(R.id.mods_subtitle);
         countLabel = findViewById(R.id.mods_count);
         progress = findViewById(R.id.mods_progress);
@@ -154,8 +149,7 @@ public class ModsFullscreenActivity extends BaseActivity {
         filtersButton.setOnClickListener(this::showFilters);
         filterTabs = findViewById(R.id.mods_filter_tabs);
         filterTabs.setEqualWidth(false);
-        filterTabs.setItems(getString(R.string.mods_filter_all), getString(R.string.mods_filter_normal),
-                getString(R.string.pkg_title_mods));
+        filterTabs.setItems(getString(R.string.mods_filter_all));
         filterTabs.setSelectedIndex(TAB_ALL, false);
         filterTabs.setOnSegmentSelectedListener(i -> applyFilters());
         sortButton = findViewById(R.id.mods_sort_button);
@@ -171,20 +165,6 @@ public class ModsFullscreenActivity extends BaseActivity {
         });
         View root = findViewById(android.R.id.content);
         if (root != null) new PersonalizationManager(this).applyAccentToView(root, this);
-    }
-
-    /** "Get mods": the Marketplace (package browser) or the external mod catalog. */
-    private void showGetModsMenu(View anchor) {
-        new LauncherPopup(anchor)
-                .section(getString(R.string.mods_get_mods))
-                .action(1, getString(R.string.pkg_title_mods), R.drawable.ic_pkg_package)
-                .action(2, getString(R.string.external_mods), R.drawable.ic_ui_cloud_download)
-                .onSelect(id -> {
-                    Intent intent = id == 1
-                            ? org.levimc.launcher.ui.packages.PackagesActivity.intent(this, VersionManager.get(this).getSelectedVersion(), null)
-                            : new Intent(this, ExternalModsActivity.class);
-                    startActivity(intent, ActivityOptionsCompat.makeCustomAnimation(this, R.anim.fade_in, R.anim.fade_out).toBundle());
-                }).show();
     }
 
     private void updateSortHeader() {
@@ -237,25 +217,16 @@ public class ModsFullscreenActivity extends BaseActivity {
         super.onSaveInstanceState(outState);
         outState.putInt("mods_sort", sortMode);
         outState.putInt("mods_status", statusFilter);
-        outState.putInt("mods_source", filterTabs.getSelectedIndex());
         outState.putString("mods_query", searchInput.getText().toString());
     }
 
-    /** A mod folder a LeviMC (lip) package owns. */
-    private boolean isLeviMcMod(Mod mod) {
-        return pkgRowsByFolder.containsKey(InstalledFragment.Model.folderKey(mod.getId()));
-    }
-
-    /** Shows the mods matching the search, the "only enabled" box and the source tab, in the chosen order. */
+    /** Shows every mod matching the search and status controls, in the chosen order. */
     private void applyFilters() {
         if (modsAdapter == null || filterTabs == null) return;
         String query = searchInput.getText().toString().trim().toLowerCase(Locale.ROOT);
-        int tab = filterTabs.getSelectedIndex();
         List<Mod> shown = new ArrayList<>();
         int categoryCount = 0;
         for (Mod mod : allMods) {
-            if (tab == TAB_NORMAL && isLeviMcMod(mod)) continue;
-            if (tab == TAB_LEVIMC && !isLeviMcMod(mod)) continue;
             categoryCount++;
             if (statusFilter == STATUS_ENABLED && !mod.isEnabled()) continue;
             if (statusFilter == STATUS_DISABLED && mod.isEnabled()) continue;
@@ -266,7 +237,7 @@ public class ModsFullscreenActivity extends BaseActivity {
             Comparator<Mod> byName = Comparator.comparing(m -> lower(m.getDisplayName()));
             shown.sort(sortMode == SORT_ASC ? byName : byName.reversed());
         }
-        boolean filtered = !query.isEmpty() || statusFilter != STATUS_ALL || tab != TAB_ALL || sortMode != SORT_NONE;
+        boolean filtered = !query.isEmpty() || statusFilter != STATUS_ALL || sortMode != SORT_NONE;
         modsAdapter.setReorderEnabled(!filtered && !loading);
         modsAdapter.updateMods(shown);
         countLabel.setText(getResources().getQuantityString(R.plurals.mods_visible_count, shown.size(), shown.size()));
@@ -280,10 +251,8 @@ public class ModsFullscreenActivity extends BaseActivity {
         int title = R.string.mods_empty_filtered;
         int help = R.string.mods_empty_filter_help;
         if (categoryCount == 0) {
-            title = tab == TAB_LEVIMC ? R.string.mods_empty_levimc
-                    : tab == TAB_NORMAL ? R.string.mods_empty_normal : R.string.mods_empty;
-            help = tab == TAB_LEVIMC ? R.string.mods_empty_levimc_help
-                    : tab == TAB_NORMAL ? R.string.mods_empty_normal_help : R.string.mods_empty_help;
+            title = R.string.mods_empty;
+            help = R.string.mods_empty_help;
         }
         emptyTitle.setText(loading ? R.string.mods_loading : title);
         emptyText.setText(loading ? "" : getString(help));
@@ -465,9 +434,6 @@ public class ModsFullscreenActivity extends BaseActivity {
             if (request == pkgRequest && modsAdapter != null && !isFinishing() && !isDestroyed()) {
                 pkgRowsByFolder = InstalledFragment.Model.byFolder(rows);
                 modsAdapter.setPkgRows(pkgRowsByFolder);
-                if (filterTabs != null && filterTabs.getSelectedIndex() != TAB_ALL) {
-                    applyFilters();
-                }
             }
         });
     }

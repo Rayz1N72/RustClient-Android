@@ -264,7 +264,7 @@
     <string name="mods_ingame_menu_short">Menu en jeu</string>
     <string name="mods_search_hint">Rechercher des mods ou des auteurs</string>
     <string name="mods_loading">Chargement des mods…</string>
-    <string name="mods_empty_help">Ajoutez un mod depuis votre appareil ou parcourez Obtenir des mods.</string>
+    <string name="mods_empty_help">Importez un mod depuis votre appareil pour commencer.</string>
     <string name="mods_empty_filter_help">Essayez une autre recherche ou effacez les filtres.</string>
     <string name="mods_enable_mod">Activer %1$s</string>
     <plurals name="mods_visible_count">
@@ -406,7 +406,7 @@
     <string name="catalog_cf_sort_name">Nom</string>
     <string name="catalog_retry">Réessayer</string>
     <string name="mods_ingame_menu">Menu de mods en jeu</string>
-    <string name="mods_filter_all">Tout</string>
+    <string name="mods_filter_all">Mods</string>
     <string name="mods_col_name">Nom</string>
     <string name="mods_col_version">Version</string>
     <string name="mods_refresh">Actualiser</string>

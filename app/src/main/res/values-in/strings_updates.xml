@@ -263,7 +263,7 @@
     <string name="mods_ingame_menu_short">Menu dalam game</string>
     <string name="mods_search_hint">Cari mod atau pembuat</string>
     <string name="mods_loading">Memuat mod…</string>
-    <string name="mods_empty_help">Tambahkan mod dari perangkat atau jelajahi Dapatkan mod.</string>
+    <string name="mods_empty_help">Impor mod dari perangkat Anda untuk memulai.</string>
     <string name="mods_empty_filter_help">Coba pencarian lain atau hapus filter.</string>
     <string name="mods_enable_mod">Aktifkan %1$s</string>
     <plurals name="mods_visible_count">
@@ -404,7 +404,7 @@
     <string name="catalog_cf_sort_name">Nama</string>
     <string name="catalog_retry">Coba lagi</string>
     <string name="mods_ingame_menu">Menu mod dalam game</string>
-    <string name="mods_filter_all">Semua</string>
+    <string name="mods_filter_all">Mod</string>
     <string name="mods_col_name">Nama</string>
     <string name="mods_col_version">Versi</string>
     <string name="mods_refresh">Segarkan</string>

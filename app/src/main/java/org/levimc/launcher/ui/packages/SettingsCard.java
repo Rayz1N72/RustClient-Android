@@ -47,13 +47,13 @@ public final class SettingsCard {
     private final TextView cacheSizeView;
     private final Button cacheCleanButton;
     private final TaskProgressView cacheProgress;
-    private final SwitchMaterial mirrorSwitch;
-    private final Spinner proxyPreset;
-    private final EditText proxyInput;
-    private final Button proxySave;
-    private final Button proxyReset;
-    private final TextView proxySourceView;
-    private final TextView proxyErrorView;
+    private SwitchMaterial mirrorSwitch;
+    private Spinner proxyPreset;
+    private EditText proxyInput;
+    private Button proxySave;
+    private Button proxyReset;
+    private TextView proxySourceView;
+    private TextView proxyErrorView;
     private final SwitchMaterial scriptsSwitch;
     private final TextView catalogAgeView;
     private final Button catalogRefresh;
@@ -72,21 +72,12 @@ public final class SettingsCard {
         cacheSizeView = root.findViewById(R.id.pkg_settings_cache_size);
         cacheCleanButton = root.findViewById(R.id.pkg_settings_cache_clean);
         cacheProgress = root.findViewById(R.id.pkg_settings_cache_progress);
-        mirrorSwitch = root.findViewById(R.id.pkg_settings_mirror_switch);
-        proxyPreset = root.findViewById(R.id.pkg_settings_proxy_preset);
-        proxyInput = root.findViewById(R.id.pkg_settings_proxy_input);
-        proxySave = root.findViewById(R.id.pkg_settings_proxy_save);
-        proxyReset = root.findViewById(R.id.pkg_settings_proxy_reset);
-        proxySourceView = root.findViewById(R.id.pkg_settings_proxy_source);
-        proxyErrorView = root.findViewById(R.id.pkg_settings_proxy_error);
         scriptsSwitch = root.findViewById(R.id.pkg_settings_scripts_switch);
         catalogAgeView = root.findViewById(R.id.pkg_settings_catalog_age);
         catalogRefresh = root.findViewById(R.id.pkg_settings_catalog_refresh);
 
         applyAccent();
         setupCache();
-        setupMirror();
-        setupProxy();
         setupScripts();
         catalogRefresh.setOnClickListener(v -> refreshCatalog());
     }
@@ -97,7 +88,6 @@ public final class SettingsCard {
         }
         attachCacheClean();
         loadCacheSize();
-        loadProxy(false);
         loadCatalogAge();
         renderButtons();
     }
@@ -110,14 +100,8 @@ public final class SettingsCard {
     }
 
     public void applyAccent() {
-        int accent = PkgUi.accent(activity);
-        // Clean cache and refresh are secondary buttons; only Save is the filled theme-color action.
-        if (proxySave instanceof MaterialButton) {
-            UiKit.applyPrimary((MaterialButton) proxySave);
-        }
         org.levimc.launcher.util.PersonalizationManager pm = new org.levimc.launcher.util.PersonalizationManager(activity);
         pm.applyAccentToView(scriptsSwitch, activity);
-        pm.applyAccentToView(mirrorSwitch, activity);
     }
 
     // #region Cache

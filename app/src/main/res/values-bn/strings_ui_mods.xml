@@ -6,7 +6,7 @@
     <string name="mods_subtitle_counts">মড: %1$d · চালু: %2$d</string>
     <string name="mods_only_enabled">শুধু চালু মড দেখান</string>
     <string name="mods_ingame_menu">গেমের মড মেনু</string>
-    <string name="mods_filter_all">সব</string>
+    <string name="mods_filter_all">মোড</string>
     <string name="mods_filter_normal">সাধারণ মড</string>
     <string name="mods_col_name">নাম</string>
     <string name="mods_col_version">সংস্করণ</string>
@@ -34,7 +34,7 @@
     <string name="mods_ingame_menu_short">গেমের মেনু</string>
     <string name="mods_search_hint">মড বা নির্মাতা খুঁজুন</string>
     <string name="mods_loading">মড লোড হচ্ছে…</string>
-    <string name="mods_empty_help">ডিভাইস থেকে মড যোগ করুন বা মড সংগ্রহ করুন ব্রাউজ করুন।</string>
+    <string name="mods_empty_help">শুরু করতে আপনার ডিভাইস থেকে মোড আমদানি করুন।</string>
     <string name="mods_empty_filter_help">অন্য অনুসন্ধান চেষ্টা করুন বা ফিল্টার মুছুন।</string>
     <string name="mods_clear_filters">ফিল্টার মুছুন</string>
     <string name="mods_enable_mod">%1$s চালু করুন</string>

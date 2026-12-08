@@ -4,8 +4,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -14,8 +12,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import org.levimc.launcher.R;
 import org.levimc.launcher.core.content.ContentImporter;
 import org.levimc.launcher.core.content.ContentManager;
-import org.levimc.launcher.core.content.ScreenshotManager;
-import org.levimc.launcher.core.content.ServerManager;
 import org.levimc.launcher.core.versions.GameVersion;
 import org.levimc.launcher.core.versions.VersionManager;
 import org.levimc.launcher.databinding.ActivityContentManagementBinding;
@@ -32,7 +28,6 @@ import java.io.File;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicLong;
 
 public class ContentManagementActivity extends BaseActivity {
     
@@ -51,9 +46,6 @@ public class ContentManagementActivity extends BaseActivity {
     private boolean importWithMinecraft;
     private org.levimc.launcher.ui.dialogs.LoadingDialog progressDialog;
     private final ExecutorService minecraftImportExecutor = Executors.newSingleThreadExecutor();
-    private final ExecutorService countExecutor = Executors.newSingleThreadExecutor();
-    private final Handler mainHandler = new Handler(Looper.getMainLooper());
-    private final AtomicLong countGeneration = new AtomicLong();
 
     private void showProgressDialog(String message) {
         if (progressDialog == null) {
@@ -162,7 +154,6 @@ public class ContentManagementActivity extends BaseActivity {
             if (counts == null) return;
             binding.worldsCount.setText(getString(R.string.content_category_count, getString(R.string.worlds_category), counts.worlds));
             binding.resourcePacksCount.setText(getString(R.string.content_category_count, getString(R.string.resource_packs_category), counts.resourcePacks));
-            binding.skinPacksCount.setText(getString(R.string.content_category_count, getString(R.string.skin_packs_category), counts.skinPacks));
             binding.behaviorPacksCount.setText(getString(R.string.content_category_count, getString(R.string.behavior_packs_category), counts.behaviorPacks));
         });
     }
@@ -254,18 +245,12 @@ public class ContentManagementActivity extends BaseActivity {
     }
 
     private void setupCategoryButtons() {
-        UiKit.tintIconChip(binding.worldsChip, binding.worldsIcon, UiKit.BLUE);
+        UiKit.tintIconChip(binding.worldsChip, binding.worldsIcon, UiKit.PURPLE);
         UiKit.tintIconChip(binding.resourcePacksChip, binding.resourcePacksIcon, UiKit.PURPLE);
-        UiKit.tintIconChip(binding.behaviorPacksChip, binding.behaviorPacksIcon, UiKit.ORANGE);
-        UiKit.tintIconChip(binding.skinPacksChip, binding.skinPacksIcon, UiKit.PINK);
-        UiKit.tintIconChip(binding.serversChip, binding.serversIcon, UiKit.INDIGO);
-        UiKit.tintIconChip(binding.screenshotsChip, binding.screenshotsIcon, UiKit.TEAL);
+        UiKit.tintIconChip(binding.behaviorPacksChip, binding.behaviorPacksIcon, UiKit.PURPLE);
         binding.worldsButton.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_WORLDS));
-        binding.skinPacksButton.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_SKIN_PACKS));
         binding.resourcePacksButton.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_RESOURCE_PACKS));
         binding.behaviorPacksButton.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_BEHAVIOR_PACKS));
-        binding.screenshotsButton.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_SCREENSHOTS));
-        binding.serversButton.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_SERVERS));
     }
 
     private void openContentList(int contentType) {
@@ -341,35 +326,6 @@ public class ContentManagementActivity extends BaseActivity {
 
         contentManager.configureStorageDirectories(worldsDir, resourcePacksDir, behaviorPacksDir, skinPacksDir, screenshotsDir, minecraftPeDir);
         contentManager.refreshCounts();
-        refreshExtraCounts(screenshotsDir, minecraftPeDir);
-    }
-
-    private void refreshExtraCounts(File screenshotsDir, File minecraftPeDir) {
-        long generation = countGeneration.incrementAndGet();
-        if (countExecutor.isShutdown()) return;
-        countExecutor.execute(() -> {
-            int screenshots = 0;
-            int servers = 0;
-            try {
-                ScreenshotManager shots = new ScreenshotManager();
-                shots.setScreenshotsDirectory(screenshotsDir);
-                screenshots = shots.getScreenshots().size();
-            } catch (Exception ignored) {
-            }
-            try {
-                ServerManager serverManager = new ServerManager();
-                serverManager.setMinecraftPeDirectory(minecraftPeDir);
-                servers = serverManager.getServers().size();
-            } catch (Exception ignored) {
-            }
-            int screenshotCount = screenshots;
-            int serverCount = servers;
-            mainHandler.post(() -> {
-                if (generation != countGeneration.get() || isFinishing() || isDestroyed()) return;
-                binding.screenshotsCount.setText(getString(R.string.content_category_count, getString(R.string.content_ui_screenshots), screenshotCount));
-                binding.serversCount.setText(getString(R.string.content_category_count, getString(R.string.servers_category), serverCount));
-            });
-        });
     }
 
     private void openOptionsEditor() {
@@ -450,10 +406,7 @@ public class ContentManagementActivity extends BaseActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        countGeneration.incrementAndGet();
-        countExecutor.shutdownNow();
         minecraftImportExecutor.shutdown();
-        mainHandler.removeCallbacksAndMessages(null);
         hideProgressDialog();
         if (contentImporter != null) {
             contentImporter.shutdown();

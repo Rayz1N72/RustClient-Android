@@ -43,7 +43,6 @@ import org.levimc.launcher.core.auth.MsftAccountStore;
 import org.levimc.launcher.core.auth.MsftAuthManager;
 import org.levimc.launcher.ui.animation.DynamicAnim;
 import org.levimc.launcher.util.CryptoUtils;
-import org.levimc.launcher.util.PersonalizationManager;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -130,20 +129,17 @@ public class MsftLoginActivity extends BaseActivity {
         openBrowserButton = findViewById(R.id.msft_open_browser);
 
         MaterialButton deviceButton = findViewById(R.id.msft_device_login_button);
-        MaterialButton webButton = findViewById(R.id.msft_web_login_button);
         MaterialButton deviceCancelButton = findViewById(R.id.msft_device_cancel);
         MaterialButton webCancelButton = findViewById(R.id.msft_web_cancel);
 
-        applyPrimaryAccent(webButton, openBrowserButton);
+        applyPrimaryAccent(openBrowserButton);
         DynamicAnim.applyPressScale(deviceButton);
-        DynamicAnim.applyPressScale(webButton);
         DynamicAnim.applyPressScale(copyCodeButton);
         DynamicAnim.applyPressScale(openBrowserButton);
         DynamicAnim.applyPressScale(deviceCancelButton);
         DynamicAnim.applyPressScale(webCancelButton);
 
         deviceButton.setOnClickListener(v -> startDeviceCodeLogin());
-        webButton.setOnClickListener(v -> startWebViewLogin());
         copyCodeButton.setOnClickListener(v -> copyDeviceCode());
         openBrowserButton.setOnClickListener(v -> openDeviceLoginPage());
         deviceCancelButton.setOnClickListener(v -> showMethodChooser(null));
@@ -177,8 +173,7 @@ public class MsftLoginActivity extends BaseActivity {
     }
 
     private int getAccentColor() {
-        int accent = new PersonalizationManager(this).getAccentColor();
-        return accent != 0 ? accent : getColor(R.color.primary);
+        return getColor(R.color.primary);
     }
 
     private void applyPrimaryAccent(Button... buttons) {

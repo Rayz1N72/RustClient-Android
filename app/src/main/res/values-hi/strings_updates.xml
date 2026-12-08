@@ -264,7 +264,7 @@
     <string name="mods_ingame_menu_short">गेम के अंदर मेनू</string>
     <string name="mods_search_hint">मॉड या लेखक खोजें</string>
     <string name="mods_loading">मॉड्स लोड हो रहे हैं…</string>
-    <string name="mods_empty_help">अपने डिवाइस से मॉड जोड़ें या मॉड पाएँ में उपलब्ध मॉड देखें।</string>
+    <string name="mods_empty_help">शुरू करने के लिए अपने डिवाइस से मॉड आयात करें।</string>
     <string name="mods_empty_filter_help">कोई दूसरी खोज करें या फ़िल्टर हटाएँ।</string>
     <string name="mods_enable_mod">%1$s चालू करें</string>
     <plurals name="mods_visible_count">
@@ -406,7 +406,7 @@
     <string name="catalog_cf_sort_name">नाम</string>
     <string name="catalog_retry">फिर कोशिश करें</string>
     <string name="mods_ingame_menu">गेम के अंदर मॉड मेनू</string>
-    <string name="mods_filter_all">सभी</string>
+    <string name="mods_filter_all">मॉड</string>
     <string name="mods_col_name">नाम</string>
     <string name="mods_col_version">संस्करण</string>
     <string name="mods_refresh">रीफ़्रेश करें</string>

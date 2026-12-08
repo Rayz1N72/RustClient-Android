@@ -266,7 +266,7 @@
     <string name="mods_ingame_menu_short">Меню в игре</string>
     <string name="mods_search_hint">Поиск модов или авторов</string>
     <string name="mods_loading">Загрузка модов…</string>
-    <string name="mods_empty_help">Добавьте мод с устройства или откройте раздел «Найти моды».</string>
+    <string name="mods_empty_help">Чтобы начать, импортируйте мод с устройства.</string>
     <string name="mods_empty_filter_help">Попробуйте другой запрос или сбросьте фильтры.</string>
     <string name="mods_enable_mod">Включить %1$s</string>
     <plurals name="mods_visible_count">
@@ -410,7 +410,7 @@
     <string name="catalog_cf_sort_name">Название</string>
     <string name="catalog_retry">Повторить</string>
     <string name="mods_ingame_menu">Внутриигровое меню модов</string>
-    <string name="mods_filter_all">Все</string>
+    <string name="mods_filter_all">Моды</string>
     <string name="mods_col_name">Название</string>
     <string name="mods_col_version">Версия</string>
     <string name="mods_refresh">Обновить</string>

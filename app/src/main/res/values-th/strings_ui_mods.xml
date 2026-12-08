@@ -6,7 +6,7 @@
     <string name="mods_subtitle_counts">ม็อด: %1$d · เปิดใช้: %2$d</string>
     <string name="mods_only_enabled">แสดงเฉพาะม็อดที่เปิดใช้</string>
     <string name="mods_ingame_menu">เมนูม็อดในเกม</string>
-    <string name="mods_filter_all">ทั้งหมด</string>
+    <string name="mods_filter_all">ม็อด</string>
     <string name="mods_filter_normal">ม็อดทั่วไป</string>
     <string name="mods_col_name">ชื่อ</string>
     <string name="mods_col_version">เวอร์ชัน</string>
@@ -34,7 +34,7 @@
     <string name="mods_ingame_menu_short">เมนูในเกม</string>
     <string name="mods_search_hint">ค้นหาม็อดหรือผู้สร้าง</string>
     <string name="mods_loading">กำลังโหลดม็อด…</string>
-    <string name="mods_empty_help">เพิ่มม็อดจากอุปกรณ์ของคุณหรือเรียกดูในรับม็อด</string>
+    <string name="mods_empty_help">นำเข้าม็อดจากอุปกรณ์ของคุณเพื่อเริ่มต้น</string>
     <string name="mods_empty_filter_help">ลองค้นหาแบบอื่นหรือล้างตัวกรอง</string>
     <string name="mods_clear_filters">ล้างตัวกรอง</string>
     <string name="mods_enable_mod">เปิดใช้ %1$s</string>

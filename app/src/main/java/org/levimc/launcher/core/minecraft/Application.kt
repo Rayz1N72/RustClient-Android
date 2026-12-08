@@ -16,7 +16,7 @@ class LauncherApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         context = applicationContext
         FeatureSettings.init(applicationContext)
         CrashReporter.init(this)

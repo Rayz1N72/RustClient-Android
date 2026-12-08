@@ -264,7 +264,7 @@
     <string name="mods_ingame_menu_short">Oyun içi menü</string>
     <string name="mods_search_hint">Mod veya yazar ara</string>
     <string name="mods_loading">Modlar yükleniyor…</string>
-    <string name="mods_empty_help">Cihazınızdan bir mod ekleyin veya Mod edin bölümüne göz atın.</string>
+    <string name="mods_empty_help">Başlamak için cihazınızdan bir mod içe aktarın.</string>
     <string name="mods_empty_filter_help">Başka bir arama deneyin veya filtreleri temizleyin.</string>
     <string name="mods_enable_mod">%1$s etkinleştir</string>
     <plurals name="mods_visible_count">
@@ -406,7 +406,7 @@
     <string name="catalog_cf_sort_name">Ad</string>
     <string name="catalog_retry">Tekrar dene</string>
     <string name="mods_ingame_menu">Oyun içi mod menüsü</string>
-    <string name="mods_filter_all">Tümü</string>
+    <string name="mods_filter_all">Modlar</string>
     <string name="mods_col_name">Ad</string>
     <string name="mods_col_version">Sürüm</string>
     <string name="mods_refresh">Yenile</string>

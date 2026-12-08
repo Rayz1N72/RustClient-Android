@@ -263,7 +263,7 @@
     <string name="mods_ingame_menu_short">Menu trong trò chơi</string>
     <string name="mods_search_hint">Tìm mod hoặc tác giả</string>
     <string name="mods_loading">Đang tải mod…</string>
-    <string name="mods_empty_help">Thêm mod từ thiết bị hoặc duyệt Tìm mod.</string>
+    <string name="mods_empty_help">Nhập mod từ thiết bị của bạn để bắt đầu.</string>
     <string name="mods_empty_filter_help">Thử tìm kiếm khác hoặc xóa bộ lọc.</string>
     <string name="mods_enable_mod">Bật %1$s</string>
     <plurals name="mods_visible_count">
@@ -404,7 +404,7 @@
     <string name="catalog_cf_sort_name">Tên</string>
     <string name="catalog_retry">Thử lại</string>
     <string name="mods_ingame_menu">Menu mod trong trò chơi</string>
-    <string name="mods_filter_all">Tất cả</string>
+    <string name="mods_filter_all">Mod</string>
     <string name="mods_col_name">Tên</string>
     <string name="mods_col_version">Phiên bản</string>
     <string name="mods_refresh">Làm mới</string>

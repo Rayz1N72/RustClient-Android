@@ -54,7 +54,6 @@ import org.levimc.launcher.util.InstanceIcons;
 import org.levimc.launcher.util.LauncherStorage;
 import org.levimc.launcher.util.StorageAccess;
 import org.levimc.launcher.util.PermissionsHandler;
-import org.levimc.launcher.util.PersonalizationManager;
 import org.levimc.launcher.util.ResourcepackHandler;
 
 import org.levimc.launcher.util.UIHelper;
@@ -96,7 +95,6 @@ public class MainActivity extends BaseActivity {
     private ContentManager contentManager;
     private TextView worldsCountText;
     private TextView resourcePacksCountText;
-    private TextView skinPacksCountText;
 
     private OnBackPressedCallback onBackPressedCallback;
     private boolean launcherInitialized;
@@ -455,21 +453,18 @@ public class MainActivity extends BaseActivity {
     private void initContentManagementSection() {
         worldsCountText = binding.contentWorldsCount;
         resourcePacksCountText = binding.contentResourcePacksCount;
-        skinPacksCountText = binding.contentSkinPacksCount;
 
         contentManager = ContentManager.getInstance(this);
         contentManager.getCountsLiveData().observe(this, counts -> {
             if (counts == null) return;
             worldsCountText.setText(String.valueOf(counts.worlds));
             resourcePacksCountText.setText(String.valueOf(counts.resourcePacks));
-            skinPacksCountText.setText(String.valueOf(counts.skinPacks));
         });
 
         binding.contentViewAll.setOnClickListener(v -> openContentManagement());
 
         binding.contentWorldsRow.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_WORLDS));
         binding.contentResourcePacksRow.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_RESOURCE_PACKS));
-        binding.contentSkinPacksRow.setOnClickListener(v -> openContentList(ContentListActivity.TYPE_SKIN_PACKS));
 
         refreshContentCounts();
     }
@@ -526,9 +521,9 @@ public class MainActivity extends BaseActivity {
         binding.miscExternalModsRow.setOnClickListener(v -> startActivity(new Intent(this, ExternalModsActivity.class)));
     }
 
-    /** Colors that depend on the chosen theme color, and the per-category icon chips. */
+    /** Fixed application accent and purple category chips. */
     private void styleHomeAccents() {
-        int accent = UiKit.accent(this);
+        int accent = ContextCompat.getColor(this, R.color.primary);
         int onAccent = ThemePalette.onAccent(accent);
         GradientDrawable launchFill = new GradientDrawable();
         launchFill.setCornerRadius(UiKit.dp(this, 14));
@@ -544,15 +539,14 @@ public class MainActivity extends BaseActivity {
         binding.homeLaunchMenuButton.setImageTintList(ColorStateList.valueOf(onAccent));
         binding.homeLaunchDivider.setBackgroundColor(onAccent);
 
-        UiKit.tintIconChip(binding.homeContentChip, binding.homeContentIcon, UiKit.PINK);
-        UiKit.tintIconChip(binding.homeDownloadChip, binding.homeDownloadIcon, UiKit.ORANGE);
-        UiKit.tintIconChip(binding.homeWorldsChip, binding.homeWorldsIcon, UiKit.BLUE);
+        UiKit.tintIconChip(binding.homeContentChip, binding.homeContentIcon, UiKit.PURPLE);
+        UiKit.tintIconChip(binding.homeDownloadChip, binding.homeDownloadIcon, UiKit.PURPLE);
+        UiKit.tintIconChip(binding.homeWorldsChip, binding.homeWorldsIcon, UiKit.PURPLE);
         UiKit.tintIconChip(binding.homeResourcePacksChip, binding.homeResourcePacksIcon, UiKit.PURPLE);
-        UiKit.tintIconChip(binding.homeSkinPacksChip, binding.homeSkinPacksIcon, UiKit.ORANGE);
         // The CurseForge logo keeps its own colors; only its chip is tinted.
-        UiKit.tintIconChip(binding.homeCurseforgeChip, null, UiKit.ORANGE);
-        UiKit.tintIconChip(binding.homePkgChip, binding.homePkgIcon, UiKit.GREEN);
-        UiKit.tintIconChip(binding.homeExternalModsChip, binding.homeExternalModsIcon, UiKit.INDIGO);
+        UiKit.tintIconChip(binding.homeCurseforgeChip, null, UiKit.PURPLE);
+        UiKit.tintIconChip(binding.homePkgChip, binding.homePkgIcon, UiKit.PURPLE);
+        UiKit.tintIconChip(binding.homeExternalModsChip, binding.homeExternalModsIcon, UiKit.PURPLE);
     }
 
     private void setLaunchEnabled(boolean enabled) {
@@ -677,7 +671,6 @@ public class MainActivity extends BaseActivity {
         if (custom != null) allVersions.addAll(custom);
 
         View popupView = LayoutInflater.from(this).inflate(R.layout.popup_instance_selector, null);
-        new PersonalizationManager(this).applyAccentToView(popupView, this);
         PopupWindow popup = new PopupWindow(popupView,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -783,11 +776,7 @@ public class MainActivity extends BaseActivity {
 
         private static void applyInstanceSelectionStyle(@NonNull VH holder, boolean isSelected) {
             android.content.Context context = holder.itemView.getContext();
-            PersonalizationManager pm = new PersonalizationManager(context);
-            int accent = pm.getAccentColor();
-            if (accent == 0) {
-                accent = ContextCompat.getColor(context, R.color.primary);
-            }
+            int accent = ContextCompat.getColor(context, R.color.primary);
 
             float density = context.getResources().getDisplayMetrics().density;
             GradientDrawable background = new GradientDrawable();

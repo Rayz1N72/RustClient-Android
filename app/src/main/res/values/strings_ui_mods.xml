@@ -6,7 +6,7 @@
     <string name="mods_subtitle_counts">Mods: %1$d · Enabled: %2$d</string>
     <string name="mods_only_enabled">Only show enabled mods</string>
     <string name="mods_ingame_menu">In-game mod menu</string>
-    <string name="mods_filter_all">All</string>
+    <string name="mods_filter_all">Mods</string>
     <string name="mods_filter_normal">Regular mods</string>
     <string name="mods_col_name">Name</string>
     <string name="mods_col_version">Version</string>
@@ -34,7 +34,7 @@
     <string name="mods_ingame_menu_short">In-game menu</string>
     <string name="mods_search_hint">Search mods or authors</string>
     <string name="mods_loading">Loading mods…</string>
-    <string name="mods_empty_help">Add a mod from your device or browse Get mods.</string>
+    <string name="mods_empty_help">Import a mod from your device to get started.</string>
     <string name="mods_empty_filter_help">Try a different search or clear the filters.</string>
     <string name="mods_clear_filters">Clear filters</string>
     <string name="mods_enable_mod">Enable %1$s</string>

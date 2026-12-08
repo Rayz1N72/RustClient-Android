@@ -6,7 +6,7 @@
     <string name="mods_subtitle_counts">المودات: %1$d · المفعّلة: %2$d</string>
     <string name="mods_only_enabled">عرض المودات المفعّلة فقط</string>
     <string name="mods_ingame_menu">قائمة المودات داخل اللعبة</string>
-    <string name="mods_filter_all">الكل</string>
+    <string name="mods_filter_all">التعديلات</string>
     <string name="mods_filter_normal">مودات عادية</string>
     <string name="mods_col_name">الاسم</string>
     <string name="mods_col_version">الإصدار</string>
@@ -34,7 +34,7 @@
     <string name="mods_ingame_menu_short">القائمة داخل اللعبة</string>
     <string name="mods_search_hint">البحث عن المودات أو المؤلفين</string>
     <string name="mods_loading">جارٍ تحميل المودات…</string>
-    <string name="mods_empty_help">أضف مودًا من جهازك أو تصفح الحصول على مودات.</string>
+    <string name="mods_empty_help">استورد تعديلًا من جهازك للبدء.</string>
     <string name="mods_empty_filter_help">جرّب بحثًا مختلفًا أو امسح المرشحات.</string>
     <string name="mods_clear_filters">مسح المرشحات</string>
     <string name="mods_enable_mod">تفعيل %1$s</string>

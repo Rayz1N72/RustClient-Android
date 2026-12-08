@@ -1,63 +1,60 @@
 <resources>
-    <!-- Palette aligned with LeviLauncher for Windows (purple brand, dark neutrals).
-         values-night/colors.xml holds the dark values. -->
+    <!-- RUST CLIENT dark palette: graphite surfaces with a saturated purple brand accent. -->
     <color name="primary">#8B5CF6</color>
-    <color name="primary_light">#A78BFA</color>
-    <color name="primary_dark">#5B21B6</color>
+    <color name="primary_light">#C4B5FD</color>
+    <color name="primary_dark">#6D28D9</color>
     <color name="rust_error">#EF4444</color>
     <color name="on_primary">#FFFFFF</color>
 
-    <color name="secondary">#5B21B6</color>
+    <color name="secondary">#A78BFA</color>
     <color name="on_secondary">#FFFFFF</color>
 
-    <color name="primary_container">#201B2D</color>
-    <color name="on_primary_container">#5B21B6</color>
+    <color name="primary_container">#241D36</color>
+    <color name="on_primary_container">#E9DDFF</color>
 
-    <color name="tertiary">#8B5CF6</color>
+    <color name="tertiary">#B794F6</color>
     <color name="on_tertiary">#FFFFFF</color>
-    <color name="external_mod_ad">#E65100</color>
+    <color name="external_mod_ad">#F0B45D</color>
 
-    <color name="error">#EF4444</color>
-    <color name="on_error">#FFFFFF</color>
+    <color name="error">#F87171</color>
+    <color name="on_error">#1A0B0D</color>
 
-    <color name="background">#09090F</color>
-    <color name="surface">#15141F</color>
-    <color name="surface_variant">#201B2D</color>
-    <color name="on_background">#F5F3FF</color>
-    <color name="on_surface">#F5F3FF</color>
-    <color name="on_surface_variant">#5B21B6</color>
+    <color name="background">#0B0B0F</color>
+    <color name="surface">#121318</color>
+    <color name="surface_variant">#1A1B22</color>
+    <color name="on_background">#F4F4F7</color>
+    <color name="on_surface">#F4F4F7</color>
+    <color name="on_surface_variant">#B6B6C2</color>
 
-    <color name="outline">#302842</color>
+    <color name="outline">#30313B</color>
     <color name="white">#FFFFFF</color>
-    <color name="divider">#302842</color>
-
-    <color name="scrim">#66000000</color>
+    <color name="divider">#25262F</color>
+    <color name="scrim">#99000000</color>
 
     <color name="glow_purple">#A78BFA</color>
-    <color name="glow_cyan">#8B5CF6</color>
+    <color name="glow_cyan">#A78BFA</color>
 
-    <color name="abi_label_text">#000000</color>
-    <color name="accent_text">#5B21B6</color>
+    <color name="abi_label_text">#FFFFFF</color>
+    <color name="accent_text">#C4B5FD</color>
+    <color name="text_primary">#F4F4F7</color>
+    <color name="text_secondary">#A5A6B2</color>
+    <color name="qa_icon_color">#F4F4F7</color>
+    <color name="ic_launcher_adaptive_back">#0B0B0F</color>
 
-    <color name="text_primary">#F5F3FF</color>
-    <color name="text_secondary">#A6A0B5</color>
-    <color name="qa_icon_color">#F5F3FF</color>
-    <color name="ic_launcher_adaptive_back">#09090F</color>
-
-    <!-- Launcher UI tokens (Windows: surface / default / segment / border / input). -->
-    <color name="ui_chrome">@color/background</color>
-    <color name="ui_default">@color/surface_variant</color>
-    <color name="ui_segment">@color/primary</color>
-    <color name="ui_border">@color/outline</color>
-    <color name="ui_input">@color/surface_variant</color>
-    <color name="ui_strip">@color/surface</color>
-    <color name="ui_muted">#A6A0B5</color>
-    <color name="ui_heading">#5B21B6</color>
-    <color name="ui_card_surface">@color/surface</color>
-    <color name="ui_card_stroke">@android:color/transparent</color>
-    <color name="ui_inner_card_stroke">@android:color/transparent</color>
-    <color name="ui_danger">#C52F3B</color>
-    <color name="ui_danger_soft">#FDE8E8</color>
-    <color name="ui_warning_soft">#FFF8E6</color>
-    <color name="ui_warning">#F59E0B</color>
+    <!-- Shared dark-mode design tokens used by every launcher screen. -->
+    <color name="ui_chrome">#101115</color>
+    <color name="ui_default">#1A1B22</color>
+    <color name="ui_segment">#8B5CF6</color>
+    <color name="ui_border">#30313B</color>
+    <color name="ui_input">#17181E</color>
+    <color name="ui_strip">#121318</color>
+    <color name="ui_muted">#A5A6B2</color>
+    <color name="ui_heading">#C4B5FD</color>
+    <color name="ui_card_surface">#14151B</color>
+    <color name="ui_card_stroke">#292A34</color>
+    <color name="ui_inner_card_stroke">#292A34</color>
+    <color name="ui_danger">#F87171</color>
+    <color name="ui_danger_soft">#351D22</color>
+    <color name="ui_warning_soft">#302611</color>
+    <color name="ui_warning">#FBBF24</color>
 </resources>
