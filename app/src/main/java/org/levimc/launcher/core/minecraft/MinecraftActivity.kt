@@ -140,11 +140,6 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
 
         MinecraftForegroundService.startIfEnabled(this)
 
-        val launchVertically = intent.getBooleanExtra("LAUNCH_VERTICALLY", false)
-        if (launchVertically) {
-            requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        }
-        
         initializePreloaderTextInput()
         PreloaderInput.setActivity(this)
         MinecraftActivityState.onCreated(this)

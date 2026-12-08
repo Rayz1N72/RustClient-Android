@@ -505,6 +505,7 @@
             android:excludeFromRecents="false"
             android:exported="false"
             android:launchMode="standard"
+            android:screenOrientation="landscape"
             android:theme="@style/AppFullScreenTheme"
             tools:ignore="DiscouragedApi">
             <meta-data
