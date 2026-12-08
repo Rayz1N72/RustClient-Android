@@ -54,4 +54,4 @@ This software is provided "as is". The authors are not responsible for bans, dam
 SUPPORT
 Discord: senzycr
 
-Rust Client - developed by the LeviMC community
+Rust Client - ❤
