@@ -1,19 +1,16 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.12",
-  "summary": "Polished the Minecraft account icon and combined the launch action with Minecraft version status.",
+  "headline": "RUST CLIENT v1.8.13",
+  "summary": "Replaced the launcher branding with the new purple RUST CLIENT mark across the app and device icons.",
   "sections": [
     {
-      "title": "v1.8.12 - Home screen refinements",
+      "title": "v1.8.13 - New app branding",
       "items": [
         {
-          "text": "Adjusted the Minecraft icon beside the Xbox account to fit without cropping."
+          "text": "Replaced the logo used on the home screen, splash screen, overlays, version selector, and navigation bar."
         },
         {
-          "text": "Moved the launch button into the Minecraft version card and removed its divider."
-        },
-        {
-          "text": "Removed the Rust core status and module/profile count from the home screen."
+          "text": "Updated legacy and adaptive launcher icons, including the monochrome notification icon."
         }
       ]
     }
