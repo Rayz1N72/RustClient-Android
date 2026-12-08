@@ -1,5 +1,8 @@
 name: RUST CLIENT Android CI
 
+permissions:
+  contents: write
+
 on:
   push:
     branches:

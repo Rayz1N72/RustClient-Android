@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "headline": "LeviLauncher v1.7.2",
-  "summary": "Restored foreground service support, added a built-in FPS Unlocker, a tree editor for mod configuration files (JSON and TOML, with JSON Schema), Thai, Korean, Bangla, and Arabic translations, added support for Minecraft 1.27.0.20 Beta, and fixed World Map image exports.",
+  "headline": "RUST CLIENT v0.1.0",
+  "summary": "RUST CLIENT Android rebrand with the purple dark theme, preserved Minecraft Bedrock launcher flows, and updated GitHub APK release naming.",
   "sections": [
     {
-      "title": "v1.7.2 - New Features",
+      "title": "v0.1.0 - RUST CLIENT",
       "items": [
         {
           "text": "Added FPSUnlocker Inbuilt Module"
