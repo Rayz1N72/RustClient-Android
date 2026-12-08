@@ -8,7 +8,7 @@
 
 <resources>
     <!-- Common -->
-    <string name="app_name">LeviLauncher</string>
+    <string name="app_name">RUST CLIENT</string>
     <string name="minecraft">Minecraft</string>
     <string name="launch">启动</string>
     <string name="beta_badge">测试版</string>
@@ -180,8 +180,8 @@
 
     <string name="error_no_browser">无法打开浏览器</string>
     <!-- License & Security -->
-    <string name="eula_title">LeviLauncher 用户协议</string>
-    <string name="eula_message"><b>欢迎使用 LeviLauncher</b>\n\n使用本软件即表示您同意：\n\n• 此为<b>非官方</b> Minecraft 启动器\n• 您需拥有<b>合法授权</b>的 Minecraft 副本\n• 禁止任何形式的盗版或作弊行为\n• 模组/资源包使用风险自负\n• 与 Mojang/Microsoft 无关联\n\n继续使用视为接受条款</string>
+    <string name="eula_title">RUST CLIENT 用户协议</string>
+    <string name="eula_message"><b>欢迎使用 RUST CLIENT</b>\n\n使用本软件即表示您同意：\n\n• 此为<b>非官方</b> Minecraft 启动器\n• 您需拥有<b>合法授权</b>的 Minecraft 副本\n• 禁止任何形式的盗版或作弊行为\n• 模组/资源包使用风险自负\n• 与 Mojang/Microsoft 无关联\n\n继续使用视为接受条款</string>
     <string name="eula_agree">接受</string>
     <string name="eula_exit">拒绝</string>
 
@@ -238,7 +238,7 @@
     <string name="instance_delete_confirm_title">删除实例</string>
     <string name="instance_delete_confirm_msg">确定要删除此实例吗？包括世界在内的所有数据都将被永久移除。</string>
     <string name="instance_backup_title">备份实例</string>
-    <string name="instance_backup_desc">将此实例完整备份到 Download/LeviLauncher/Backups。</string>
+    <string name="instance_backup_desc">将此实例完整备份到 Download/RUST CLIENT/Backups。</string>
     <string name="instance_backup_button">备份实例</string>
     <string name="instance_backup_confirm_message">现在创建此实例的完整备份吗？如果 Minecraft 正在运行，建议先退出游戏，避免备份过程中数据变化。</string>
     <string name="instance_backup_in_progress">正在备份实例…</string>
@@ -449,8 +449,8 @@
     <string name="external_mods_open_link">打开链接</string>
     <string name="external_mods_external_dialog_title">外部下载</string>
     <string name="external_mods_ad_dialog_title">广告支持的下载</string>
-    <string name="external_mods_external_dialog_message">%1$s 使用 LeviLauncher 之外的下载页面。\n\n1. 点击“打开链接”并下载 .levipack 或 .so 文件。\n2. 返回 LeviLauncher 并打开“模组”。\n3. 点击“扫描”。\n4. 点击要导入的模组旁边的“添加”。\n\n扫描仅检查主下载文件夹。如果浏览器将文件保存到了其他位置，请将文件移动到该文件夹。</string>
-    <string name="external_mods_ad_dialog_message">%1$s 使用由其开发者选择的广告支持下载页面。LeviLauncher 不控制该页面或其中的广告。\n\n1. 点击“打开链接”并下载 .levipack 或 .so 文件。\n2. 返回 LeviLauncher 并打开“模组”。\n3. 点击“扫描”。\n4. 点击要导入的模组旁边的“添加”。\n\n扫描仅检查主下载文件夹。只下载模组文件；不要安装无关应用，也不要允许通知。</string>
+    <string name="external_mods_external_dialog_message">%1$s 使用 RUST CLIENT 之外的下载页面。\n\n1. 点击“打开链接”并下载 .levipack 或 .so 文件。\n2. 返回 RUST CLIENT 并打开“模组”。\n3. 点击“扫描”。\n4. 点击要导入的模组旁边的“添加”。\n\n扫描仅检查主下载文件夹。如果浏览器将文件保存到了其他位置，请将文件移动到该文件夹。</string>
+    <string name="external_mods_ad_dialog_message">%1$s 使用由其开发者选择的广告支持下载页面。RUST CLIENT 不控制该页面或其中的广告。\n\n1. 点击“打开链接”并下载 .levipack 或 .so 文件。\n2. 返回 RUST CLIENT 并打开“模组”。\n3. 点击“扫描”。\n4. 点击要导入的模组旁边的“添加”。\n\n扫描仅检查主下载文件夹。只下载模组文件；不要安装无关应用，也不要允许通知。</string>
     <string name="external_mods_by_author">作者：%1$s</string>
     <string name="external_mods_version">模组 %1$s</string>
     <string name="external_mods_minecraft_versions">Minecraft %1$s</string>
@@ -573,9 +573,9 @@
     <string name="ms_device_code_login_desc">打开一个已自动填入设备代码的私密浏览器会话。</string>
     <string name="ms_webview_login">打开内嵌登录</string>
     <string name="ms_webview_option_title">内嵌 WebView</string>
-    <string name="ms_webview_login_desc">无需离开 LeviLauncher 即可登录。当浏览器流程不可用时使用此方式。</string>
+    <string name="ms_webview_login_desc">无需离开 RUST CLIENT 即可登录。当浏览器流程不可用时使用此方式。</string>
     <string name="ms_device_code_title">使用设备代码登录</string>
-    <string name="ms_device_code_instructions">打开 Microsoft 设备登录页面，输入此代码，然后批准访问。LeviLauncher 会自动完成后续操作。</string>
+    <string name="ms_device_code_instructions">打开 Microsoft 设备登录页面，输入此代码，然后批准访问。RUST CLIENT 会自动完成后续操作。</string>
     <string name="ms_device_code_label">Microsoft 设备代码</string>
     <string name="ms_device_code_requesting">正在请求安全代码…</string>
     <string name="ms_device_code_waiting_code">--------</string>
@@ -589,7 +589,7 @@
     <string name="ms_device_code_copied">代码已复制</string>
     <string name="ms_device_code_open_browser">打开 Microsoft 登录</string>
     <string name="ms_device_code_step_title">在浏览器中完成登录</string>
-    <string name="ms_device_code_browser_note">LeviLauncher 会在私密会话中打开默认浏览器，自动填写代码，并请求一次新的 Microsoft 登录。</string>
+    <string name="ms_device_code_browser_note">RUST CLIENT 会在私密会话中打开默认浏览器，自动填写代码，并请求一次新的 Microsoft 登录。</string>
     <string name="ms_choose_other_method">其他方式</string>
     <string name="ms_no_browser">此设备上没有可用的浏览器。</string>
     <string name="ms_default_browser_no_private_mode">默认浏览器不支持私密登录。请更新浏览器或使用 WebView 登录。</string>
@@ -602,14 +602,14 @@
     <string name="ms_active_badge">当前</string>
     <string name="ms_account_subtitle_format">用户ID：%1$s • 更新：%2$s</string>
     <string name="xbox_avatar">Xbox头像</string>
-    <string name="launcher_managed_mc_login">使用 LeviLauncher 登录 Minecraft</string>
+    <string name="launcher_managed_mc_login">使用 RUST CLIENT 登录 Minecraft</string>
     <string name="dialog_title_login_required">需要登录</string>
     <string name="dialog_message_login_required">已开启使用启动器登录，但当前未登录。请前往账号管理登录后再启动。</string>
     <string name="go_to_accounts">账号管理</string>
     <string name="disable_launcher_login_and_continue">关闭</string>
 
     <string name="ms_feature_disabled_title">功能已禁用</string>
-    <string name="ms_feature_disabled_desc">请在设置中启用“使用 LeviLauncher 登录 Minecraft”，以管理 Microsoft 账户。</string>
+    <string name="ms_feature_disabled_desc">请在设置中启用“使用 RUST CLIENT 登录 Minecraft”，以管理 Microsoft 账户。</string>
     <string name="ms_activated">已激活</string>
 
     <!-- Popup labels -->
@@ -905,19 +905,19 @@
     <string name="vanilla_prefix">原版 %s</string>
 
     <string name="about_page_title">关于</string>
-    <string name="about_subtitle">LeviLauncher — 现代 Minecraft 基岩版启动器</string>
+    <string name="about_subtitle">RUST CLIENT — 现代 Minecraft 基岩版启动器</string>
     <string name="about_authors_title">👥 作者与维护者</string>
     <string name="about_author_name">DreamGuXiang</string>
     <string name="about_author_badge">作者</string>
-    <string name="about_author_role">LeviLauncher 作者</string>
+    <string name="about_author_role">RUST CLIENT 作者</string>
     <string name="about_afdian">爱发电</string>
     <string name="about_patreon">Patreon</string>
     <string name="about_source_title">源代码与开源</string>
-    <string name="about_github_repo">GitHub · LeviLauncher</string>
+    <string name="about_github_repo">GitHub · RUST CLIENT</string>
     <string name="about_github_org">LiteLDev</string>
     <string name="about_license_note">许可证详情请参阅仓库中的 LICENSE。</string>
     <string name="about_contribute_title">参与贡献</string>
-    <string name="about_contribute_desc">欢迎通过 Issues 或 Pull Requests 改进 LeviLauncher。</string>
+    <string name="about_contribute_desc">欢迎通过 Issues 或 Pull Requests 改进 RUST CLIENT。</string>
     <string name="about_issues">反馈问题</string>
     <string name="about_star_fork">加星 / 复刻</string>
 
@@ -1080,10 +1080,10 @@
     <string name="mod_config_hotbar_slot_opacity">快捷栏槽位 %1$d 不透明度</string>
     <!-- Changelog & News -->
     <string name="changelog_title">新增内容</string>
-    <string name="changelog_version">LeviLauncher %1$s</string>
+    <string name="changelog_version">RUST CLIENT %1$s</string>
     <string name="changelog_continue">继续</string>
     <string name="news_title">启动器新闻</string>
-    <string name="news_subtitle">来自 LeviLauncher 团队的更新、公告和重要通知。</string>
+    <string name="news_subtitle">来自 RUST CLIENT 团队的更新、公告和重要通知。</string>
     <string name="news_enable_notifications">启用通知</string>
     <string name="news_refresh">刷新新闻</string>
     <string name="news_empty">暂时还没有发布新闻。</string>
@@ -1093,7 +1093,7 @@
     <string name="news_refresh_failed">无法刷新。正在显示已保存的新闻。</string>
     <string name="news_unread_description">启动器新闻，%1$d 条未读</string>
     <string name="news_notification_channel">启动器新闻</string>
-    <string name="news_notification_channel_description">LeviLauncher 的新公告和重要通知</string>
+    <string name="news_notification_channel_description">RUST CLIENT 的新公告和重要通知</string>
     <string name="mod_config_category_slots">槽位</string>
     <string name="mod_config_category_appearance">外观</string>
     <string name="mod_config_category_behavior">行为</string>
@@ -1140,5 +1140,5 @@
     <string name="bg_media_import_failed">无法加载此背景，请选择受支持的图片或 GIF。</string>
     <string name="bg_media_blur_unavailable">需要 Android 12+</string>
     <string name="screenshot_saved">截图已保存</string>
-    <string name="backup_select_downloads">请选择“下载”文件夹，以便将备份保存到 Downloads/LeviLauncher/Backups。</string>
+    <string name="backup_select_downloads">请选择“下载”文件夹，以便将备份保存到 Downloads/RUST CLIENT/Backups。</string>
 </resources>
