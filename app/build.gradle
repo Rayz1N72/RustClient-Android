@@ -188,6 +188,25 @@ android {
     ndkVersion = "28.2.13676358"
 }
 
+// RUST CLIENT native core: compiled for arm64-v8a with cargo-ndk and packaged
+// into jniLibs. The Rust crate is the source of truth for modules, HUD state,
+// profiles and configuration.
+def rustCoreDir = rootProject.file('rust-core')
+def rustJniLibsDir = file('src/main/jniLibs')
+
+tasks.register('cargoBuildRustCore', Exec) {
+    group = 'rust'
+    description = 'Builds librust_client_core.so for arm64-v8a'
+    workingDir rustCoreDir
+    environment 'ANDROID_NDK_HOME', android.ndkDirectory.absolutePath
+    commandLine 'cargo', 'ndk', '-t', 'arm64-v8a', '-o', rustJniLibsDir.absolutePath, 'build', '--release'
+    inputs.dir(rustCoreDir.toString() + '/src')
+    inputs.file(rustCoreDir.toString() + '/Cargo.toml')
+    outputs.file(rustJniLibsDir.toString() + '/arm64-v8a/librust_client_core.so')
+}
+
+tasks.named('preBuild').configure { dependsOn 'cargoBuildRustCore' }
+
 dependencies {
     implementation project(':minecraft')
     implementation project(':pojav_controls')

@@ -17,6 +17,34 @@
     <string name="bedrock_edition">Bedrock Edition</string>
     <string name="current_instance">Current Instance</string>
 
+    <!-- RUST CLIENT portrait home -->
+    <string name="rust_home_tagline">Bedrock client &amp; launcher</string>
+    <string name="rust_home_minecraft">MINECRAFT</string>
+    <string name="rust_home_detecting">Detecting…</string>
+    <string name="rust_home_compatible">Compatible</string>
+    <string name="rust_home_incompatible">Incompatible</string>
+    <string name="rust_home_not_installed">Not installed</string>
+    <string name="rust_home_version">Minecraft %1$s</string>
+    <string name="rust_home_architecture">Architecture</string>
+    <string name="rust_home_source_label">Detected</string>
+    <string name="rust_home_auto">Automatic</string>
+    <string name="rust_home_source_play">Google Play</string>
+    <string name="rust_home_source_apk">APK install</string>
+    <string name="rust_home_account">XBOX ACCOUNT</string>
+    <string name="rust_home_signed_out">Not signed in</string>
+    <string name="rust_home_sign_in">Sign in</string>
+    <string name="rust_home_manage">Manage</string>
+    <string name="rust_home_launch">LAUNCH MINECRAFT</string>
+    <string name="rust_home_launch_hint">Minecraft opens with the RUST CLIENT in-game menu enabled.</string>
+    <string name="rust_home_quick">QUICK ACCESS</string>
+    <string name="rust_home_language">Language</string>
+    <string name="rust_home_support">Support</string>
+    <string name="rust_home_core_loading">Rust core starting…</string>
+    <string name="rust_home_core_ready">Rust core active · %1$d modules · profile %2$s</string>
+    <string name="rust_home_core_unavailable">Rust core could not be loaded.</string>
+    <string name="rust_home_disclaimer">Unofficial launcher. A licensed Minecraft Bedrock Edition copy is required.</string>
+    <string name="rust_home_version_footer">RUST CLIENT %1$s · Rust %2$s core</string>
+
     <!-- Mods -->
     <string name="mods_title">Mods (%d)</string>
     <string name="mods_section_title">Mods</string>
@@ -104,7 +132,7 @@
     <string name="settings_tab_basic">Basic Settings</string>
     <string name="settings_tab_personalize">Personalization</string>
     <string name="settings_tab_updates">Updates</string>
-    <string name="settings_tab_about">About</string>
+    <string name="settings_tab_about">Licenses</string>
     <string name="settings_tab_components">Package Management</string>
     <string name="settings_tab_others">Others</string>
     <string name="settings_tab_privacy">Privacy</string>
@@ -407,15 +435,17 @@
         <item quantity="other">%1$d layers • bottom → top</item>
     </plurals>
 
-    <!-- Play Store Validation -->
-    <string name="minecraft_playstore_required_title">Play Store Version Required</string>
-    <string name="minecraft_playstore_required_message">This launcher works only with the official Minecraft app from the Google Play Store. Please install the Play Store version to continue.</string>
+    <!-- Minecraft compatibility -->
+    <string name="minecraft_playstore_required_title">Minecraft Compatibility</string>
+    <string name="minecraft_playstore_required_message">RUST CLIENT works with the official Minecraft Bedrock Edition, whether it was installed from Google Play or from a compatible APK.</string>
     <string name="buy_minecraft">Get Minecraft</string>
     <string name="minecraft_not_installed_title">Minecraft Not Installed</string>
-    <string name="minecraft_not_installed_message">Minecraft isn’t installed on your device. Please install it from the Google Play Store to use this launcher.</string>
+    <string name="minecraft_not_installed_message">Minecraft Bedrock Edition isn’t installed on your device. Install the official app (Google Play or a compatible APK) to use RUST CLIENT.</string>
+    <string name="minecraft_incompatible_title">Minecraft Incompatible</string>
+    <string name="minecraft_incompatible_message">This Minecraft installation cannot be launched by RUST CLIENT.\n\n%1$s</string>
     <string name="install_minecraft">Install Minecraft</string>
     <string name="genuine_badge_label">License not verified</string>
-    <string name="invalid_license_detected_toast">Non-genuine Minecraft detected. Ensure Minecraft is from Google Play Store</string>
+    <string name="invalid_license_detected_toast">Minecraft license could not be verified.</string>
 
     <string name="full_mods_title">Mods </string>
     <string name="total_mods">Total Mods:</string>

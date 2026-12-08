@@ -111,3 +111,10 @@
     !static !transient <fields>;
     <init>();
 }
+
+
+# RUST CLIENT native core bridge (JNI symbol names must survive R8).
+-keep class org.levimc.launcher.rust.RustCore { *; }
+-keepclasseswithmembernames class * {
+    native <methods>;
+}

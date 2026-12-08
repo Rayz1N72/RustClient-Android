@@ -254,7 +254,6 @@ public class GameDownloadActivity extends BaseActivity implements GameDownloads.
     @Override
     protected void onResume() {
         super.onResume();
-        setActiveNavTab(R.id.nav_tab_download);
         syncAccount(true);
         if (!loadingLocal) loadLocal();
         refreshInstalled();

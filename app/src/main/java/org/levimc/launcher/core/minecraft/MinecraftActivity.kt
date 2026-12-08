@@ -41,6 +41,7 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
     private lateinit var gameManager: GamePackageManager
     private lateinit var trace: LaunchTrace
     private var overlayManager: InbuiltOverlayManager? = null
+    private var rustClientOverlay: org.levimc.launcher.core.rustclient.RustClientOverlay? = null
     private var normalExitPrepared = false
     private var normalExitRestartScheduled = false
     private var gameRuntimeStarted = false
@@ -190,9 +191,16 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
     private fun startInbuiltModServices() {
         overlayManager = InbuiltOverlayManager(this)
         overlayManager?.showEnabledOverlays()
+        // RUST CLIENT layer: round in-game button, HUD and ClickGUI. It lives on
+        // this game activity window and is removed together with it.
+        rustClientOverlay = org.levimc.launcher.core.rustclient.RustClientOverlay(this, overlayManager).also {
+            it.attach()
+        }
     }
 
     private fun stopInbuiltModServices() {
+        rustClientOverlay?.detach()
+        rustClientOverlay = null
         overlayManager?.hideAllOverlays()
         overlayManager = null
     }
@@ -379,6 +387,10 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
         if (shouldConsumeMouseMotion(event)) {
             return true
+        }
+
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+            rustClientOverlay?.onTouchDown()
         }
 
         if (org.levimc.launcher.core.mods.inbuilt.overlay.VirtualCursorMod.isActive()) {

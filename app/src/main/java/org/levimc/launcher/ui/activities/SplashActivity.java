@@ -36,9 +36,8 @@ public class SplashActivity extends BaseActivity {
         binding.getRoot().setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                 new int[]{ThemePalette.mix(surface, accent, UiKit.isDark(this) ? 0.12f : 0.06f), surface, surface}));
         GradientDrawable tile = new GradientDrawable();
-        tile.setColor(Color.WHITE);
-        tile.setCornerRadius(UiKit.dp(this, 22));
-        tile.setStroke(Math.round(UiKit.dp(this, 1)), ThemePalette.withAlpha(accent, 0.3f));
+        tile.setColor(Color.TRANSPARENT);
+        tile.setCornerRadius(UiKit.dp(this, 28));
         binding.imgLeaf.setBackground(tile);
         binding.loadingBar.setIndeterminateTintList(ColorStateList.valueOf(accent));
         binding.tvVersion.setText(getString(R.string.splash_version, BuildConfig.VERSION_NAME));
@@ -82,7 +81,7 @@ public class SplashActivity extends BaseActivity {
     private void navigateToMain() {
         if (!resumed || !ready || navigated || isFinishing() || isDestroyed() || !hasWindowFocus()) return;
         navigated = true;
-        startActivity(new Intent(this, MainActivity.class));
+        startActivity(new Intent(this, RustHomeActivity.class));
         finish();
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
     }

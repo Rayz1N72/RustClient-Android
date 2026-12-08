@@ -31,6 +31,18 @@ public class PlayStoreValidationDialog {
                 .show();
     }
 
+    /**
+     * Shown when Minecraft exists but is technically incompatible. Installation
+     * source is never part of this decision.
+     */
+    public static void showIncompatibleDialog(Context context, String reason) {
+        new CustomAlertDialog(context)
+                .setTitleText(context.getString(R.string.minecraft_incompatible_title))
+                .setMessage(context.getString(R.string.minecraft_incompatible_message, reason))
+                .setPositiveButton(context.getString(R.string.dialog_positive_ok), null)
+                .show();
+    }
+
     private static void openPlayStore(Context context) {
         try {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=com.mojang.minecraftpe"));

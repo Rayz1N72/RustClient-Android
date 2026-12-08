@@ -1,8 +1,62 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v0.1.1",
-  "summary": "RUST CLIENT Android rebrand with the purple dark theme, preserved Minecraft Bedrock launcher flows, and updated GitHub APK release naming.",
+  "headline": "RUST CLIENT v1.8.0",
+  "summary": "Portrait RUST CLIENT launcher with a real Rust client core (JNI), automatic Minecraft detection without a Play Store requirement, an in-game round button, ClickGUI, HUD and profile system.",
   "sections": [
+    {
+      "title": "v1.8.0 - Rust core and portrait client",
+      "items": [
+        {
+          "text": "New Rust client core (rust-core) built for arm64-v8a and loaded through JNI: module registry, HUD runtime, profiles and JSON configuration."
+        },
+        {
+          "text": "Removed the Google Play installation-source requirement. Compatible APK installs now use exactly the same detection, launch and integration path as Play Store installs."
+        },
+        {
+          "text": "New portrait RUST CLIENT home screen with automatic Minecraft detection, account status and a single LAUNCH button."
+        },
+        {
+          "text": "Official RUST CLIENT artwork used for the app icon, adaptive icon, splash screen and home screen."
+        },
+        {
+          "text": "In-game round RUST CLIENT button with draggable position, purple ClickGUI with categories, search, module toggles and HUD settings, plus a profile manager."
+        },
+        {
+          "text": "Real-data HUD modules: FPS (native frame counter), CPS (real touch input). Ping and coordinates stay unavailable unless the game exposes a data source."
+        },
+        {
+          "text": "Release workflow now runs Rust format checks and tests, builds the JNI library, and only publishes a signed APK when the release keystore secrets are configured."
+        }
+      ]
+    },
+    {
+      "title": "Requirements",
+      "items": [
+        {
+          "text": "Android 9 (API 28) or newer on an arm64-v8a device."
+        },
+        {
+          "text": "Minecraft Bedrock Edition 1.21.80 or newer, installed from Google Play or a compatible APK. Both install types use the same code path."
+        },
+        {
+          "text": "A valid Microsoft/Xbox account and a legitimately purchased copy of Minecraft."
+        }
+      ]
+    },
+    {
+      "title": "Known issues",
+      "items": [
+        {
+          "text": "No physical device was available in the build environment, so in-game button placement, ClickGUI touch handling and portrait layouts were compiled and reviewed but not device-verified."
+        },
+        {
+          "text": "Ping and coordinates HUD elements show -- until the game exposes a latency or position source; they never display fabricated values."
+        },
+        {
+          "text": "This release is signed with a newly generated RUST CLIENT release key. Installing it over a build signed by a different key requires uninstalling the old build first."
+        }
+      ]
+    },
     {
       "title": "v0.1.1 - RUST CLIENT",
       "items": [

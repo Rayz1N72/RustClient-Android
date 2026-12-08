@@ -1,14 +1,20 @@
 # RUST CLIENT implementation status
 
-This fork keeps the existing Android application ID (`org.levimc.launcher`) and Java package names so installed users can receive updates. The user-visible application name is now **RUST CLIENT**, while upstream LeviMC/LeviLauncher URLs, copyright notices, licenses, and storage compatibility are retained as attribution or migration-sensitive data.
+This fork keeps the existing Android application ID (`org.levimc.launcher`) and Java package names so installed users can receive updates. The user-visible application name is **RUST CLIENT**; upstream LeviMC/LeviLauncher URLs, copyright notices, licenses and storage compatibility are retained as attribution or migration-sensitive data.
 
 ## Implemented in this slice
 
-- RUST CLIENT branding in localized Android string resources.
-- Purple/dark design tokens: `#8B5CF6`, `#A78BFA`, `#5B21B6`, `#09090F`, `#15141F`, `#201B2D`, `#F5F3FF`, `#A6A0B5`, and `#302842`.
-- Gradle root project identity changed to `rust-client` without changing the application ID.
-- GitHub Actions artifact names and tag-release APK name changed to RUST CLIENT naming.
+- **Rust client core** (`rust-core/`): module registry, HUD runtime, profiles, ClickGUI state, atomic JSON configuration, JNI bridge. Covered by host-side `cargo test` (33 tests).
+- **Kotlin facade** `org.levimc.launcher.rust.RustCore` loading `librust_client_core.so`, built by the `cargoBuildRustCore` Gradle task for `arm64-v8a`.
+- **Play Store gate removed**: `MinecraftCompatibility` verifies package, version (1.21.80+) and arm64 ABI. Installation source is informational only, so APK and Play Store installs take the same path.
+- **Portrait launcher**: `RustHomeActivity` with automatic detection, account status, single launch button, settings, language and support. Splash and all launcher activities are portrait; settings has a dedicated portrait layout.
+- **Branding**: official artwork used for the legacy icon, adaptive icon (foreground + monochrome), splash and home screen. Original file kept in `branding/`.
+- **In-game layer**: round draggable RUST CLIENT button, purple ClickGUI with categories/search/module toggles/HUD settings/profiles, and a HUD with FPS (native frame counter) and CPS (real touch input).
+- **CI**: Rust format check and tests, JNI build, Gradle tests, secret-based APK signing and tag releases.
 
 ## Not claimed as complete
 
-The repository currently contains no Rust crate or Rust/JNI client-core build. Native in-game ClickGUI/HUD integration must not be presented as complete until a documented, license-compatible integration point is available and tested on a real device. The application still relies on the existing LeviLauncher Java/Kotlin/native architecture for launch, account, package, and mod flows.
+- **Device testing**: no physical Android device or arm64 emulator was available in the build environment, so in-game button placement, ClickGUI touch behaviour and portrait layouts on small screens are compiled and reviewed but not device-verified.
+- **Ping and coordinates**: the available native libraries expose no player-position or server-latency source. These HUD elements render `--` and say so in the ClickGUI; they do not fabricate values.
+- **Release signing**: the repository has no release keystore secrets configured. CI refuses to publish an unsigned APK; a release signed locally uses a newly generated key and must not be treated as the project's long-term signing identity.
+- **About/Download navigation**: the Download and About tabs were removed from the navigation bar; the legacy `MainActivity` screen is retained for instance-shortcut and restart flows.

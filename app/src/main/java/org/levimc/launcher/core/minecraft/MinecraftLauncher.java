@@ -148,10 +148,20 @@ public class MinecraftLauncher {
 
             activity.runOnUiThread(() -> {
                 try {
-                    if (!BuildConfig.SKIP_PLAY_STORE_CHECK && !PlayStoreValidator.isMinecraftFromPlayStore(activity)) {
-                        Log.w(TAG, "Launch denied: Minecraft is not verified as Play Store install");
-                        PlayStoreValidationDialog.showNotFromPlayStoreDialog(activity);
-                        notifyLaunchFailed(callback, new SecurityException("Minecraft is not verified as Play Store install"));
+                    // Installation source is intentionally not checked: Play Store and
+                    // sideloaded APKs expose the same package, version, ABI and
+                    // components, so both use the identical launch/integration path.
+                    MinecraftCompatibility.Result compatibility = MinecraftCompatibility.evaluate(activity);
+                    if (compatibility.status == MinecraftCompatibility.Status.NOT_INSTALLED) {
+                        Log.w(TAG, "Launch denied: Minecraft is not installed");
+                        PlayStoreValidationDialog.showNotInstalledDialog(activity);
+                        notifyLaunchFailed(callback, new IllegalStateException("Minecraft is not installed"));
+                        return;
+                    }
+                    if (!compatibility.isCompatible()) {
+                        Log.w(TAG, "Launch denied: incompatible Minecraft install (" + compatibility.status + ")");
+                        PlayStoreValidationDialog.showIncompatibleDialog(activity, compatibility.reason());
+                        notifyLaunchFailed(callback, new IllegalStateException(compatibility.reason()));
                         return;
                     }
                     launchMinecraftActivity(sourceIntent, version, false);

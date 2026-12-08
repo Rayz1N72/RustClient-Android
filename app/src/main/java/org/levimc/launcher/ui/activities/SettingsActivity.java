@@ -250,7 +250,9 @@ public class SettingsActivity extends BaseActivity {
         scrollView = findViewById(R.id.settings_scroll);
         scrollContent = findViewById(R.id.settings_scroll_content);
         settingsTabs = findViewById(R.id.settings_tabs);
-        settingsTabs.setVertical(true);
+        boolean landscape = getResources().getConfiguration().orientation
+                == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+        settingsTabs.setVertical(landscape);
         settingsTabs.setItems(
                 getString(R.string.settings_tab_basic),
                 getString(R.string.settings_tab_personalize),
@@ -259,14 +261,20 @@ public class SettingsActivity extends BaseActivity {
                 getString(R.string.settings_ui_tab_updates),
                 getString(R.string.settings_tab_about));
         View categoryBody = (View) settingsTabs.getParent();
-        ScrollView categoryScroll = (ScrollView) categoryBody.getParent();
-        View.OnLayoutChangeListener fitNavigation = (v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
-            int availableHeight = categoryScroll.getHeight() - categoryScroll.getPaddingTop()
-                    - categoryScroll.getPaddingBottom() - settingsTabs.getTop() - categoryBody.getPaddingBottom();
-            settingsTabs.fitVerticalHeight(availableHeight);
-        };
-        categoryScroll.addOnLayoutChangeListener(fitNavigation);
-        settingsTabs.addOnLayoutChangeListener(fitNavigation);
+        if (categoryBody.getParent() instanceof ScrollView) {
+            // Landscape: tabs live in a vertical scroll column.
+            ScrollView categoryScroll = (ScrollView) categoryBody.getParent();
+            View.OnLayoutChangeListener fitNavigation = (v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
+                int availableHeight = categoryScroll.getHeight() - categoryScroll.getPaddingTop()
+                        - categoryScroll.getPaddingBottom() - settingsTabs.getTop() - categoryBody.getPaddingBottom();
+                settingsTabs.fitVerticalHeight(availableHeight);
+            };
+            categoryScroll.addOnLayoutChangeListener(fitNavigation);
+            settingsTabs.addOnLayoutChangeListener(fitNavigation);
+        } else {
+            // Portrait: tabs are a horizontally scrollable row.
+            settingsTabs.fitVerticalHeight((int) (44 * getResources().getDisplayMetrics().density));
+        }
         settingsTabs.setOnSegmentSelectedListener(index -> {
             selectTab(index, true);
             scrollView.scrollTo(0, 0);
@@ -1313,7 +1321,7 @@ public class SettingsActivity extends BaseActivity {
 
     private void setupAboutSection() {
         findViewById(R.id.settings_btn_github).setOnClickListener(v ->
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/LiteLDev/LeviLauncher-Android"))));
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Rayz1N72/RustClient-Android"))));
 
         findViewById(R.id.settings_btn_discord).setOnClickListener(v ->
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://discord.gg/jsnzw4ueAt"))));
@@ -1333,7 +1341,7 @@ public class SettingsActivity extends BaseActivity {
             updateButtonTapCount = 0;
             triggerEasterEgg();
         } else {
-            new GithubReleaseUpdater(this, "LiteLDev", "LeviLauncher-Android", permissionResultLauncher).checkUpdate();
+            new GithubReleaseUpdater(this, "Rayz1N72", "RustClient-Android", permissionResultLauncher).checkUpdate();
         }
     }
 

@@ -105,6 +105,17 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        Intent incoming = getIntent();
+        boolean plainLaunch = incoming != null
+                && Intent.ACTION_MAIN.equals(incoming.getAction())
+                && incoming.getData() == null
+                && incoming.getExtras() == null;
+        if (plainLaunch) {
+            // The portrait RUST CLIENT home is the launcher entry point.
+            startActivity(new Intent(this, RustHomeActivity.class));
+            finish();
+            return;
+        }
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         closeLauncherRestartAfterFirstDraw();

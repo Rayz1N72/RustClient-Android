@@ -2,6 +2,9 @@
     <!-- Palette aligned with LeviLauncher for Windows (purple brand, dark neutrals).
          values-night/colors.xml holds the dark values. -->
     <color name="primary">#8B5CF6</color>
+    <color name="primary_light">#A78BFA</color>
+    <color name="primary_dark">#5B21B6</color>
+    <color name="rust_error">#EF4444</color>
     <color name="on_primary">#FFFFFF</color>
 
     <color name="secondary">#5B21B6</color>

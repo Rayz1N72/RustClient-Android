@@ -98,3 +98,7 @@ commit_msg.txt
 *.patch
 !/app/src/main/cpp/worldtools/vendor/zstd/build/
 /.vs
+
+# RUST CLIENT build artifacts
+rust-core/target/
+app/src/main/jniLibs/arm64-v8a/librust_client_core.so

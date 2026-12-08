@@ -1,0 +1,24 @@
+[package]
+name = "rust_client_core"
+version = "1.0.0"
+edition = "2021"
+description = "RUST CLIENT native client core: modules, HUD state, profiles and configuration."
+license = "Apache-2.0"
+
+[lib]
+name = "rust_client_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = { version = "0.21", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
