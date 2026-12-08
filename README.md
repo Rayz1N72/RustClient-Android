@@ -1,3 +1,5 @@
+![Rust Client](https://raw.githubusercontent.com/Rayz1N72/images/main/e7fadff0-f31f-11f1-8b3a-d9c3ed939016.webp)
+
 RUST CLIENT
 An Android launcher and client for Minecraft Bedrock Edition
 
@@ -34,7 +36,7 @@ DEVELOPMENT
 Requirements: Android Studio, JDK 21+, Android SDK (API 28+), and Android NDK and CMake if native code is built.
 
 git clone https://github.com/Rayz1N72/RustClient-Android
-cd LeviLauncher-Android
+cd RustClient-Android
 ./gradlew assembleDebug
 
 The Gradle project name is rust-client. Install the official Minecraft app on your test device first.
