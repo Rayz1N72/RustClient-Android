@@ -204,20 +204,6 @@ public class BaseActivity extends AppCompatActivity {
         }
         refreshHistoryButtons();
 
-        View themeToggle = findViewById(R.id.nav_theme_toggle);
-        if (themeToggle instanceof ImageView) {
-            ThemeManager tm = new ThemeManager(this);
-            if (tm.canQuickToggle()) {
-                boolean dark = tm.getCurrentMode() == ThemeManager.MODE_DARK;
-                ((ImageView) themeToggle).setImageResource(dark ? R.drawable.ic_moon : R.drawable.ic_sun);
-                themeToggle.setVisibility(View.VISIBLE);
-                themeToggle.setOnClickListener(v -> new ThemeManager(this).setThemeMode(
-                        dark ? ThemeManager.MODE_LIGHT : ThemeManager.MODE_DARK));
-            } else {
-                themeToggle.setVisibility(View.GONE);
-            }
-        }
-
         View signIn = findViewById(R.id.nav_sign_in_button);
         if (signIn != null) {
             signIn.setOnClickListener(v -> {

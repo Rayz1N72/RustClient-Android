@@ -762,7 +762,7 @@ final class RuntimeConfigView {
             }
             if (choices.getChildCount() == 0) {
                 TextView empty = new TextView(context);
-                empty.setText(query.isEmpty() ? "No options available" : "No matching options");
+                empty.setText(query.isEmpty() ? R.string.runtime_no_options_available : R.string.runtime_no_matching_options);
                 empty.setTextColor(TEXT_SECONDARY);
                 empty.setTextSize(11);
                 choices.addView(empty);
@@ -845,7 +845,7 @@ final class RuntimeConfigView {
         }
 
         TextView available = new TextView(context);
-        available.setText("Available");
+        available.setText(R.string.runtime_available);
         available.setTextColor(TEXT_SECONDARY);
         available.setTextSize(11);
         available.setPadding(0, dp(8), 0, dp(4));
@@ -872,7 +872,7 @@ final class RuntimeConfigView {
             }
             if (choices.getChildCount() == 0) {
                 TextView empty = new TextView(context);
-                empty.setText(query.isEmpty() ? "No more options to add" : "No matching options");
+                empty.setText(query.isEmpty() ? R.string.runtime_no_more_options : R.string.runtime_no_matching_options);
                 empty.setTextColor(TEXT_SECONDARY);
                 empty.setTextSize(11);
                 choices.addView(empty);
@@ -886,7 +886,7 @@ final class RuntimeConfigView {
     private EditText buildSearchField(LinearLayout parent) {
         EditText search = new EditText(context);
         search.setSingleLine(true);
-        search.setHint("Search options");
+        search.setHint(R.string.runtime_search_options);
         search.setTextColor(TEXT_PRIMARY);
         search.setHintTextColor(TEXT_SECONDARY);
         search.setTextSize(12);
@@ -1178,8 +1178,8 @@ final class RuntimeConfigView {
         return array.toString();
     }
 
-    private static String keyName(int keyCode) {
-        if (keyCode == 0) return "None";
+    private String keyName(int keyCode) {
+        if (keyCode == 0) return context.getString(R.string.runtime_none);
         String name = KeyEvent.keyCodeToString(keyCode);
         return name.startsWith("KEYCODE_") ? name.substring(8).replace('_', ' ') : name;
     }

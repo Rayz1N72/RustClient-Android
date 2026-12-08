@@ -77,24 +77,24 @@ public final class NbtTreePanel extends LinearLayout {
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(WorldUi.dp(c, 4), 0, WorldUi.dp(c, 8), 0);
         upButton = WorldUi.backButton(c, this::up);
-        upButton.setContentDescription("Parent tag");
-        upButton.setTooltipText("Parent tag");
+        upButton.setContentDescription(c.getString(R.string.nbt_parent_tag));
+        upButton.setTooltipText(c.getString(R.string.nbt_parent_tag));
         bar.addView(upButton, new LayoutParams(WorldUi.dp(c, 40), WorldUi.dp(c, 44)));
         breadcrumb = WorldUi.text(c, "/", 12, true);
         breadcrumb.setSingleLine(true);
         breadcrumb.setGravity(Gravity.CENTER_VERTICAL);
         breadcrumb.setPadding(0, 0, WorldUi.dp(c, 8), 0);
-        breadcrumb.setTooltipText("Edit as SNBT");
+        breadcrumb.setTooltipText(c.getString(R.string.nbt_edit_snbt));
         breadcrumb.setOnClickListener(
                 v -> host.snbt(current(), tag -> replace(trail.get(trail.size() - 1), tag)));
         HorizontalScrollView path = new HorizontalScrollView(c);
         path.setHorizontalScrollBarEnabled(false);
         path.addView(breadcrumb, new ViewGroup.LayoutParams(-2, -1));
         bar.addView(path, new LayoutParams(0, -1, 1));
-        search = WorldUi.input(c, "Search tags", "", false);
+        search = WorldUi.input(c, c.getString(R.string.nbt_search_tags), "", false);
         bar.addView(search, new LayoutParams(WorldUi.dp(c, 144), WorldUi.dp(c, 36)));
         bar.addView(
-                WorldUi.iconButton(c, R.drawable.ic_add, "Add tag", this::add),
+                WorldUi.iconButton(c, R.drawable.ic_add, c.getString(R.string.nbt_add_tag), this::add),
                 new LayoutParams(WorldUi.dp(c, 40), WorldUi.dp(c, 44)));
         addView(bar, new LayoutParams(-1, WorldUi.dp(c, 48)));
         search.addTextChangedListener(
@@ -183,7 +183,7 @@ public final class NbtTreePanel extends LinearLayout {
         upButton.setAlpha(trail.size() > 1 ? 1f : .3f);
         if (!query.isEmpty()) {
             summary.setVisibility(VISIBLE);
-            summary.setText("Searching…");
+            summary.setText(R.string.nbt_searching);
             searchJob =
                     () -> {
                         List<Path> found = new ArrayList<>();
@@ -196,8 +196,8 @@ public final class NbtTreePanel extends LinearLayout {
                                     summary.setText(
                                             found.size()
                                                     + (found.size() >= 1000
-                                                            ? "+ matches"
-                                                            : " matches"));
+                                                            ? "+ " + getContext().getString(R.string.nbt_matches)
+                                                            : " " + getContext().getString(R.string.nbt_matches)));
                                     adapter.notifyDataSetChanged();
                                     list.scrollToPosition(0);
                                 });
@@ -217,7 +217,7 @@ public final class NbtTreePanel extends LinearLayout {
                 rows.add(child(current, tag.getList().get(i), i));
         } else rows.add(current);
         summary.setVisibility(rows.isEmpty() ? VISIBLE : GONE);
-        summary.setText("No tags");
+        summary.setText(R.string.nbt_no_tags);
         adapter.notifyDataSetChanged();
     }
 
@@ -293,11 +293,11 @@ public final class NbtTreePanel extends LinearLayout {
                         new LauncherDialogBuilder(c)
                                 .setTitle(
                                         row.tag.getName().isEmpty()
-                                                ? "Edit " + NbtTag.getTypeName(row.tag.getType())
+                                                ? c.getString(R.string.nbt_edit_type, NbtTag.getTypeName(row.tag.getType()))
                                                 : row.tag.getName())
                                 .setView(form)
-                                .setPositiveButton("Apply", null)
-                                .setNegativeButton("Cancel", null));
+                                .setPositiveButton(c.getString(R.string.nbt_apply), null)
+                                .setNegativeButton(c.getString(R.string.nbt_cancel), null));
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                 .setOnClickListener(
                         v -> {
@@ -320,14 +320,14 @@ public final class NbtTreePanel extends LinearLayout {
                                 dialog.dismiss();
                             } catch (IllegalArgumentException ex) {
                                 error.setText(
-                                        "Value is outside the range of "
-                                                + NbtTag.getTypeName(row.tag.getType()));
+                                        getContext().getString(R.string.nbt_value_out_of_range,
+                                                NbtTag.getTypeName(row.tag.getType())));
                             }
                         });
     }
 
     private void actions(Path row) {
-        String[] actions = {"Edit / open", "Rename", "Duplicate", "Replace with SNBT", "Delete"};
+        String[] actions = {getContext().getString(R.string.nbt_edit_open), getContext().getString(R.string.nbt_rename), getContext().getString(R.string.nbt_duplicate), getContext().getString(R.string.nbt_replace_snbt), getContext().getString(R.string.nbt_delete)};
         WorldUi.show(
                 getContext(),
                 new LauncherDialogBuilder(getContext())
@@ -342,7 +342,7 @@ public final class NbtTreePanel extends LinearLayout {
                                                 row.tag,
                                                 tag -> {
                                                     if (row.parent == null) {
-                                                        host.error("The root cannot be duplicated");
+                                                        host.error(getContext().getString(R.string.nbt_root_cannot_duplicate));
                                                         return;
                                                     }
                                                     if (row.parent.getType() == NbtTag.TAG_LIST) {
@@ -359,32 +359,32 @@ public final class NbtTreePanel extends LinearLayout {
 
     private void rename(Path row) {
         if (row.parent == null) {
-            host.error("The root name is preserved by the file format");
+            host.error(getContext().getString(R.string.nbt_root_name_preserved));
             return;
         }
         if (row.parent.getType() != NbtTag.TAG_COMPOUND) {
-            host.error("List entries use numeric indices");
+            host.error(getContext().getString(R.string.nbt_list_numeric_indices));
             return;
         }
         Context c = getContext();
-        EditText input = WorldUi.input(c, "Tag name", row.tag.getName(), false);
+        EditText input = WorldUi.input(c, c.getString(R.string.nbt_tag_name), row.tag.getName(), false);
         LinearLayout form = WorldUi.column(c, 16);
         form.addView(input);
         AlertDialog dialog =
                 WorldUi.show(
                         c,
                         new LauncherDialogBuilder(c)
-                                .setTitle("Rename tag")
+                                .setTitle(c.getString(R.string.nbt_rename_tag))
                                 .setView(form)
-                                .setPositiveButton("Rename", null)
-                                .setNegativeButton("Cancel", null));
+                                .setPositiveButton(c.getString(R.string.nbt_rename), null)
+                                .setNegativeButton(c.getString(R.string.nbt_cancel), null));
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                 .setOnClickListener(
                         v -> {
                             String name = input.getText().toString();
                             if (!name.equals(row.key)
                                     && row.parent.getCompound().containsKey(name)) {
-                                input.setError("Name already exists");
+                                input.setError(c.getString(R.string.nbt_name_exists));
                                 return;
                             }
                             row.parent.getCompound().remove(row.key);
@@ -398,16 +398,16 @@ public final class NbtTreePanel extends LinearLayout {
 
     private void remove(Path row) {
         if (row.parent == null) {
-            host.error("The root cannot be deleted");
+            host.error(getContext().getString(R.string.nbt_root_cannot_delete));
             return;
         }
         WorldUi.show(
                 getContext(),
                 new LauncherDialogBuilder(getContext())
-                        .setTitle("Delete tag?")
+                        .setTitle(getContext().getString(R.string.nbt_delete_tag_confirm))
                         .setMessage(row.label)
                         .setPositiveButton(
-                                "Delete",
+                                getContext().getString(R.string.nbt_delete),
                                 (d, w) -> {
                                     if (row.parent.getType() == NbtTag.TAG_COMPOUND)
                                         row.parent.getCompound().remove(row.key);
@@ -415,14 +415,14 @@ public final class NbtTreePanel extends LinearLayout {
                                     host.changed();
                                     refresh();
                                 })
-                        .setNegativeButton("Cancel", null));
+                        .setNegativeButton(getContext().getString(R.string.nbt_cancel), null));
     }
 
     private void replace(Path row, NbtTag tag) {
         if (row.parent != null
                 && row.parent.getType() == NbtTag.TAG_LIST
                 && tag.getType() != row.parent.getListType()) {
-            host.error("List entries must stay " + NbtTag.getTypeName(row.parent.getListType()));
+            host.error(getContext().getString(R.string.nbt_list_type_required, NbtTag.getTypeName(row.parent.getListType())));
             return;
         }
         tag.setName(row.tag.getName());
@@ -443,7 +443,7 @@ public final class NbtTreePanel extends LinearLayout {
     private void add() {
         NbtTag parent = current();
         if (parent.getType() != NbtTag.TAG_COMPOUND && parent.getType() != NbtTag.TAG_LIST) {
-            host.error("Select a compound or list to add a tag");
+            host.error(getContext().getString(R.string.nbt_select_compound_or_list));
             return;
         }
         if (parent.getType() == NbtTag.TAG_LIST && parent.getListType() != NbtTag.TAG_END) {
@@ -455,7 +455,7 @@ public final class NbtTreePanel extends LinearLayout {
         WorldUi.show(
                 getContext(),
                 new LauncherDialogBuilder(getContext())
-                        .setTitle("Tag type")
+                        .setTitle(getContext().getString(R.string.nbt_tag_type))
                         .setItems(types, (d, i) -> insert(parent, empty((byte) (i + 1)))));
     }
 
@@ -472,22 +472,22 @@ public final class NbtTreePanel extends LinearLayout {
 
     private void addNamed(NbtTag parent, NbtTag tag) {
         LinearLayout form = WorldUi.column(getContext(), 16);
-        EditText input = WorldUi.input(getContext(), "Tag name", tag.getName(), false);
+        EditText input = WorldUi.input(getContext(), getContext().getString(R.string.nbt_tag_name), tag.getName(), false);
         form.addView(input);
         AlertDialog dialog =
                 WorldUi.show(
                         getContext(),
                         new LauncherDialogBuilder(getContext())
-                                .setTitle("Add tag")
+                                .setTitle(getContext().getString(R.string.nbt_add_tag))
                                 .setView(form)
-                                .setPositiveButton("Add", null)
-                                .setNegativeButton("Cancel", null));
+                                .setPositiveButton(getContext().getString(R.string.nbt_add), null)
+                                .setNegativeButton(getContext().getString(R.string.nbt_cancel), null));
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                 .setOnClickListener(
                         v -> {
                             String name = input.getText().toString();
                             if (parent.getCompound().containsKey(name)) {
-                                input.setError("Name already exists");
+                                input.setError(getContext().getString(R.string.nbt_name_exists));
                                 return;
                             }
                             tag.setName(name);
@@ -566,7 +566,7 @@ public final class NbtTreePanel extends LinearLayout {
                     row.parent != null && row.parent.getType() == NbtTag.TAG_LIST
                             ? "[" + row.key + "]"
                             : row.tag.getName();
-            holder.name.setText(name.isEmpty() ? "Root" : name);
+            holder.name.setText(name.isEmpty() ? getContext().getString(R.string.nbt_root) : name);
             String value = preview(row.tag);
             holder.value.setText(
                     value.length() > 512 ? value.length() + " characters · tap to edit" : value);

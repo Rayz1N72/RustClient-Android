@@ -45,13 +45,13 @@ public class ThemeManager {
     }
 
     public void setThemeMode(int mode) {
-        int previous = prefs.getInt(THEME_MODE_KEY, MODE_DARK);
-        prefs.edit().putInt(THEME_MODE_KEY, mode).apply();
+        int previous = prefs.getInt(THEME_MODE_KEY, MODE_LIGHT);
+        prefs.edit().putInt(THEME_MODE_KEY, MODE_LIGHT).apply();
         updateNightMode();
-        if (previous != mode) {
+        if (previous != MODE_LIGHT) {
             sThemeChangeGeneration++;
         }
-        if (activity != null && previous != mode) {
+        if (activity != null && previous != MODE_LIGHT) {
             activity.recreate();
         }
     }
@@ -72,22 +72,8 @@ public class ThemeManager {
     }
 
     private void updateNightMode() {
-        int mode = getCurrentMode();
-        switch (mode) {
-            case MODE_LIGHT:
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-                break;
-            case MODE_DARK:
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-                break;
-            case MODE_SCHEDULE:
-            case MODE_SUN:
-                AppCompatDelegate.setDefaultNightMode(isScheduledDark()
-                        ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
-                break;
-            default:
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-        }
+        prefs.edit().putInt(THEME_MODE_KEY, MODE_LIGHT).apply();
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
     }
 
     /**
@@ -95,11 +81,9 @@ public class ThemeManager {
      * Returns true when the night mode changed; the caller recreates the activity.
      */
     public boolean refreshScheduledMode() {
-        int mode = getCurrentMode();
-        if (mode != MODE_SCHEDULE && mode != MODE_SUN) return false;
-        int wanted = isScheduledDark() ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO;
-        if (AppCompatDelegate.getDefaultNightMode() == wanted) return false;
-        AppCompatDelegate.setDefaultNightMode(wanted);
+        prefs.edit().putInt(THEME_MODE_KEY, MODE_LIGHT).apply();
+        if (AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_NO) return false;
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         sThemeChangeGeneration++;
         return true;
     }
@@ -120,18 +104,15 @@ public class ThemeManager {
     }
 
     public int getCurrentMode() {
-        int mode = prefs.getInt(THEME_MODE_KEY, MODE_DARK);
-        if (mode < MODE_FOLLOW_SYSTEM || mode > MODE_SUN) {
-            mode = MODE_DARK;
-            prefs.edit().putInt(THEME_MODE_KEY, mode).apply();
+        if (prefs.getInt(THEME_MODE_KEY, MODE_LIGHT) != MODE_LIGHT) {
+            prefs.edit().putInt(THEME_MODE_KEY, MODE_LIGHT).apply();
         }
-        return mode;
+        return MODE_LIGHT;
     }
 
     /** Quick toggle in the navigation, shown only for the manual light and dark modes (as on Windows). */
     public boolean canQuickToggle() {
-        int mode = getCurrentMode();
-        return mode == MODE_LIGHT || mode == MODE_DARK;
+        return false;
     }
 
     public static int getThemeChangeGeneration() {
@@ -139,8 +120,11 @@ public class ThemeManager {
     }
 
     public static int getSavedMode(Context context) {
-        return context.getSharedPreferences(THEME_PREFS, Context.MODE_PRIVATE)
-                .getInt(THEME_MODE_KEY, MODE_DARK);
+        SharedPreferences themePrefs = context.getSharedPreferences(THEME_PREFS, Context.MODE_PRIVATE);
+        if (themePrefs.getInt(THEME_MODE_KEY, MODE_LIGHT) != MODE_LIGHT) {
+            themePrefs.edit().putInt(THEME_MODE_KEY, MODE_LIGHT).apply();
+        }
+        return MODE_LIGHT;
     }
 
     /** Today's local sunrise and sunset as "HH:mm", computed like the Windows launcher. */

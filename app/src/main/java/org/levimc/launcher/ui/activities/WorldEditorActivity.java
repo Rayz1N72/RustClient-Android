@@ -69,16 +69,13 @@ import java.util.function.Consumer;
 
 public final class WorldEditorActivity extends BaseActivity implements NbtTreePanel.Host {
     public static final String EXTRA_WORLD_PATH = "world_path", EXTRA_WORLD_NAME = "world_name";
-    private static final String[] LAYERS = {
-        "Satellite",
-        "Cave",
-        "Slime chunks",
-        "Heightmap",
-        "Biomes",
-        "Foliage color",
-        "X-ray",
-        "Light"
-    };
+    private String[] layerLabels() {
+        return new String[]{getString(R.string.world_editor_layer_satellite),
+                getString(R.string.world_editor_layer_cave), getString(R.string.world_editor_layer_slime),
+                getString(R.string.world_editor_layer_heightmap), getString(R.string.world_editor_layer_biomes),
+                getString(R.string.world_editor_layer_foliage), getString(R.string.world_editor_layer_xray),
+                getString(R.string.world_editor_layer_light)};
+    }
 
     private static final class State {
         WorldSession session;
@@ -211,7 +208,7 @@ public final class WorldEditorActivity extends BaseActivity implements NbtTreePa
                 WorldUi.backButton(this, this::leave),
                 new LinearLayout.LayoutParams(dp(44), dp(44)));
         String name = getIntent().getStringExtra(EXTRA_WORLD_NAME);
-        TextView title = WorldUi.text(this, name == null ? "World" : name, 17, false);
+        TextView title = WorldUi.text(this, name == null ? getString(R.string.world_editor_world_fallback) : name, 17, false);
         title.setSingleLine(true);
         title.setEllipsize(android.text.TextUtils.TruncateAt.END);
         title.setPadding(dp(4), 0, dp(12), 0);
@@ -221,7 +218,7 @@ public final class WorldEditorActivity extends BaseActivity implements NbtTreePa
         tabs.setSelectedTabIndicatorColor(WorldUi.accent(this));
         tabs.setTabTextColors(WorldUi.color(this, R.color.text_secondary), WorldUi.accent(this));
         tabs.setBackgroundColor(android.graphics.Color.TRANSPARENT);
-        for (String tab : new String[] {"Map", "NBT", "Structures"}) {
+        for (String tab : new String[] {getString(R.string.world_editor_tab_map), getString(R.string.world_editor_tab_nbt), getString(R.string.world_editor_tab_structures)}) {
             TextView label = WorldUi.text(this, tab, 13, true);
             label.setGravity(Gravity.CENTER);
             label.setTextColor(
@@ -233,7 +230,7 @@ public final class WorldEditorActivity extends BaseActivity implements NbtTreePa
             tabs.addTab(tabs.newTab().setCustomView(label));
         }
         header.addView(tabs, new LinearLayout.LayoutParams(dp(268), -1));
-        saveButton = WorldUi.button(this, "Save", this::save);
+        saveButton = WorldUi.button(this, getString(R.string.world_editor_save), this::save);
         header.addView(saveButton, new LinearLayout.LayoutParams(dp(68), dp(42)));
         root.addView(header, new LinearLayout.LayoutParams(-1, dp(50)));
         FrameLayout area = new FrameLayout(this);
@@ -256,7 +253,7 @@ public final class WorldEditorActivity extends BaseActivity implements NbtTreePa
         progress.addView(
                 WorldUi.button(
                         this,
-                        "Cancel",
+                        getString(R.string.cancel),
                         () -> {
                             if (!saving && task != null) {
                                 task.cancel(true);
@@ -300,7 +297,7 @@ public final class WorldEditorActivity extends BaseActivity implements NbtTreePa
         toolbar.setPadding(dp(8), 0, dp(8), 0);
         layerButton =
                 WorldUi.button(
-                        this, LAYERS[state.settings.layer.ordinal()] + " ▾", this::chooseLayer);
+                        this, layerLabels()[state.settings.layer.ordinal()] + " ▾", this::chooseLayer);
         dimensionButton =
                 WorldUi.button(
                         this,
@@ -337,7 +334,7 @@ public final class WorldEditorActivity extends BaseActivity implements NbtTreePa
         mapArea.addView(map, new FrameLayout.LayoutParams(-1, -1));
         LinearLayout controls = new LinearLayout(this);
         controls.setGravity(Gravity.BOTTOM);
-        ImageView tools = WorldUi.iconButton(this, R.drawable.ic_add, "Tools", this::showTools);
+        ImageView tools = WorldUi.iconButton(this, R.drawable.ic_add, getString(R.string.world_editor_tools), this::showTools);
         tools.setBackground(WorldUi.ripple(this, WorldUi.color(this, R.color.surface), 12));
         tools.setImageTintList(ColorStateList.valueOf(WorldUi.accent(this)));
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(dp(44), dp(44));
@@ -347,11 +344,11 @@ public final class WorldEditorActivity extends BaseActivity implements NbtTreePa
         zoom.setBackground(WorldUi.background(this, WorldUi.color(this, R.color.surface), 12));
         zoom.addView(
                 WorldUi.iconButton(
-                        this, R.drawable.ic_world_zoom_in, "Zoom in", () -> map.zoom(1.5f)),
+                        this, R.drawable.ic_world_zoom_in, getString(R.string.world_editor_zoom_in), () -> map.zoom(1.5f)),
                 new LinearLayout.LayoutParams(dp(44), dp(44)));
         zoom.addView(
                 WorldUi.iconButton(
-                        this, R.drawable.ic_world_zoom_out, "Zoom out", () -> map.zoom(1 / 1.5f)),
+                        this, R.drawable.ic_world_zoom_out, getString(R.string.world_editor_zoom_out), () -> map.zoom(1 / 1.5f)),
                 new LinearLayout.LayoutParams(dp(44), dp(44)));
         controls.addView(zoom);
         FrameLayout.LayoutParams cp =
@@ -369,12 +366,12 @@ public final class WorldEditorActivity extends BaseActivity implements NbtTreePa
                 WorldUi.background(this, WorldUi.color(this, R.color.surface), 12));
         LinearLayout toolbar = new LinearLayout(this);
         toolbar.setGravity(Gravity.CENTER_VERTICAL);
-        recordSearch = WorldUi.input(this, "Search structures", "", false);
+        recordSearch = WorldUi.input(this, getString(R.string.world_editor_search_structures), "", false);
         toolbar.addView(recordSearch, new LinearLayout.LayoutParams(0, dp(38), 1));
         toolbar.addView(
                 WorldUi.button(
                         this,
-                        "Import",
+                        getString(R.string.world_editor_import),
                         () -> {
                             state.importMode = 1;
                             importFile.launch(new String[] {"*/*"});
@@ -420,7 +417,7 @@ public final class WorldEditorActivity extends BaseActivity implements NbtTreePa
         nbtPanel = new LinearLayout(this);
         nbtPanel.setPadding(dp(8), dp(8), dp(8), dp(8));
         LinearLayout choices = WorldUi.column(this, 0);
-        worldNbtButton = nbtChoice("World NBT", "level.dat", () -> openRecord(null, true));
+        worldNbtButton = nbtChoice(getString(R.string.world_editor_world_nbt), "level.dat", () -> openRecord(null, true));
         localPlayerButton =
                 nbtChoice(
                         "~local_player",
@@ -919,17 +916,17 @@ public final class WorldEditorActivity extends BaseActivity implements NbtTreePa
         WorldUi.show(
                 this,
                 new LauncherDialogBuilder(this)
-                        .setTitle("Map layer")
+                        .setTitle(getString(R.string.world_editor_map_layer))
                         .setSingleChoiceItems(
-                                LAYERS,
+                                layerLabels(),
                                 state.settings.layer.ordinal(),
                                 (d, i) -> {
                                     state.settings.layer = MapSettings.Layer.values()[i];
                                     if (i == 2) {
                                         state.settings.dimension = 0;
-                                        dimensionButton.setText("Overworld ▾");
+                                        dimensionButton.setText(getString(R.string.world_editor_overworld) + " ▾");
                                     }
-                                    layerButton.setText(LAYERS[i] + " ▾");
+                                    layerButton.setText(layerLabels()[i] + " ▾");
                                     d.dismiss();
                                     configureMap();
                                 }));
@@ -939,9 +936,9 @@ public final class WorldEditorActivity extends BaseActivity implements NbtTreePa
         WorldUi.show(
                 this,
                 new LauncherDialogBuilder(this)
-                        .setTitle("Dimension")
+                        .setTitle(getString(R.string.world_editor_dimension))
                         .setSingleChoiceItems(
-                                new String[] {"Overworld", "Nether", "The End"},
+                                new String[] {getString(R.string.world_editor_overworld), getString(R.string.world_editor_nether), getString(R.string.world_editor_the_end)},
                                 state.settings.dimension,
                                 (d, i) -> {
                                     state.settings.dimension = i;

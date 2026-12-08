@@ -3,6 +3,7 @@ package org.levimc.launcher.core.minecraft
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.preference.PreferenceManager
 import org.levimc.launcher.core.crash.CrashReporter
 import org.levimc.launcher.core.discord.DiscordPresence
@@ -15,6 +16,7 @@ class LauncherApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         context = applicationContext
         FeatureSettings.init(applicationContext)
         CrashReporter.init(this)

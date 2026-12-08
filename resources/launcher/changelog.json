@@ -1,8 +1,25 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.3",
-  "summary": "Minecraft now opens in landscape orientation while the launcher remains in portrait.",
+  "headline": "RUST CLIENT v1.8.4",
+  "summary": "The launcher now stays in light mode, with Personalization controls removed and more Turkish interface text translated.",
   "sections": [
+    {
+      "title": "v1.8.4 - Light theme and Turkish localization",
+      "items": [
+        {
+          "text": "Removed the Personalization settings tab and theme toggle; the launcher now always uses the light theme."
+        },
+        {
+          "text": "Added missing Turkish translations for the RUST CLIENT home screen and the Minecraft compatibility dialog."
+        },
+        {
+          "text": "Localized labels and dialogs in the world editor, NBT editor, and mod runtime configuration UI."
+        },
+        {
+          "text": "Validated with the Android debug build and unit tests; physical-device testing was unavailable."
+        }
+      ]
+    },
     {
       "title": "v1.8.3 - Landscape gameplay",
       "items": [

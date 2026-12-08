@@ -78,14 +78,10 @@ public class SettingsActivity extends BaseActivity {
     private static final String PAGE_PREFS = "settings_page_prefs";
     private static final String KEY_SELECTED_TAB = "selected_tab_index_v2";
     private static final String KEY_LEGACY_TAB = "selected_tab_index";
-    private static final String KEY_PERSONALIZE_SECTION = "personalize_section_index_v2";
-    private static final String KEY_LEGACY_PERSONALIZE_SECTION = "personalize_section_index";
     private static final String KEY_WAS_DARK = "settings_was_dark";
     private static final String KEY_EDIT_DARK = "edit_dark";
     private static final String ROW_TAG = "settings_row";
 
-    private static final int TAB_PERSONALIZE = 1;
-    private static final int SECTION_WALLPAPER = 1;
 
     // Order of the Windows "外观模式" tabs.
     private static final int[] THEME_MODES = {ThemeManager.MODE_LIGHT, ThemeManager.MODE_DARK,
@@ -115,10 +111,7 @@ public class SettingsActivity extends BaseActivity {
     private LinearLayout scrollContent;
     private SettingsNavigationView settingsTabs;
     private View[] sections;
-    private SettingsNavigationView personalizeTabs;
-    private View[] personalizeGroups;
     private int selectedTabIndex = 0;
-    private int personalizeSectionIndex = 0;
 
     private EditText searchInput;
     private TextView searchEmpty;
@@ -161,26 +154,17 @@ public class SettingsActivity extends BaseActivity {
         themeManager = new ThemeManager(this);
         pagePrefs = getSharedPreferences(PAGE_PREFS, MODE_PRIVATE);
 
-        selectedTabIndex = pagePrefs.contains(KEY_SELECTED_TAB)
+        selectedTabIndex = removePersonalizationTab(pagePrefs.contains(KEY_SELECTED_TAB)
                 ? pagePrefs.getInt(KEY_SELECTED_TAB, 0)
-                : migrateTabIndex(pagePrefs.getInt(KEY_LEGACY_TAB, 0));
-        personalizeSectionIndex = pagePrefs.contains(KEY_PERSONALIZE_SECTION)
-                ? pagePrefs.getInt(KEY_PERSONALIZE_SECTION, 0)
-                : migratePersonalizeSection(pagePrefs.getInt(KEY_LEGACY_PERSONALIZE_SECTION, 0));
+                : migrateTabIndex(pagePrefs.getInt(KEY_LEGACY_TAB, 0)));
         boolean dark = isDark();
         editDark = pagePrefs.getBoolean(KEY_WAS_DARK, dark) == dark
                 ? pagePrefs.getBoolean(KEY_EDIT_DARK, dark) : dark;
         if (savedInstanceState != null) {
-            selectedTabIndex = savedInstanceState.containsKey(KEY_SELECTED_TAB)
+            selectedTabIndex = removePersonalizationTab(savedInstanceState.containsKey(KEY_SELECTED_TAB)
                     ? savedInstanceState.getInt(KEY_SELECTED_TAB, selectedTabIndex)
                     : migrateTabIndex(savedInstanceState.getInt(KEY_LEGACY_TAB,
-                            pagePrefs.getInt(KEY_LEGACY_TAB, 0)));
-            personalizeSectionIndex = savedInstanceState.containsKey(KEY_PERSONALIZE_SECTION)
-                    ? savedInstanceState.getInt(KEY_PERSONALIZE_SECTION, personalizeSectionIndex)
-                    : migratePersonalizeSection(savedInstanceState.getInt(KEY_LEGACY_PERSONALIZE_SECTION,
-                            pagePrefs.getInt(KEY_LEGACY_PERSONALIZE_SECTION, 0)));
-            // Keep the light/dark editing tabs across a recreate, but start from the applied mode
-            // again when the appearance mode itself changed (as Windows does).
+                            pagePrefs.getInt(KEY_LEGACY_TAB, 0))));
             if (savedInstanceState.getBoolean(KEY_WAS_DARK, dark) == dark) {
                 editDark = savedInstanceState.getBoolean(KEY_EDIT_DARK, dark);
             }
@@ -213,13 +197,10 @@ public class SettingsActivity extends BaseActivity {
         setupSearch();
         setupBasicSection();
         pkgSettingsSection = new SettingsCard(this, findViewById(R.id.pkg_settings_card));
-        setupThemeSection();
-        setupWallpaperSection();
         setupUpdatesSection();
         setupAboutSection();
 
         selectTab(selectedTabIndex, false);
-        selectPersonalizeSection(personalizeSectionIndex);
 
         String query = getIntent() != null ? getIntent().getStringExtra(EXTRA_SEARCH) : null;
         if (savedInstanceState == null && query != null && !query.trim().isEmpty()) {
@@ -231,7 +212,6 @@ public class SettingsActivity extends BaseActivity {
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putInt(KEY_SELECTED_TAB, selectedTabIndex);
-        outState.putInt(KEY_PERSONALIZE_SECTION, personalizeSectionIndex);
         outState.putBoolean(KEY_EDIT_DARK, editDark);
         outState.putBoolean(KEY_WAS_DARK, isDark());
     }
@@ -255,7 +235,6 @@ public class SettingsActivity extends BaseActivity {
         settingsTabs.setVertical(landscape);
         settingsTabs.setItems(
                 getString(R.string.settings_tab_basic),
-                getString(R.string.settings_tab_personalize),
                 getString(R.string.settings_tab_components),
                 getString(R.string.settings_tab_privacy),
                 getString(R.string.settings_ui_tab_updates),
@@ -282,23 +261,11 @@ public class SettingsActivity extends BaseActivity {
 
         sections = new View[]{
                 findViewById(R.id.section_basic),
-                findViewById(R.id.section_personalize),
                 findViewById(R.id.section_components),
                 findViewById(R.id.section_privacy),
                 findViewById(R.id.section_updates),
                 findViewById(R.id.section_about)};
 
-        personalizeTabs = findViewById(R.id.personalize_tabs);
-        personalizeTabs.setItems(
-                getString(R.string.settings_ui_section_theme),
-                getString(R.string.settings_ui_section_wallpaper));
-        personalizeGroups = new View[]{
-                findViewById(R.id.personalize_theme_group),
-                findViewById(R.id.personalize_wallpaper_group)};
-        personalizeTabs.setOnSegmentSelectedListener(index -> {
-            selectPersonalizeSection(index);
-            scrollView.scrollTo(0, 0);
-        });
     }
 
     private static int migrateTabIndex(int index) {
@@ -306,8 +273,9 @@ public class SettingsActivity extends BaseActivity {
         return index > 3 ? index - 1 : index;
     }
 
-    private static int migratePersonalizeSection(int index) {
-        return index == 2 ? SECTION_WALLPAPER : 0;
+    private static int removePersonalizationTab(int index) {
+        if (index <= 1) return 0;
+        return index - 1;
     }
 
     private void selectTab(int index, boolean animate) {
@@ -330,18 +298,6 @@ public class SettingsActivity extends BaseActivity {
                 section.setVisibility(View.GONE);
             }
         }
-    }
-
-    private void selectPersonalizeSection(int index) {
-        if (index < 0 || index >= personalizeGroups.length) index = 0;
-        clearHighlight();
-        personalizeSectionIndex = index;
-        pagePrefs.edit().putInt(KEY_PERSONALIZE_SECTION, index).apply();
-        personalizeTabs.setSelectedIndex(index, false);
-        for (int i = 0; i < personalizeGroups.length; i++) {
-            personalizeGroups[i].setVisibility(i == index ? View.VISIBLE : View.GONE);
-        }
-        if (index == SECTION_WALLPAPER) updateBgImageUI();
     }
 
     // #endregion
@@ -385,14 +341,6 @@ public class SettingsActivity extends BaseActivity {
                     return;
                 }
             }
-            if (tab == TAB_PERSONALIZE) {
-                for (int i = 0; i < personalizeGroups.length; i++) {
-                    if (personalizeTabs.getSegment(i).getText().toString().toLowerCase(Locale.getDefault()).contains(query)) {
-                        jumpTo(tab, i, null);
-                        return;
-                    }
-                }
-            }
             if (settingsTabs.getSegment(tab).getText().toString().toLowerCase(Locale.getDefault()).contains(query)) {
                 jumpTo(tab, -1, null);
                 return;
@@ -416,20 +364,13 @@ public class SettingsActivity extends BaseActivity {
     private boolean isRowAvailable(View row, View section) {
         View v = row;
         while (v != null && v != section) {
-            boolean switchable = false;
-            for (View group : personalizeGroups) if (group == v) switchable = true;
-            if (!switchable && v.getVisibility() == View.GONE) return false;
+            if (v.getVisibility() == View.GONE) return false;
             v = v.getParent() instanceof View ? (View) v.getParent() : null;
         }
         return true;
     }
 
     private int subSectionOf(View row) {
-        View v = row;
-        while (v != null) {
-            for (int i = 0; i < personalizeGroups.length; i++) if (personalizeGroups[i] == v) return i;
-            v = v.getParent() instanceof View ? (View) v.getParent() : null;
-        }
         return -1;
     }
 
@@ -451,7 +392,6 @@ public class SettingsActivity extends BaseActivity {
 
     private void jumpTo(int tab, int subSection, View row) {
         if (tab != selectedTabIndex) selectTab(tab, false);
-        if (subSection >= 0 && subSection != personalizeSectionIndex) selectPersonalizeSection(subSection);
         scrollView.post(() -> {
             if (row == null) {
                 scrollView.smoothScrollTo(0, 0);
