@@ -26,7 +26,7 @@
     <string name="no_mods_found">Моды не найдены</string>
     <string name="mod_load_order">Порядок загрузки: %d</string>
     <string name="drag_to_reorder">Перетащите для изменения порядка</string>
-    <string name="mod_reordered">Порядок модов обновлен</string>
+    <string name="mod_reordered">Порядок модов обновлён</string>
 
     <!-- About -->
     <string name="about_title">☕ О приложении</string>
@@ -50,13 +50,13 @@
     <string name="loading">Загрузка…</string>
 
     <string name="import_confirmation_title">Импортировать моды</string>
-    <string name="import_confirmation_message">Вы уверены в том что хотите импортировать выбранные %d файлы модов?</string>
+    <string name="import_confirmation_message">Вы уверены, что хотите импортировать выбранные файлы модов (%d)?</string>
     <string name="import_so_plugin_title">Импорт SO-плагина</string>
     <string name="plugin_name_label">Название плагина</string>
     <string name="plugin_type_label">Тип</string>
     <string name="plugin_version_label">Версия</string>
     <string name="import_button">Импорт</string>
-    <string name="overwrite_file_title">Файл Уже Существует</string>
+    <string name="overwrite_file_title">Файл уже существует</string>
     <string name="overwrite_file_message">Файл %s уже существует. Вы хотите перезаписать его?</string>
     <string name="overwrite">Перезаписать</string>
     <string name="skip">Пропустить</string>
@@ -71,8 +71,8 @@
     <string name="cancel">Отмена</string>
 
     <!-- Feedback -->
-    <string name="files_processed">Успешно добавлены файлы мода %d</string>
-    <string name="user_cancelled">Импорт отменен пользователем</string>
+    <string name="files_processed">Успешно обработано файлов модов: %d</string>
+    <string name="user_cancelled">Импорт отменён пользователем</string>
 
 
     <string name="exit">Выйти</string>
@@ -88,13 +88,13 @@
     <string name="install_done">Установка завершена, версия: %1$s</string>
 
     <string name="illegal_apk_title">Нелегальный APK</string>
-    <string name="not_mc_apk">Не APK Minecraft</string>
+    <string name="not_mc_apk">Это не APK-файл Minecraft</string>
     <string name="not_apk_or_apks">Пожалуйста, выберите файл APK или APKS</string>
 
     <string name="not_found_version">Версия не найдена</string>
 
     <string name="installing_title">Установка…</string>
-    <string name="installing_message">Пожалуйста подождите, идет установка Minecraft</string>
+    <string name="installing_message">Пожалуйста, подождите: устанавливается Minecraft</string>
 
     <string name="enable_debug_log">Включить журнал отладки</string>
 
@@ -115,10 +115,10 @@
 
 
     <string name="unknown_sources_permission_title">Разрешение на установку</string>
-    <string name="unknown_sources_permission_message">Чтобы установить или обновить это приложение, пожалуйста выдайте разрешение на установку неизвестных приложений. Нажмите "Выдать" чтобы открыть настройки системы, выдайте разрешение для этого приложения, и вернитесь чтобы продолжить.</string>
+    <string name="unknown_sources_permission_message">Чтобы установить или обновить это приложение, предоставьте разрешение на установку неизвестных приложений. Нажмите «Выдать», чтобы открыть системные настройки, разрешите установку для этого приложения и вернитесь сюда, чтобы продолжить.</string>
 
     <string name="check_update">Проверить обновления</string>
-    <string name="version_prefix">Версия :</string>
+    <string name="version_prefix">Версия: </string>
     <string name="unknown_error">Неизвестная ошибка</string>
     <string name="preloader_sigs_title">Данные среды выполнения</string>
     <string name="preloader_sigs_last_update">Последнее обновление: %1$s</string>
@@ -380,7 +380,7 @@
     <string name="discard">Сбросить</string>
 
     <!-- Custom Flat World -->
-    <string name="custom_flat_world">Настраиваемый плоский мир</string>
+    <string name="custom_flat_world">Плоский мир с настройками</string>
     <string name="world_name">Название мира</string>
     <string name="enter_world_name">Введите название мира</string>
     <string name="biome">Биом</string>
@@ -410,14 +410,14 @@
     </plurals>
 
     <!-- Play Store Validation -->
-    <string name="minecraft_playstore_required_title">Требуется версия из Play Маркета</string>
-    <string name="minecraft_playstore_required_message">Этот лаунчер работает только с официальным приложением Minecraft из Google Play Маркета. Пожалуйста, установите версию из Play Маркета, чтобы продолжить.</string>
+    <string name="minecraft_playstore_required_title">Совместимость с Minecraft</string>
+    <string name="minecraft_playstore_required_message">RUST CLIENT работает с официальной Minecraft Bedrock Edition, установленной из Google Play или совместимого APK.</string>
     <string name="buy_minecraft">Получить Minecraft</string>
     <string name="minecraft_not_installed_title">Minecraft не установлен</string>
-    <string name="minecraft_not_installed_message">Похоже, что Minecraft не установлен на вашем устройстве. Пожалуйста, установите его из Google Play Маркета, чтобы использовать этот лаунчер.</string>
+    <string name="minecraft_not_installed_message">Minecraft Bedrock Edition не установлена на вашем устройстве. Установите официальное приложение из Google Play или совместимого APK, чтобы использовать RUST CLIENT.</string>
     <string name="install_minecraft">Установить Minecraft</string>
     <string name="genuine_badge_label">Лицензия не подтверждена</string>
-    <string name="invalid_license_detected_toast">Обнаружена нелицензионная версия Minecraft. Убедитесь, что Minecraft установлен из Google Play Маркета</string>
+    <string name="invalid_license_detected_toast">Не удалось подтвердить лицензию Minecraft.</string>
 
     <string name="full_mods_title">Моды</string>
     <string name="total_mods">Всего модов:</string>
@@ -469,7 +469,7 @@
     <string name="mod_filename_format">Файл: %s</string>
     <string name="mod_enable_status">Состояние включения</string>
     <string name="mod_icon_content_description">Значок мода</string>
-    <string name="mod_author_byline">Автор: %s</string>
+    <string name="mod_author_byline">Автор: %1$s</string>
     <string name="mod_version_chip">Версия %s</string>
     <string name="mod_metadata_title">Информация</string>
     <string name="mod_actions_title">Действия</string>
@@ -1147,4 +1147,104 @@
     <string name="bg_media_blur_unavailable">Android 12+</string>
     <string name="screenshot_saved">Снимок экрана сохранён</string>
     <string name="backup_select_downloads">Выберите папку «Загрузки» (Downloads), чтобы сохранять резервные копии в Downloads/RUST CLIENT/Backups.</string>
+
+    <!-- Newly localized home, NBT, runtime, and world editor strings -->
+    <string name="rust_home_tagline">Клиент и лаунчер Bedrock</string>
+    <string name="rust_home_minecraft">MINECRAFT</string>
+    <string name="rust_home_detecting">Определение…</string>
+    <string name="rust_home_compatible">Совместимо</string>
+    <string name="rust_home_incompatible">Несовместимо</string>
+    <string name="rust_home_not_installed">Не установлена</string>
+    <string name="rust_home_version">Minecraft %1$s</string>
+    <string name="rust_home_architecture">Архитектура</string>
+    <string name="rust_home_source_label">Источник</string>
+    <string name="rust_home_auto">Автоматически</string>
+    <string name="rust_home_source_play">Google Play</string>
+    <string name="rust_home_source_apk">Установка APK</string>
+    <string name="rust_home_account">УЧЁТНАЯ ЗАПИСЬ XBOX</string>
+    <string name="rust_home_signed_out">Вход не выполнен</string>
+    <string name="rust_home_sign_in">Войти</string>
+    <string name="rust_home_manage">Управление</string>
+    <string name="rust_home_launch">ЗАПУСТИТЬ MINECRAFT</string>
+    <string name="rust_home_launch_hint">Minecraft запустится со включённым внутриигровым меню RUST CLIENT.</string>
+    <string name="rust_home_content_tools">КОНТЕНТ И МОДЫ</string>
+    <string name="rust_home_mods_title">Моды</string>
+    <string name="rust_home_mods_hint">Загружайте установленные моды и управляйте ими</string>
+    <string name="rust_home_resource_packs_title">Наборы ресурсов</string>
+    <string name="rust_home_resource_packs_hint">Импортируйте наборы и управляйте ими</string>
+    <string name="rust_home_quick">БЫСТРЫЙ ДОСТУП</string>
+    <string name="rust_home_language">Язык</string>
+    <string name="rust_home_support">Поддержка</string>
+    <string name="rust_home_core_loading">Запуск ядра Rust…</string>
+    <string name="rust_home_core_ready">Ядро Rust активно · модулей: %1$d · профиль: %2$s</string>
+    <string name="rust_home_core_unavailable">Не удалось загрузить ядро Rust.</string>
+    <string name="rust_home_disclaimer">Неофициальный лаунчер. Требуется лицензированная копия Minecraft Bedrock Edition.</string>
+    <string name="rust_home_version_footer">RUST CLIENT %1$s · ядро Rust %2$s</string>
+    <string name="minecraft_incompatible_title">Несовместимая версия Minecraft</string>
+    <string name="minecraft_incompatible_message">Эту установку Minecraft нельзя запустить через RUST CLIENT.
+
+%1$s</string>
+    <string name="nbt_parent_tag">Родительский тег</string>
+    <string name="nbt_edit_snbt">Редактировать как SNBT</string>
+    <string name="nbt_search_tags">Поиск тегов</string>
+    <string name="nbt_add_tag">Добавить тег</string>
+    <string name="nbt_searching">Поиск…</string>
+    <string name="nbt_matches">совпадений</string>
+    <string name="nbt_no_tags">Теги отсутствуют</string>
+    <string name="nbt_edit_type">Изменить %1$s</string>
+    <string name="nbt_apply">Применить</string>
+    <string name="nbt_cancel">Отмена</string>
+    <string name="nbt_value_out_of_range">Значение вне допустимого диапазона: %1$s</string>
+    <string name="nbt_edit_open">Изменить / открыть</string>
+    <string name="nbt_rename">Переименовать</string>
+    <string name="nbt_duplicate">Дублировать</string>
+    <string name="nbt_replace_snbt">Заменить на SNBT</string>
+    <string name="nbt_delete">Удалить</string>
+    <string name="nbt_root_cannot_duplicate">Корневой элемент нельзя дублировать</string>
+    <string name="nbt_root_name_preserved">Имя корневого элемента сохраняется форматом файла</string>
+    <string name="nbt_list_numeric_indices">Элементы списка используют числовые индексы</string>
+    <string name="nbt_tag_name">Имя тега</string>
+    <string name="nbt_rename_tag">Переименовать тег</string>
+    <string name="nbt_name_exists">Имя уже используется</string>
+    <string name="nbt_delete_tag_confirm">Удалить тег?</string>
+    <string name="nbt_list_type_required">Элементы списка должны иметь тип %1$s</string>
+    <string name="nbt_select_compound_or_list">Выберите составной тег или список, чтобы добавить тег</string>
+    <string name="nbt_tag_type">Тип тега</string>
+    <string name="nbt_add">Добавить</string>
+    <string name="nbt_root_cannot_delete">Корневой элемент нельзя удалить</string>
+    <string name="nbt_root">Корень</string>
+    <string name="runtime_available">Доступно</string>
+    <string name="runtime_search_options">Поиск параметров</string>
+    <string name="runtime_no_options_available">Нет доступных параметров</string>
+    <string name="runtime_no_matching_options">Подходящие параметры не найдены</string>
+    <string name="runtime_no_more_options">Больше нечего добавить</string>
+    <string name="runtime_none">Нет</string>
+    <string name="world_editor_tab_map">Карта</string>
+    <string name="world_editor_tab_nbt">NBT</string>
+    <string name="world_editor_tab_structures">Структуры</string>
+    <string name="world_editor_world_fallback">Мир</string>
+    <string name="world_editor_tools">Инструменты</string>
+    <string name="world_editor_zoom_in">Увеличить</string>
+    <string name="world_editor_zoom_out">Уменьшить</string>
+    <string name="world_editor_search_structures">Поиск структур</string>
+    <string name="world_editor_import">Импортировать</string>
+    <string name="world_editor_world_nbt">NBT мира</string>
+    <string name="world_editor_map_layer">Слой карты</string>
+    <string name="world_editor_dimension">Измерение</string>
+    <string name="world_editor_overworld">Верхний мир</string>
+    <string name="world_editor_nether">Нижний мир</string>
+    <string name="world_editor_the_end">Край</string>
+    <string name="world_editor_layer_satellite">Спутниковый режим</string>
+    <string name="world_editor_layer_cave">Пещеры</string>
+    <string name="world_editor_layer_slime">Слайм-чанки</string>
+    <string name="world_editor_layer_heightmap">Карта высот</string>
+    <string name="world_editor_layer_biomes">Биомы</string>
+    <string name="world_editor_layer_foliage">Цвет листвы</string>
+    <string name="world_editor_layer_xray">Рентген</string>
+    <string name="world_editor_layer_light">Освещение</string>
+    <string name="world_editor_close">Закрыть</string>
+    <string name="world_editor_advanced_nbt">Расширенный редактор NBT</string>
+    <string name="world_editor_save">Сохранить</string>
+    <string name="world_editor_export">Экспортировать</string>
+
 </resources>

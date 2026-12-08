@@ -31,14 +31,14 @@
     <!-- About -->
     <string name="about_title">☕ Tentang</string>
     <string name="copyright">©2024–2026 LeviMC. Seluruh hak cipta dilindungi.</string>
-    <string name="font_license">Aplikasi ini menggunakan font Misans..</string>
+    <string name="font_license">Aplikasi ini menggunakan font Misans.</string>
     <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
     <string name="quick_actions_title">Tindakan Cepat</string>
     <string name="content_mgmt_section_title">Manajemen Konten</string>
     <string name="misc_section_title">Lain-lain</string>
     <string name="view_all">Lihat Semua →</string>
-    <string name="content_management_subtitle">Kelola Dunia, Paket Sumber Daya and Paket Perilaku</string>
-    <string name="import_apk_subtitle">Install Minecraft Dari APK Atau APKS file</string>
+    <string name="content_management_subtitle">Kelola dunia, paket sumber daya, dan paket perilaku</string>
+    <string name="import_apk_subtitle">Instal Minecraft dari file APK atau APKS</string>
     <string name="ms_add_account">Tambahkan Akun</string>
     <string name="ms_add_account_subtitle">Masuk dengan Microsoft</string>
 
@@ -59,7 +59,7 @@
     <string name="overwrite_file_title">File Sudah Ada</string>
     <string name="overwrite_file_message">File %s sudah ada. Apakah Anda ingin menimpanya?</string>
     <string name="overwrite">Timpa</string>
-    <string name="skip">Melewati</string>
+    <string name="skip">Lewati</string>
     <string name="confirm">Konfirmasi</string>
     <string name="retry">Coba Lagi</string>
 
@@ -139,7 +139,7 @@
     <string name="dialog_title_incompatible_mods">Mod Tidak Kompatibel Dilewati</string>
     <string name="dialog_message_incompatible_mods">Beberapa mod yang aktif tidak kompatibel dengan versi Minecraft saat ini %1$s dan dilewati:\n\n%2$s</string>
     <string name="dialog_title_disable_version_isolation">Nonaktifkan Isolasi Versi</string>
-    <string name="dialog_message_disable_version_isolation">Anda mencoba menjalankan versi yang sudah terpasang dengan isolasi versi diaktifkan. Harap nonaktifkan isolasi versi untuk melanjutkan..</string>
+    <string name="dialog_message_disable_version_isolation">Anda mencoba menjalankan versi yang sudah terpasang dengan isolasi versi aktif. Nonaktifkan isolasi versi untuk melanjutkan.</string>
     <string name="dialog_positive_disable">Matikan</string>
     <string name="dialog_positive_ok">OK</string>
     <string name="delete_account_title">Hapus Akun</string>
@@ -181,7 +181,7 @@
     <string name="error_no_browser">Tidak ada peramban yang tersedia.</string>
     <!-- License & Security -->
     <string name="eula_title">Perjanjian lisensi RUST CLIENT</string>
-    <string name="eula_message"><b>Selamat datang di RUST CLIENT</b>\n\nBy using this software you agree to:\n\n• This is an <b>unofficial</b> Minecraft launcher\n• You must own a <b>licensed</b> copy of Minecraft\n• Any form of piracy or cheating is prohibited\n• Mods/resource packs are used at your own risk\n• Not affiliated with Mojang/Microsoft\n\nContinued use constitutes agreement</string>
+    <string name="eula_message"><b>Selamat datang di RUST CLIENT</b>\n\nDengan menggunakan perangkat lunak ini, Anda menyetujui hal-hal berikut:\n\n• Ini adalah peluncur Minecraft yang <b>tidak resmi</b>\n• Anda harus memiliki salinan Minecraft yang <b>berlisensi</b>\n• Segala bentuk pembajakan atau kecurangan dilarang\n• Penggunaan mod/paket sumber daya menjadi risiko Anda sendiri\n• Tidak berafiliasi dengan Mojang/Microsoft\n\nDengan terus menggunakan perangkat lunak ini, Anda menyatakan setuju</string>
     <string name="eula_agree">Terima</string>
     <string name="eula_exit">Tolak</string>
 
@@ -189,8 +189,8 @@
     <!-- Version Management -->
     <string name="dialog_title_delete_version">Hapus Versi</string>
     <string name="dialog_message_delete_version">Apakah Anda yakin ingin menghapus versi kustom ini? Tindakan ini tidak dapat dibatalkan.</string>
-    <string name="dialog_positive_delete">Menghapus</string>
-    <string name="dialog_negative_cancel">Membatalkan</string>
+    <string name="dialog_positive_delete">Hapus</string>
+    <string name="dialog_negative_cancel">Batal</string>
     <string name="toast_delete_success">Penghapusan berhasil</string>
     <string name="toast_delete_failed">Penghapusan gagal: %1$s</string>
     <string name="error_delete_builtin_version">Tidak dapat menghapus versi bawaan</string>
@@ -201,7 +201,7 @@
     <string name="invalid_mcmod_package_title">Paket .mcmod Tidak Valid</string>
     <string name="invalid_mcmod_package_message">File .mcmod berisi tepat isi dari mods/&lt;name&gt;/: manifest.json di root-nya, dengan \"name\" sebagai nama folder, \"type\": \"preload-native\" dan file .so sebagai \"entry\".</string>
     <string name="mod_import_refused_by_packages">Tidak dapat mengimpor ke mods/%1$s: %2$s. Perbarui atau hapus melalui manajer paket.</string>
-    <string name="error_versions">Versi Yang Rusak</string>
+    <string name="error_versions">Versi Bermasalah</string>
 
     <string name="dialog_title_delete_mod">Hapus Mod</string>
     <string name="dialog_message_delete_mod">Apakah Anda yakin ingin menghapus mod ini?</string>
@@ -301,11 +301,11 @@
     <string name="worlds_title">Dunia</string>
     <string name="resource_packs_title">Paket Sumber Daya</string>
     <string name="behavior_packs_title">Paket Perilaku</string>
-    <string name="skin_packs_title">Paket Kulit(skin)</string>
+    <string name="skin_packs_title">Paket Skin</string>
     <string name="worlds_category">Dunia</string>
     <string name="resource_packs_category">Paket Sumber Daya</string>
     <string name="behavior_packs_category">Paket Perilaku</string>
-    <string name="skin_packs_category">Paket Kulit(skin)</string>
+    <string name="skin_packs_category">Paket Skin</string>
     <string name="screenshots_category">Tangkapan Layar</string>
     <string name="servers_category">Server</string>
     <string name="storage_internal">Internal</string>
@@ -333,8 +333,8 @@
     <string name="world_last_played">Terakhir dimainkan: %s</string>
     <string name="import_world">Impor Dunia</string>
     <string name="export_world">Ekspor Dunia</string>
-    <string name="delete_world">Menghapus Dunia</string>
-    <string name="backup_world">Cadangan Dunia</string>
+    <string name="delete_world">Hapus Dunia</string>
+    <string name="backup_world">Cadangkan Dunia</string>
     <string name="export">Ekspor</string>
     <string name="backup">Cadangkan</string>
     <string name="delete">Hapus</string>
@@ -343,16 +343,16 @@
     <!-- Resource Pack Management -->
     <string name="import_resource_pack">Impor Paket Sumber Daya</string>
     <string name="import_behavior_pack">Impor Paket Perilaku</string>
-    <string name="import_skin_pack">Impor Paket Kulit(skin)</string>
+    <string name="import_skin_pack">Impor Paket Skin</string>
     <string name="delete_resource_pack">Hapus Paket Sumber Daya</string>
-    <string name="delete_skin_pack">Hapus Paket Kulit(skin)</string>
+    <string name="delete_skin_pack">Hapus Paket Skin</string>
     <string name="delete_behavior_pack">Hapus Paket Perilaku</string>
 
     <!-- Content Operations -->
     <string name="confirm_delete_world">Apakah Anda yakin ingin menghapus dunia ini? Tindakan ini tidak dapat dibatalkan.</string>
     <string name="confirm_delete_resource_pack">Apakah Anda yakin ingin menghapus paket sumber daya ini? Tindakan ini tidak dapat dibatalkan.</string>
     <string name="confirm_delete_behavior_pack">Apakah Anda yakin ingin menghapus paket perilaku ini? Tindakan ini tidak dapat dibatalkan.</string>
-    <string name="confirm_delete_skin_pack">Apakah Anda yakin ingin menghapus paket kulit(skin) ini? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="confirm_delete_skin_pack">Apakah Anda yakin ingin menghapus paket skin ini? Tindakan ini tidak dapat dibatalkan.</string>
     <string name="importing_content">Mengimpor konten…</string>
     <string name="exporting_world">Mengekspor dunia…</string>
     <string name="exporting_pack">Mengekspor paket…</string>
@@ -373,11 +373,11 @@
     <string name="no_editable_properties">Tidak ditemukan properti yang dapat diedit.</string>
     <string name="no_data">Tidak ada data</string>
     <string name="error_loading_world">Kesalahan saat memuat dunia</string>
-    <string name="world_saved">Dunia berhasil diselamatkan</string>
+    <string name="world_saved">Dunia berhasil disimpan</string>
     <string name="save_failed">Penyimpanan gagal</string>
     <string name="unsaved_changes">Perubahan yang Belum Disimpan</string>
-    <string name="discard_changes_message">Anda memiliki perubahan yang belum disimpan. Apakah Anda ingin menghapusnya?</string>
-    <string name="discard">Membuang/Menghapus</string>
+    <string name="discard_changes_message">Anda memiliki perubahan yang belum disimpan. Apakah Anda ingin membuangnya?</string>
+    <string name="discard">Buang</string>
 
     <!-- Custom Flat World -->
     <string name="custom_flat_world">Dunia Datar Kustom</string>
@@ -408,14 +408,14 @@
     </plurals>
 
     <!-- Play Store Validation -->
-    <string name="minecraft_playstore_required_title">Versi Play Store Diperlukan</string>
-    <string name="minecraft_playstore_required_message">Peluncur ini hanya berfungsi dengan aplikasi Minecraft resmi dari Google Play Store. Silakan instal versi Play Store untuk melanjutkan.</string>
-    <string name="buy_minecraft">Dapatkan Minecraft Di Play Store</string>
+    <string name="minecraft_playstore_required_title">Kompatibilitas Minecraft</string>
+    <string name="minecraft_playstore_required_message">RUST CLIENT berfungsi dengan Minecraft Bedrock Edition resmi, baik yang diinstal dari Google Play maupun dari APK yang kompatibel.</string>
+    <string name="buy_minecraft">Dapatkan Minecraft</string>
     <string name="minecraft_not_installed_title">Minecraft Belum Terinstal</string>
-    <string name="minecraft_not_installed_message">Minecraft belum terpasang di perangkat Anda. Silakan instal dari Google Play Store untuk menggunakan peluncur ini.</string>
+    <string name="minecraft_not_installed_message">Minecraft Bedrock Edition belum terpasang di perangkat Anda. Instal aplikasi resmi (dari Google Play atau APK yang kompatibel) untuk menggunakan RUST CLIENT.</string>
     <string name="install_minecraft">Instal Minecraft</string>
-    <string name="genuine_badge_label">Lisensi tidak ter-verifikasi</string>
-    <string name="invalid_license_detected_toast">Minecraft palsu terdeteksi. Pastikan Minecraft Anda berasal dari Google Play Store.</string>
+    <string name="genuine_badge_label">Lisensi tidak terverifikasi</string>
+    <string name="invalid_license_detected_toast">Lisensi Minecraft tidak dapat diverifikasi.</string>
 
     <string name="full_mods_title">Mod </string>
     <string name="total_mods">Total mod:</string>
@@ -465,9 +465,9 @@
     <string name="mod_enabled">Mod diaktifkan</string>
     <string name="mod_disabled">Mod dinonaktifkan</string>
     <string name="mod_filename_format">Berkas: %s</string>
-    <string name="mod_enable_status">Status</string>
+    <string name="mod_enable_status">Status aktivasi</string>
     <string name="mod_icon_content_description">Ikon mod</string>
-    <string name="mod_author_byline">oleh %s</string>
+    <string name="mod_author_byline">Oleh %1$s</string>
     <string name="mod_version_chip">Versi %s</string>
     <string name="mod_metadata_title">Informasi</string>
     <string name="mod_actions_title">Tindakan</string>
@@ -488,7 +488,7 @@
     <string name="mod_config_load_failed">Gagal memuat konfigurasi: %s</string>
     <string name="mod_config_save_failed">Gagal menyimpan konfigurasi</string>
     <string name="mod_config_saved">Konfigurasi disimpan</string>
-    <string name="mod_config_restart_hint">File konfigurasi disimpan dan file .backup dipertahankan.</string>
+    <string name="mod_config_restart_hint">File konfigurasi telah disimpan dan file .backup tetap disimpan. Mulai ulang atau muat ulang game agar perubahan diterapkan.</string>
     <string name="mod_config_expand">Buka</string>
     <string name="mod_config_collapse">Tutup</string>
     <string name="mod_config_item_label">Item %1$s</string>
@@ -535,12 +535,12 @@
     <!-- Splash -->
     <string name="splash_logo_desc">Logo daun</string>
     <string name="minecraft_loading_title">Memulai Minecraft</string>
-    <string name="minecraft_loading_subtitle">Menyiapkan library native dan mod yang aktif</string>
-    <string name="minecraft_loading_status_preparing">Menyiapkan runtime</string>
+    <string name="minecraft_loading_subtitle">Menyiapkan file game dan mod yang diaktifkan</string>
+    <string name="minecraft_loading_status_preparing">Menyiapkan game</string>
     <string name="minecraft_loading_log_title">Log Peluncuran</string>
-    <string name="minecraft_loading_complete">Runtime siap</string>
+    <string name="minecraft_loading_complete">Game siap</string>
     <string name="minecraft_loading_entering_game">Masuk ke Minecraft</string>
-    <string name="minecraft_loading_failed">Gagal memulai</string>
+    <string name="minecraft_loading_failed">Peluncuran gagal</string>
     <string name="minecraft_loading_return">Kembali ke Launcher</string>
     <string name="launcher_restart_title">Kembali ke Launcher</string>
     <string name="launcher_restart_subtitle">Tunggu sebentar, kamu akan kembali ke halaman utama</string>
@@ -631,7 +631,7 @@
     <string name="crash_summary_label">Ringkasan kerusakan:</string>
     <string name="crash_stack_label">Detail dan stack kerusakan:</string>
     <string name="crash_emergency_label">Kerusakan darurat:</string>
-    <string name="crash_no_details">Tidak ada detail kecelakaan yang tersedia..</string>
+    <string name="crash_no_details">Detail kerusakan tidak tersedia.</string>
     <string name="dialog_title_exit_app">Keluar dari Aplikasi</string>
     <string name="dialog_message_exit_app">Apakah Anda yakin ingin keluar?</string>
     <string name="dialog_positive_exit">Keluar</string>
@@ -648,7 +648,7 @@
 
 
 
-    <string name="logcat_live">Logcat: <b>hidup(live)</b></string>
+    <string name="logcat_live">Logcat: <b>langsung</b></string>
     <string name="logcat_paused">Logcat: terhenti</string>
     <!-- Logcat Overlay i18n -->
     <string name="logcat_filter_hint">Filter kata kunci</string>
@@ -656,7 +656,7 @@
     <string name="logcat_filter_clear">Hapus filter</string>
     <string name="logcat_filter">Filter</string>
     <string name="logcat_autoscroll">Gulir otomatis</string>
-    <string name="logcat_pause">Berhentikan(pause)</string>
+    <string name="logcat_pause">Jeda</string>
     <string name="logcat_clear">Bersihkan</string>
     <string name="logcat_close">Tutup</string>
     <string name="logcat_corner_bottom_left">Ubah ukuran: kiri bawah</string>
@@ -665,12 +665,12 @@
     <!-- Inbuilt Mods -->
     <string name="inbuilt_mods">Mod Bawaan</string>
     <string name="inbuilt_mods_title">🔧 Mod Bawaan</string>
-    <string name="inbuilt_mods_subtitle">Mod internal/bawaan yang berjalan tanpa native libraries(.so mod)</string>
+    <string name="inbuilt_mods_subtitle">Mod bawaan yang siap digunakan</string>
     <string name="no_inbuilt_mods_available">Semua mod bawaan telah ditambahkan.</string>
     <string name="inbuilt_mod_added">%s ditambahkan ke mod</string>
-    <string name="inbuilt_mod_removed">%s dihapus dari modifikasi</string>
-    <string name="add">Tambahkan</string>
-    <string name="remove">Hapuskan</string>
+    <string name="inbuilt_mod_removed">%s dihapus dari daftar mod</string>
+    <string name="add">Tambah</string>
+    <string name="remove">Hapus</string>
     
     <!-- Inbuilt Mods -->
     <string name="inbuilt_mod_quick_drop">Buang cepat</string>
@@ -823,7 +823,7 @@
     <string name="quick_launch_how_to_play">Cara Bermain</string>
     <string name="quick_launch_how_to_play_desc">Buka layar Cara Bermain</string>
     <string name="quick_launch_servers_tab">Tab Server</string>
-    <string name="quick_launch_servers_tab_desc">Buka tab server di menu main</string>
+    <string name="quick_launch_servers_tab_desc">Buka tab server di menu bermain</string>
     <string name="quick_launch_profile">Profil / Kamar Ganti</string>
     <string name="quick_launch_profile_desc">Buka layar kustomisasi karakter</string>
     <string name="quick_launch_store_home">Beranda Marketplace</string>
@@ -882,7 +882,7 @@
     <string name="curseforge_search_hint">Cari konten…</string>
     <string name="curseforge_download">Unduh</string>
     <string name="curseforge_downloading">Mengunduh…</string>
-    <string name="curseforge_importing">engimpor…</string>
+    <string name="curseforge_importing">Mengimpor…</string>
     <string name="curseforge_download_failed">Gagal mengunduh</string>
     <string name="curseforge_available_files">File yang Tersedia</string>
 
@@ -1011,7 +1011,7 @@
     <string name="screenshot_date_placeholder">Tanggal: 2024-01-01 12:00:00</string>
 
     <!-- More Buttons editor -->
-    <string name="more_buttons_intro">Buat tombol layar bergaya Minecraft yang masing-masing dipetakan ke tepat satu tombol keyboard. Tombol tidak pernah menjalankan makro, urutan tombol, pengulangan otomatis, atau autoclick.</string>
+    <string name="more_buttons_intro">Buat tombol di layar bergaya Minecraft yang masing-masing dipetakan ke tepat satu tombol keyboard. Tombol tidak menjalankan makro, rangkaian tombol, pengulangan otomatis, atau klik otomatis.</string>
     <string name="more_buttons_add_button">Tambah Tombol</string>
     <string name="more_buttons_limit_reached">Batas maksimum %1$d tombol kustom telah tercapai.</string>
     <string name="more_buttons_empty">Belum ada tombol kustom. Ketuk Tambah Tombol untuk membuatnya.</string>
@@ -1141,4 +1141,103 @@
     <string name="bg_media_blur_unavailable">Android 12+</string>
     <string name="screenshot_saved">Tangkapan layar disimpan</string>
     <string name="backup_select_downloads">Pilih folder Download untuk menyimpan cadangan di Download/RUST CLIENT/Backups.</string>
+
+    <!-- Added Indonesian translations for current source resources -->
+    <string name="minecraft_incompatible_title">Minecraft Tidak Kompatibel</string>
+    <string name="minecraft_incompatible_message">Instalasi Minecraft ini tidak dapat dijalankan oleh RUST CLIENT.
+
+%1$s</string>
+    <string name="rust_home_tagline">Klien &amp; peluncur Bedrock</string>
+    <string name="rust_home_minecraft">MINECRAFT</string>
+    <string name="rust_home_detecting">Mendeteksi…</string>
+    <string name="rust_home_compatible">Kompatibel</string>
+    <string name="rust_home_incompatible">Tidak kompatibel</string>
+    <string name="rust_home_not_installed">Belum terpasang</string>
+    <string name="rust_home_version">Minecraft %1$s</string>
+    <string name="rust_home_architecture">Arsitektur</string>
+    <string name="rust_home_source_label">Terdeteksi</string>
+    <string name="rust_home_auto">Otomatis</string>
+    <string name="rust_home_source_play">Google Play</string>
+    <string name="rust_home_source_apk">Instalasi APK</string>
+    <string name="rust_home_account">AKUN XBOX</string>
+    <string name="rust_home_signed_out">Belum masuk</string>
+    <string name="rust_home_sign_in">Masuk</string>
+    <string name="rust_home_manage">Kelola</string>
+    <string name="rust_home_launch">LUNCURKAN MINECRAFT</string>
+    <string name="rust_home_launch_hint">Minecraft akan terbuka dengan menu dalam game RUST CLIENT aktif.</string>
+    <string name="rust_home_content_tools">KONTEN &amp; MOD</string>
+    <string name="rust_home_mods_title">Mod</string>
+    <string name="rust_home_mods_hint">Muat atau kelola mod yang terpasang</string>
+    <string name="rust_home_resource_packs_title">Paket sumber daya</string>
+    <string name="rust_home_resource_packs_hint">Impor dan kelola paket</string>
+    <string name="rust_home_quick">AKSES CEPAT</string>
+    <string name="rust_home_language">Bahasa</string>
+    <string name="rust_home_support">Dukungan</string>
+    <string name="rust_home_core_loading">Memulai core Rust…</string>
+    <string name="rust_home_core_ready">Core Rust aktif · %1$d modul · profil %2$s</string>
+    <string name="rust_home_core_unavailable">Core Rust tidak dapat dimuat.</string>
+    <string name="rust_home_disclaimer">Peluncur tidak resmi. Diperlukan salinan Minecraft Bedrock Edition berlisensi.</string>
+    <string name="rust_home_version_footer">RUST CLIENT %1$s · core Rust %2$s</string>
+    <string name="nbt_parent_tag">Tag induk</string>
+    <string name="nbt_edit_snbt">Edit sebagai SNBT</string>
+    <string name="nbt_search_tags">Cari tag</string>
+    <string name="nbt_add_tag">Tambah tag</string>
+    <string name="nbt_searching">Mencari…</string>
+    <string name="nbt_matches">cocok</string>
+    <string name="nbt_no_tags">Tidak ada tag</string>
+    <string name="nbt_edit_type">Edit %1$s</string>
+    <string name="nbt_apply">Terapkan</string>
+    <string name="nbt_cancel">Batal</string>
+    <string name="nbt_value_out_of_range">Nilai berada di luar rentang %1$s</string>
+    <string name="nbt_edit_open">Edit / buka</string>
+    <string name="nbt_rename">Ganti nama</string>
+    <string name="nbt_duplicate">Duplikat</string>
+    <string name="nbt_replace_snbt">Ganti dengan SNBT</string>
+    <string name="nbt_delete">Hapus</string>
+    <string name="nbt_root_cannot_duplicate">Tag akar tidak dapat diduplikasi</string>
+    <string name="nbt_root_name_preserved">Nama tag akar dipertahankan oleh format file</string>
+    <string name="nbt_list_numeric_indices">Entri daftar menggunakan indeks numerik</string>
+    <string name="nbt_tag_name">Nama tag</string>
+    <string name="nbt_rename_tag">Ganti nama tag</string>
+    <string name="nbt_name_exists">Nama sudah digunakan</string>
+    <string name="nbt_delete_tag_confirm">Hapus tag?</string>
+    <string name="nbt_list_type_required">Entri daftar harus tetap bertipe %1$s</string>
+    <string name="nbt_select_compound_or_list">Pilih compound atau daftar untuk menambahkan tag</string>
+    <string name="nbt_tag_type">Jenis tag</string>
+    <string name="nbt_add">Tambah</string>
+    <string name="nbt_root_cannot_delete">Tag akar tidak dapat dihapus</string>
+    <string name="nbt_root">Akar</string>
+    <string name="runtime_available">Tersedia</string>
+    <string name="runtime_search_options">Cari opsi</string>
+    <string name="runtime_no_options_available">Tidak ada opsi yang tersedia</string>
+    <string name="runtime_no_matching_options">Tidak ada opsi yang cocok</string>
+    <string name="runtime_no_more_options">Tidak ada opsi lain untuk ditambahkan</string>
+    <string name="runtime_none">Tidak ada</string>
+    <string name="world_editor_tab_map">Peta</string>
+    <string name="world_editor_tab_nbt">NBT</string>
+    <string name="world_editor_tab_structures">Struktur</string>
+    <string name="world_editor_world_fallback">Dunia</string>
+    <string name="world_editor_tools">Alat</string>
+    <string name="world_editor_zoom_in">Perbesar</string>
+    <string name="world_editor_zoom_out">Perkecil</string>
+    <string name="world_editor_search_structures">Cari struktur</string>
+    <string name="world_editor_import">Impor</string>
+    <string name="world_editor_world_nbt">NBT Dunia</string>
+    <string name="world_editor_map_layer">Lapisan peta</string>
+    <string name="world_editor_dimension">Dimensi</string>
+    <string name="world_editor_overworld">Overworld</string>
+    <string name="world_editor_nether">Nether</string>
+    <string name="world_editor_the_end">The End</string>
+    <string name="world_editor_layer_satellite">Satelit</string>
+    <string name="world_editor_layer_cave">Gua</string>
+    <string name="world_editor_layer_slime">Chunk slime</string>
+    <string name="world_editor_layer_heightmap">Peta ketinggian</string>
+    <string name="world_editor_layer_biomes">Bioma</string>
+    <string name="world_editor_layer_foliage">Warna dedaunan</string>
+    <string name="world_editor_layer_xray">Sinar-X</string>
+    <string name="world_editor_layer_light">Cahaya</string>
+    <string name="world_editor_close">Tutup</string>
+    <string name="world_editor_advanced_nbt">NBT Lanjutan</string>
+    <string name="world_editor_save">Simpan</string>
+    <string name="world_editor_export">Ekspor</string>
 </resources>

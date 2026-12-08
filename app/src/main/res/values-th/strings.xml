@@ -403,6 +403,7 @@
     <string name="delete_layer">ลบชั้น</string>
     <string name="block_id_hint">minecraft:stone</string>
     <plurals name="flat_layers_count">
+        <item quantity="one">%1$d ชั้น • ล่าง → บน</item>
         <item quantity="other">%1$d ชั้น • ล่าง → บน</item>
     </plurals>
 
@@ -466,7 +467,7 @@
     <string name="mod_filename_format">ไฟล์: %s</string>
     <string name="mod_enable_status">สถานะการเปิดใช้</string>
     <string name="mod_icon_content_description">ไอคอนม็อด</string>
-    <string name="mod_author_byline">โดย %s</string>
+    <string name="mod_author_byline">โดย %1$s</string>
     <string name="mod_version_chip">เวอร์ชัน %s</string>
     <string name="mod_metadata_title">ข้อมูล</string>
     <string name="mod_actions_title">การดำเนินการ</string>
@@ -519,9 +520,11 @@
     <string name="mod_config_discard">ละทิ้ง</string>
     <!-- Mod Configuration -->
     <plurals name="mod_config_files_count">
+        <item quantity="one">การกำหนดค่าที่แก้ไขได้ %d รายการ</item>
         <item quantity="other">การกำหนดค่าที่แก้ไขได้ %d รายการ</item>
     </plurals>
     <plurals name="mod_config_items_count">
+        <item quantity="one">%d รายการ</item>
         <item quantity="other">%d รายการ</item>
     </plurals>
 
@@ -1138,4 +1141,101 @@
     <string name="bg_media_blur_unavailable">Android 12+</string>
     <string name="screenshot_saved">บันทึกภาพหน้าจอแล้ว</string>
     <string name="backup_select_downloads">เลือกโฟลเดอร์ Downloads เพื่อบันทึกข้อมูลสำรองใน Downloads/RUST CLIENT/Backups</string>
+
+    <!-- Added Thai translations -->
+    <string name="minecraft_incompatible_message">ไม่สามารถเปิด Minecraft ที่ติดตั้งนี้ด้วย RUST CLIENT ได้\n\n%1$s</string>
+    <string name="minecraft_incompatible_title">Minecraft ไม่รองรับ</string>
+    <string name="nbt_add">เพิ่ม</string>
+    <string name="nbt_add_tag">เพิ่มแท็ก</string>
+    <string name="nbt_apply">นำไปใช้</string>
+    <string name="nbt_cancel">ยกเลิก</string>
+    <string name="nbt_delete">ลบ</string>
+    <string name="nbt_delete_tag_confirm">ลบแท็กหรือไม่?</string>
+    <string name="nbt_duplicate">ทำสำเนา</string>
+    <string name="nbt_edit_open">แก้ไข / เปิด</string>
+    <string name="nbt_edit_snbt">แก้ไขเป็น SNBT</string>
+    <string name="nbt_edit_type">แก้ไข %1$s</string>
+    <string name="nbt_list_numeric_indices">รายการใช้ดัชนีตัวเลข</string>
+    <string name="nbt_list_type_required">รายการต้องเป็นชนิด %1$s</string>
+    <string name="nbt_matches">ตรงกัน</string>
+    <string name="nbt_name_exists">มีชื่อนี้อยู่แล้ว</string>
+    <string name="nbt_no_tags">ไม่มีแท็ก</string>
+    <string name="nbt_parent_tag">แท็กแม่</string>
+    <string name="nbt_rename">เปลี่ยนชื่อ</string>
+    <string name="nbt_rename_tag">เปลี่ยนชื่อแท็ก</string>
+    <string name="nbt_replace_snbt">แทนที่ด้วย SNBT</string>
+    <string name="nbt_root">ราก</string>
+    <string name="nbt_root_cannot_delete">ไม่สามารถลบแท็กรากได้</string>
+    <string name="nbt_root_cannot_duplicate">ไม่สามารถทำสำเนาแท็กรากได้</string>
+    <string name="nbt_root_name_preserved">รูปแบบไฟล์จะคงชื่อแท็กรากไว้</string>
+    <string name="nbt_search_tags">ค้นหาแท็ก</string>
+    <string name="nbt_searching">กำลังค้นหา…</string>
+    <string name="nbt_select_compound_or_list">เลือก compound หรือ list เพื่อเพิ่มแท็ก</string>
+    <string name="nbt_tag_name">ชื่อแท็ก</string>
+    <string name="nbt_tag_type">ชนิดแท็ก</string>
+    <string name="nbt_value_out_of_range">ค่าอยู่นอกช่วงของ %1$s</string>
+    <string name="runtime_available">พร้อมใช้งาน</string>
+    <string name="runtime_no_matching_options">ไม่พบตัวเลือกที่ตรงกัน</string>
+    <string name="runtime_no_more_options">ไม่มีตัวเลือกให้เพิ่มแล้ว</string>
+    <string name="runtime_no_options_available">ไม่มีตัวเลือก</string>
+    <string name="runtime_none">ไม่มี</string>
+    <string name="runtime_search_options">ค้นหาตัวเลือก</string>
+    <string name="rust_home_account">บัญชี XBOX</string>
+    <string name="rust_home_architecture">สถาปัตยกรรม</string>
+    <string name="rust_home_auto">อัตโนมัติ</string>
+    <string name="rust_home_compatible">เข้ากันได้</string>
+    <string name="rust_home_content_tools">เนื้อหาและม็อด</string>
+    <string name="rust_home_core_loading">กำลังเริ่ม Rust core…</string>
+    <string name="rust_home_core_ready">Rust core ทำงานแล้ว · %1$d โมดูล · โปรไฟล์ %2$s</string>
+    <string name="rust_home_core_unavailable">ไม่สามารถโหลด Rust core ได้</string>
+    <string name="rust_home_detecting">กำลังตรวจหา…</string>
+    <string name="rust_home_disclaimer">ตัวเรียกใช้งานที่ไม่เป็นทางการ ต้องมีสำเนา Minecraft Bedrock Edition ที่ได้รับอนุญาต</string>
+    <string name="rust_home_incompatible">เข้ากันไม่ได้</string>
+    <string name="rust_home_language">ภาษา</string>
+    <string name="rust_home_launch">เปิด MINECRAFT</string>
+    <string name="rust_home_launch_hint">Minecraft จะเปิดพร้อมเมนู RUST CLIENT ในเกม</string>
+    <string name="rust_home_manage">จัดการ</string>
+    <string name="rust_home_minecraft">MINECRAFT</string>
+    <string name="rust_home_mods_hint">โหลดหรือจัดการม็อดที่ติดตั้ง</string>
+    <string name="rust_home_mods_title">ม็อด</string>
+    <string name="rust_home_not_installed">ยังไม่ได้ติดตั้ง</string>
+    <string name="rust_home_quick">ทางลัด</string>
+    <string name="rust_home_resource_packs_hint">นำเข้าและจัดการชุดทรัพยากร</string>
+    <string name="rust_home_resource_packs_title">ชุดทรัพยากร</string>
+    <string name="rust_home_sign_in">ลงชื่อเข้าใช้</string>
+    <string name="rust_home_signed_out">ยังไม่ได้ลงชื่อเข้าใช้</string>
+    <string name="rust_home_source_apk">ติดตั้งจาก APK</string>
+    <string name="rust_home_source_label">ตรวจพบ</string>
+    <string name="rust_home_source_play">Google Play</string>
+    <string name="rust_home_support">การสนับสนุน</string>
+    <string name="rust_home_tagline">ไคลเอนต์และตัวเรียกใช้งาน Bedrock</string>
+    <string name="rust_home_version">Minecraft %1$s</string>
+    <string name="rust_home_version_footer">RUST CLIENT %1$s · Rust core %2$s</string>
+    <string name="world_editor_advanced_nbt">NBT ขั้นสูง</string>
+    <string name="world_editor_close">ปิด</string>
+    <string name="world_editor_dimension">มิติ</string>
+    <string name="world_editor_export">ส่งออก</string>
+    <string name="world_editor_import">นำเข้า</string>
+    <string name="world_editor_layer_biomes">ไบโอม</string>
+    <string name="world_editor_layer_cave">ถ้ำ</string>
+    <string name="world_editor_layer_foliage">สีใบไม้</string>
+    <string name="world_editor_layer_heightmap">แผนที่ความสูง</string>
+    <string name="world_editor_layer_light">แสง</string>
+    <string name="world_editor_layer_satellite">ภาพถ่ายดาวเทียม</string>
+    <string name="world_editor_layer_slime">ชังก์สไลม์</string>
+    <string name="world_editor_layer_xray">เอ็กซ์เรย์</string>
+    <string name="world_editor_map_layer">ชั้นแผนที่</string>
+    <string name="world_editor_nether">เนเธอร์</string>
+    <string name="world_editor_overworld">โอเวอร์เวิลด์</string>
+    <string name="world_editor_save">บันทึก</string>
+    <string name="world_editor_search_structures">ค้นหาโครงสร้าง</string>
+    <string name="world_editor_tab_map">แผนที่</string>
+    <string name="world_editor_tab_nbt">NBT</string>
+    <string name="world_editor_tab_structures">โครงสร้าง</string>
+    <string name="world_editor_the_end">เอนด์</string>
+    <string name="world_editor_tools">เครื่องมือ</string>
+    <string name="world_editor_world_fallback">โลก</string>
+    <string name="world_editor_world_nbt">NBT ของโลก</string>
+    <string name="world_editor_zoom_in">ซูมเข้า</string>
+    <string name="world_editor_zoom_out">ซูมออก</string>
 </resources>

@@ -1,8 +1,22 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.4",
-  "summary": "The launcher now stays in light mode, with Personalization controls removed and more Turkish interface text translated.",
+  "headline": "RUST CLIENT v1.8.5",
+  "summary": "Completed missing interface translations in 13 languages and corrected existing translation and formatting issues.",
   "sections": [
+    {
+      "title": "v1.8.5 - Translation fixes",
+      "items": [
+        {
+          "text": "Added the missing interface strings across Arabic, Bangla, Spanish, French, Hindi, Indonesian, Japanese, Korean, Portuguese, Russian, Thai, Vietnamese, and Simplified Chinese."
+        },
+        {
+          "text": "Corrected mistranslations, outdated Minecraft compatibility messages, grammar, and formatting placeholders across the supported locales."
+        },
+        {
+          "text": "Validated all locale resources against the English source and ran the Android debug build and unit tests."
+        }
+      ]
+    },
     {
       "title": "v1.8.4 - Light theme and Turkish localization",
       "items": [

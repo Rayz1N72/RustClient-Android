@@ -407,14 +407,14 @@
     </plurals>
 
     <!-- Play Store Validation -->
-    <string name="minecraft_playstore_required_title">Play Store 버전 필요</string>
-    <string name="minecraft_playstore_required_message">이 런처는 Google Play Store의 공식 Minecraft 앱에서만 작동합니다. 계속하려면 Play Store 버전을 설치하세요.</string>
+    <string name="minecraft_playstore_required_title">Minecraft 호환성</string>
+    <string name="minecraft_playstore_required_message">RUST CLIENT는 Google Play에서 설치했거나 호환되는 APK로 설치한 공식 Minecraft Bedrock Edition에서 작동합니다.</string>
     <string name="buy_minecraft">Minecraft 받기</string>
     <string name="minecraft_not_installed_title">Minecraft가 설치되지 않음</string>
     <string name="minecraft_not_installed_message">기기에 Minecraft가 설치되어 있지 않습니다. 이 런처를 사용하려면 Google Play Store에서 설치하세요.</string>
     <string name="install_minecraft">Minecraft 설치</string>
     <string name="genuine_badge_label">라이선스 미확인</string>
-    <string name="invalid_license_detected_toast">정품이 아닌 Minecraft가 감지되었습니다. Google Play Store에서 받은 Minecraft인지 확인하세요.</string>
+    <string name="invalid_license_detected_toast">Minecraft 라이선스를 확인할 수 없습니다.</string>
 
     <string name="full_mods_title">모드</string>
     <string name="total_mods">전체 모드:</string>
@@ -466,7 +466,7 @@
     <string name="mod_filename_format">파일: %s</string>
     <string name="mod_enable_status">활성화 상태</string>
     <string name="mod_icon_content_description">모드 아이콘</string>
-    <string name="mod_author_byline">제작: %s</string>
+    <string name="mod_author_byline">제작: %1$s</string>
     <string name="mod_version_chip">버전 %s</string>
     <string name="mod_metadata_title">정보</string>
     <string name="mod_actions_title">작업</string>
@@ -1138,4 +1138,104 @@
     <string name="bg_media_blur_unavailable">Android 12+</string>
     <string name="screenshot_saved">스크린샷 저장됨</string>
     <string name="backup_select_downloads">Downloads 폴더를 선택하여 Downloads/RUST CLIENT/Backups에 백업을 저장하세요.</string>
+
+    <!-- RUST CLIENT portrait home -->
+    <string name="rust_home_tagline">Bedrock 클라이언트 및 런처</string>
+    <string name="rust_home_minecraft">MINECRAFT</string>
+    <string name="rust_home_detecting">감지 중…</string>
+    <string name="rust_home_compatible">호환됨</string>
+    <string name="rust_home_incompatible">호환되지 않음</string>
+    <string name="rust_home_not_installed">설치되지 않음</string>
+    <string name="rust_home_version">Minecraft %1$s</string>
+    <string name="rust_home_architecture">아키텍처</string>
+    <string name="rust_home_source_label">감지됨</string>
+    <string name="rust_home_auto">자동</string>
+    <string name="rust_home_source_play">Google Play</string>
+    <string name="rust_home_source_apk">APK 설치</string>
+    <string name="rust_home_account">XBOX 계정</string>
+    <string name="rust_home_signed_out">로그아웃 상태</string>
+    <string name="rust_home_sign_in">로그인</string>
+    <string name="rust_home_manage">관리</string>
+    <string name="rust_home_launch">MINECRAFT 실행</string>
+    <string name="rust_home_launch_hint">RUST CLIENT 게임 내 메뉴가 활성화된 상태로 Minecraft가 열립니다.</string>
+    <string name="rust_home_content_tools">콘텐츠 및 모드</string>
+    <string name="rust_home_mods_title">모드</string>
+    <string name="rust_home_mods_hint">설치된 모드 불러오기 또는 관리</string>
+    <string name="rust_home_resource_packs_title">리소스 팩</string>
+    <string name="rust_home_resource_packs_hint">팩 가져오기 및 관리</string>
+    <string name="rust_home_quick">빠른 실행</string>
+    <string name="rust_home_language">언어</string>
+    <string name="rust_home_support">지원</string>
+    <string name="rust_home_core_loading">Rust 코어 시작 중…</string>
+    <string name="rust_home_core_ready">Rust 코어 활성화됨 · 모듈 %1$d개 · 프로필 %2$s</string>
+    <string name="rust_home_core_unavailable">Rust 코어를 불러올 수 없습니다.</string>
+    <string name="rust_home_disclaimer">비공식 런처입니다. 라이선스가 있는 Minecraft Bedrock Edition이 필요합니다.</string>
+    <string name="rust_home_version_footer">RUST CLIENT %1$s · Rust %2$s 코어</string>
+    <string name="minecraft_incompatible_title">Minecraft 호환 불가</string>
+    <string name="minecraft_incompatible_message">이 Minecraft 설치본은 RUST CLIENT로 실행할 수 없습니다.
+
+%1$s</string>
+    <string name="nbt_parent_tag">상위 태그</string>
+    <string name="nbt_edit_snbt">SNBT로 편집</string>
+    <string name="nbt_search_tags">태그 검색</string>
+    <string name="nbt_add_tag">태그 추가</string>
+    <string name="nbt_searching">검색 중…</string>
+    <string name="nbt_matches">개 일치</string>
+    <string name="nbt_no_tags">태그 없음</string>
+    <string name="nbt_edit_type">%1$s 편집</string>
+    <string name="nbt_apply">적용</string>
+    <string name="nbt_cancel">취소</string>
+    <string name="nbt_value_out_of_range">값이 %1$s의 범위를 벗어났습니다.</string>
+    <string name="nbt_edit_open">편집 / 열기</string>
+    <string name="nbt_rename">이름 변경</string>
+    <string name="nbt_duplicate">복제</string>
+    <string name="nbt_replace_snbt">SNBT로 바꾸기</string>
+    <string name="nbt_delete">삭제</string>
+    <string name="nbt_root_cannot_duplicate">루트는 복제할 수 없습니다.</string>
+    <string name="nbt_root_name_preserved">파일 형식에 따라 루트 이름이 유지됩니다.</string>
+    <string name="nbt_list_numeric_indices">목록 항목은 숫자 인덱스를 사용합니다.</string>
+    <string name="nbt_tag_name">태그 이름</string>
+    <string name="nbt_rename_tag">태그 이름 변경</string>
+    <string name="nbt_name_exists">이미 사용 중인 이름입니다.</string>
+    <string name="nbt_delete_tag_confirm">태그를 삭제하시겠습니까?</string>
+    <string name="nbt_list_type_required">목록 항목은 %1$s 유형이어야 합니다.</string>
+    <string name="nbt_select_compound_or_list">태그를 추가할 컴파운드 또는 목록을 선택하세요.</string>
+    <string name="nbt_tag_type">태그 유형</string>
+    <string name="nbt_add">추가</string>
+    <string name="nbt_root_cannot_delete">루트는 삭제할 수 없습니다.</string>
+    <string name="nbt_root">루트</string>
+    <string name="runtime_available">사용 가능</string>
+    <string name="runtime_search_options">옵션 검색</string>
+    <string name="runtime_no_options_available">사용 가능한 옵션이 없습니다.</string>
+    <string name="runtime_no_matching_options">일치하는 옵션이 없습니다.</string>
+    <string name="runtime_no_more_options">추가할 옵션이 없습니다.</string>
+    <string name="runtime_none">없음</string>
+    <string name="world_editor_tab_map">지도</string>
+    <string name="world_editor_tab_nbt">NBT</string>
+    <string name="world_editor_tab_structures">구조물</string>
+    <string name="world_editor_world_fallback">월드</string>
+    <string name="world_editor_tools">도구</string>
+    <string name="world_editor_zoom_in">확대</string>
+    <string name="world_editor_zoom_out">축소</string>
+    <string name="world_editor_search_structures">구조물 검색</string>
+    <string name="world_editor_import">가져오기</string>
+    <string name="world_editor_world_nbt">월드 NBT</string>
+    <string name="world_editor_map_layer">지도 레이어</string>
+    <string name="world_editor_dimension">차원</string>
+    <string name="world_editor_overworld">오버월드</string>
+    <string name="world_editor_nether">네더</string>
+    <string name="world_editor_the_end">엔드</string>
+    <string name="world_editor_layer_satellite">위성</string>
+    <string name="world_editor_layer_cave">동굴</string>
+    <string name="world_editor_layer_slime">슬라임 청크</string>
+    <string name="world_editor_layer_heightmap">높이 맵</string>
+    <string name="world_editor_layer_biomes">바이옴</string>
+    <string name="world_editor_layer_foliage">식생 색상</string>
+    <string name="world_editor_layer_xray">X선</string>
+    <string name="world_editor_layer_light">조명</string>
+    <string name="world_editor_close">닫기</string>
+    <string name="world_editor_advanced_nbt">고급 NBT</string>
+    <string name="world_editor_save">저장</string>
+    <string name="world_editor_export">내보내기</string>
+
 </resources>
