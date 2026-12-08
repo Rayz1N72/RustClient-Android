@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.11",
-  "summary": "Refreshed the home screen quick-access layout and Minecraft account presentation.",
+  "headline": "RUST CLIENT v1.8.12",
+  "summary": "Polished the Minecraft account icon and combined the launch action with Minecraft version status.",
   "sections": [
     {
-      "title": "v1.8.11 - Home screen updates",
+      "title": "v1.8.12 - Home screen refinements",
       "items": [
         {
-          "text": "Moved Support beside Settings and consolidated language, mods, and resource packs under QUICK ACCESS."
+          "text": "Adjusted the Minecraft icon beside the Xbox account to fit without cropping."
         },
         {
-          "text": "Removed device architecture and detection-source details from the Minecraft status card."
+          "text": "Moved the launch button into the Minecraft version card and removed its divider."
         },
         {
-          "text": "Replaced the Xbox account initial with Minecraft artwork."
+          "text": "Removed the Rust core status and module/profile count from the home screen."
         }
       ]
     }
