@@ -5,10 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:paddingStart="16dp"
-    android:paddingTop="14dp"
-    android:paddingEnd="16dp"
-    android:paddingBottom="8dp"
+    android:paddingStart="20dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="12dp"
     android:focusable="true"
     android:focusableInTouchMode="true">
 
@@ -22,14 +22,14 @@
         android:singleLine="true"
         android:text="@string/settings_title"
         android:textAppearance="@style/TextAppearance.Levi.SectionTitle"
-        android:textSize="20sp" />
+        android:textSize="24sp" />
 
     <EditText
         android:id="@+id/settings_search"
         style="@style/Widget.Levi.Input"
         android:layout_width="match_parent"
-        android:layout_height="42dp"
-        android:layout_marginTop="10dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
         android:drawableStart="@drawable/ic_ui_search"
         android:hint="@string/settings_ui_search_hint"
         android:imeOptions="actionSearch|flagNoExtractUi"
@@ -40,15 +40,15 @@
         android:id="@+id/settings_search_empty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="8dp"
         android:text="@string/settings_ui_search_none"
         android:textAppearance="@style/TextAppearance.Levi.Caption"
         android:visibility="gone" />
 
     <HorizontalScrollView
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="8dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
         android:overScrollMode="never"
         android:scrollbars="none">
 
@@ -61,7 +61,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="8dp"
         android:background="@color/divider" />
 
     <ScrollView

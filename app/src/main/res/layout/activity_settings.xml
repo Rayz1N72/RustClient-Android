@@ -5,12 +5,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="horizontal"
-    android:padding="12dp"
+    android:padding="20dp"
     android:focusable="true"
     android:focusableInTouchMode="true">
 
     <ScrollView
-        android:layout_width="180dp"
+        android:layout_width="240dp"
         android:layout_height="match_parent"
         android:overScrollMode="never"
         android:scrollbars="none">
@@ -18,26 +18,27 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingEnd="4dp">
 
             <TextView
                 android:id="@+id/settings_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="12dp"
+                android:layout_marginBottom="16dp"
                 android:text="@string/settings_title"
                 android:textAppearance="@style/TextAppearance.Levi.SectionTitle"
-                android:textSize="18sp"
+                android:textSize="24sp"
                 android:singleLine="true"
                 android:ellipsize="end"
                 android:includeFontPadding="false"
-                android:accessibilityHeading="true"
-                android:layout_marginBottom="8dp" />
+                android:accessibilityHeading="true" />
             <EditText
                 android:id="@+id/settings_search"
                 style="@style/Widget.Levi.Input"
                 android:layout_width="match_parent"
-                android:layout_height="36dp"
+                android:layout_height="48dp"
                 android:drawableStart="@drawable/ic_ui_search"
                 android:hint="@string/settings_ui_search_hint"
                 android:imeOptions="actionSearch|flagNoExtractUi"
@@ -47,7 +48,7 @@
                 android:id="@+id/settings_search_empty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="8dp"
                 android:text="@string/settings_ui_search_none"
                 android:textAppearance="@style/TextAppearance.Levi.Caption"
                 android:visibility="gone" />
@@ -55,14 +56,14 @@
                 android:id="@+id/settings_tabs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp" />
+                android:layout_marginTop="12dp" />
         </LinearLayout>
     </ScrollView>
     <View
         android:layout_width="1dp"
         android:layout_height="match_parent"
-        android:layout_marginStart="12dp"
-        android:layout_marginEnd="12dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
         android:background="@color/divider" />
     <ScrollView
         android:id="@+id/settings_scroll"
