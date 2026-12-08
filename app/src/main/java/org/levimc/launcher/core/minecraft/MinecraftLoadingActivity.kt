@@ -4,7 +4,6 @@ import android.animation.ValueAnimator
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.res.ColorStateList
-import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
@@ -244,17 +243,12 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
 
         logScroll.background = GradientDrawable().apply {
             cornerRadius = dp(8).toFloat()
-            setColor(if (isDarkMode()) Color.argb(238, 16, 20, 18) else ContextCompat.getColor(this@MinecraftLoadingActivity, R.color.surface))
-            setStroke(dp(1), withAlpha(accent, if (isDarkMode()) 88 else 120))
+            setColor(ContextCompat.getColor(this@MinecraftLoadingActivity, R.color.surface))
+            setStroke(dp(1), withAlpha(accent, 88))
         }
-        logView.setTextColor(blendColors(ContextCompat.getColor(this, R.color.on_background), accent, if (isDarkMode()) 0.10f else 0.18f))
+        logView.setTextColor(blendColors(ContextCompat.getColor(this, R.color.on_background), accent, 0.10f))
         detailView.setTextColor(blendColors(secondaryText, accent, 0.18f))
         returnButton.backgroundTintList = accentTint
-    }
-
-    private fun isDarkMode(): Boolean {
-        val mode = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-        return mode == Configuration.UI_MODE_NIGHT_YES
     }
 
     private fun withAlpha(color: Int, alpha: Int): Int {

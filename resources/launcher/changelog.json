@@ -1,8 +1,22 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.1",
-  "summary": "Fixed the portrait home screen width, standardized normal launcher routing, and added direct mod and resource-pack management shortcuts.",
+  "headline": "RUST CLIENT v1.8.2",
+  "summary": "Fixed native-library preparation so Minecraft can launch, and aligned the default loading-screen accent with the purple brand palette.",
   "sections": [
+    {
+      "title": "v1.8.2 - Launch and brand fixes",
+      "items": [
+        {
+          "text": "Restored the repository's known-good gxcore binary without the unavailable libdiscord_partner_sdk.so dependency, fixing native-library preparation for Minecraft launches."
+        },
+        {
+          "text": "Changed the default accent from emerald to violet and recolored the loading progress bar, button and terminal panel to the purple/black brand palette."
+        },
+        {
+          "text": "No Minecraft installation files or license/signature checks are bypassed; only the launcher-owned native helper binary was reverted to its last dependency-complete version."
+        }
+      ]
+    },
     {
       "title": "v1.8.1 - Home screen fixes",
       "items": [

@@ -37,6 +37,22 @@ jobs:
           fetch-depth: 0
           submodules: "recursive"
 
+      - name: Verify gxcore runtime dependencies
+        run: |
+          set -euo pipefail
+          library="app/src/main/jniLibs/arm64-v8a/libgxcore.so"
+          while IFS= read -r dependency; do
+            case "$dependency" in
+              libc.so|libm.so|libdl.so|liblog.so|libandroid.so|libc++_shared.so) ;;
+              *)
+                if [ ! -f "app/src/main/jniLibs/arm64-v8a/$dependency" ]; then
+                  echo "Unbundled gxcore dependency: $dependency"
+                  exit 1
+                fi
+                ;;
+            esac
+          done < <(readelf -d "$library" | sed -n 's/.*Shared library: \[\(.*\)\]/\1/p')
+
       - name: Prepare google-services.json
         env:
           GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}

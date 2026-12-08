@@ -7,7 +7,8 @@
     android:layout_height="match_parent"
     android:background="@color/background"
     android:paddingHorizontal="32dp"
-    android:paddingVertical="24dp"
+    android:paddingTop="40dp"
+    android:paddingBottom="24dp"
     tools:context=".core.minecraft.MinecraftLoadingActivity">
 
     <ImageView
@@ -127,7 +128,7 @@
             android:fontFamily="monospace"
             android:includeFontPadding="false"
             android:lineSpacingExtra="3dp"
-            android:textColor="#EAF9F0"
+            android:textColor="@color/on_background"
             android:textSize="11sp" />
     </ScrollView>
 

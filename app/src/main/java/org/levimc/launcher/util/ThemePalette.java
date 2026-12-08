@@ -4,13 +4,13 @@ import android.graphics.Color;
 
 /**
  * Theme colors shared with LeviLauncher for Windows (frontend/src/constants/themes.ts).
- * PRESETS is the "Preset colors" group, MORE the "More colors" group; the default is emerald.
+ * PRESETS is the "Preset colors" group, MORE the "More colors" group; the default is violet.
  */
 public final class ThemePalette {
     private ThemePalette() {
     }
 
-    public static final int DEFAULT_ACCENT = 0xFF10B981;
+    public static final int DEFAULT_ACCENT = 0xFF8B5CF6;
 
     /** Windows THEME_GROUPS.preset, in display order. */
     public static final int[] PRESETS = {
