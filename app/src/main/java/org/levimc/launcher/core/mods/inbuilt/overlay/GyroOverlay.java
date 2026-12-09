@@ -145,7 +145,7 @@ public class GyroOverlay extends BaseOverlayButton implements SensorEventListene
         lastGyroTimestampNs = 0L;
 
         if (runtimeActive) sensorManager.registerListener(this, rotationSensor, SensorManager.SENSOR_DELAY_GAME);
-        GyroMod.nativeSetEnabled(true);
+        GyroMod.nativeSetEnabled(runtimeActive);
         updateButtonState(true);
     }
 
@@ -163,6 +163,9 @@ public class GyroOverlay extends BaseOverlayButton implements SensorEventListene
         runtimeActive = active;
         sensorManager.unregisterListener(this);
         calibrate();
+        if (initialized && isActive) {
+            GyroMod.nativeSetEnabled(active);
+        }
         if (active && isActive && rotationSensor != null) {
             sensorManager.registerListener(this, rotationSensor, SensorManager.SENSOR_DELAY_GAME);
         }

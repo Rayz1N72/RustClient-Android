@@ -695,7 +695,7 @@
     <string name="inbuilt_mod_fps_unlocker">FPS Kilidini Aç</string>
     <string name="inbuilt_mod_fps_unlocker_desc">VSync kare hızı sınırını kaldırır.</string>
     <string name="mod_config_target_fps">Hedef FPS (0 = sınırsız)</string>
-    <string name="inbuilt_mod_cps_display">TPS Göstergesi</string>
+    <string name="inbuilt_mod_cps_display">CPS Göstergesi</string>
     <string name="inbuilt_mod_cps_display_desc">Saniyedeki tıklama sayısını gösterir</string>
     <string name="inbuilt_mod_snaplook">Hızlı Arkaya Bak</string>
     <string name="inbuilt_mod_snaplook_desc">Basılı tutarak hızlıca arkana bak (üçüncü şahıs ön görünümü)</string>

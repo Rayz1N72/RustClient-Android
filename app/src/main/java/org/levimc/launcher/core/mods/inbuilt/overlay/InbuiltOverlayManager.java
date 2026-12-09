@@ -236,7 +236,9 @@ public class InbuiltOverlayManager {
         restorePersistedInbuiltModState(manager, ModIds.VIRTUAL_CURSOR);
         restorePersistedInbuiltModState(manager, ModIds.GYRO);
         restorePersistedInbuiltModState(manager, ModIds.POJAV_CONTROLS);
-        restorePersistedInbuiltModState(manager, ModIds.MORE_BUTTONS);
+        // The feature has been removed; clear its persisted opt-in so older
+        // installations do not recreate custom buttons after upgrading.
+        manager.setInbuiltModEnabled(ModIds.MORE_BUTTONS, false);
         restorePersistedInbuiltModState(manager, ModIds.HOTBAR_SLOT);
 
         modMenuButton = new ModMenuButton(activity);
@@ -258,6 +260,12 @@ public class InbuiltOverlayManager {
     }
 
     public void handleModToggle(String modId, boolean enabled) {
+        if (ModIds.MORE_BUTTONS.equals(modId)) {
+            InbuiltModManager.getInstance(activity).setInbuiltModEnabled(modId, false);
+            modActiveStates.put(modId, false);
+            hideMoreButtons();
+            return;
+        }
         if (ModIds.FPS_UNLOCKER.equals(modId)) {
             InbuiltModManager manager = InbuiltModManager.getInstance(activity);
             boolean applied = FpsUnlockerMod.configure(enabled, manager.getFpsUnlockerTarget());
@@ -1206,6 +1214,9 @@ public class InbuiltOverlayManager {
         boolean isShowingMenu = org.levimc.launcher.preloader.PreloaderInput.isShowingMenu();
         boolean isFloatingModMenuButtonHidden = ExternalModBridge.isFloatingModMenuButtonHidden();
         boolean showGameOverlays = isHudScreenOpen && !isShowingMenu && !isPauseOpen;
+        if (gyroOverlay != null) {
+            gyroOverlay.setRuntimeActive(activityActive && showGameOverlays && !hudEditorMode);
+        }
         boolean hideLauncherOverlays = launcherHudHidden && manager.isLauncherHudHideEnabled();
         if (!showGameOverlays && hasPressedKeybinds) activity.runOnUiThread(this::releaseKeybinds);
         boolean inbuiltVisible = hudEditorMode || showGameOverlays;

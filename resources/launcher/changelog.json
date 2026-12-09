@@ -1,22 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.25",
-  "summary": "The in-game RUST CLIENT panel is centered and resized for the reference layout, opens in the selected app language, and uses restrained purple accents.",
+  "headline": "RUST CLIENT v1.8.33",
+  "summary": "The Turkish CPS label is corrected, More Buttons is removed, and gyroscope input pauses outside active gameplay.",
   "sections": [
     {
-      "title": "In-game RUST CLIENT panel",
+      "title": "Gameplay fixes",
       "items": [
         {
-          "text": "The ClickGUI now opens centered at a responsive size based on the screen orientation."
+          "text": "Corrected the Turkish click display label from TPS to CPS."
         },
         {
-          "text": "Panel labels, module names, descriptions, and profile controls follow the saved app language on first open across all supported locales."
+          "text": "Removed More Buttons from the inbuilt modules and disabled saved configurations after upgrading."
         },
         {
-          "text": "The corner resize handle is removed; moving the separate mod menu by its title or logo remains available."
-        },
-        {
-          "text": "Selected controls use soft purple highlights without changing existing module artwork."
+          "text": "Gyroscope sensor input now pauses in chat, inventory, settings, and other non-gameplay screens, then resumes during gameplay."
         }
       ]
     }
