@@ -37,6 +37,7 @@ public class MinecraftLauncher {
     public interface LaunchCallback {
         void onLaunchStarted();
         void onLaunchFailed(Exception e);
+        default void onLaunchProgress(int progress) {}
     }
 
     public MinecraftLauncher(Context context) {
@@ -268,7 +269,9 @@ public class MinecraftLauncher {
             try {
                 MinecraftRuntimePreparer.ProgressListener silentListener =
                         new MinecraftRuntimePreparer.ProgressListener() {
-                            @Override public void onProgress(int progress, String status, String detail) { }
+                            @Override public void onProgress(int progress, String status, String detail) {
+                                notifyLaunchProgress(callback, progress);
+                            }
                             @Override public void onLog(String message) { }
                         };
                 MinecraftRuntimePreparer.PreparedRuntime prepared =
@@ -337,6 +340,12 @@ public class MinecraftLauncher {
     private void notifyLaunchStarted(LaunchCallback callback) {
         if (callback != null) {
             callback.onLaunchStarted();
+        }
+    }
+
+    private void notifyLaunchProgress(LaunchCallback callback, int progress) {
+        if (callback != null) {
+            callback.onLaunchProgress(progress);
         }
     }
 

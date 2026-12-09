@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.20",
-  "summary": "A cleaner, fully localized Minecraft launch experience.",
+  "headline": "RUST CLIENT v1.8.21",
+  "summary": "The home-screen launch flow now visibly reports localized Minecraft preparation progress.",
   "sections": [
     {
-      "title": "v1.8.20 - Minecraft launch screen",
+      "title": "v1.8.21 - Home-screen launch progress",
       "items": [
         {
-          "text": "Redesigned the Minecraft loading screen with a modern graphite layout and violet highlights."
+          "text": "Minecraft preparation progress is now shown on the actual home-screen launch flow, with a localized status and percentage."
         },
         {
-          "text": "Loading status now follows the selected app language; untranslated diagnostic lines are no longer shown on screen."
+          "text": "The launch button stays disabled with a moving indicator until Minecraft opens; no separate starting screen is shown."
         },
         {
-          "text": "The home-screen launch button now uses a clear violet loading indicator and stronger contrast."
+          "text": "Untranslated technical runtime messages remain hidden from the visible interface."
         }
       ]
     }

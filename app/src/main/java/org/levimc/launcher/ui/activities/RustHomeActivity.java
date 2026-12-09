@@ -23,6 +23,7 @@ import org.levimc.launcher.ui.dialogs.CustomAlertDialog;
 import org.levimc.launcher.ui.dialogs.PlayStoreValidationDialog;
 import org.levimc.launcher.util.LanguageManager;
 
+import java.text.NumberFormat;
 import java.util.List;
 
 import static org.levimc.launcher.core.minecraft.MinecraftProcessRestarterKt.ACTION_MAIN_ACTIVITY_FIRST_DRAWN;
@@ -45,6 +46,7 @@ public class RustHomeActivity extends BaseActivity {
     private MinecraftLauncher minecraftLauncher;
     private LanguageManager languageManager;
     private boolean launchInProgress;
+    private boolean launchAwaitingReturn;
 
     @Override
     protected boolean shouldSkipNavBar() {
@@ -82,6 +84,10 @@ public class RustHomeActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (launchAwaitingReturn) {
+            launchAwaitingReturn = false;
+            setLaunchInProgress(false);
+        }
         refreshMinecraftStatus();
         refreshAccount();
         ensureVersionManager();
@@ -239,13 +245,22 @@ public class RustHomeActivity extends BaseActivity {
             @Override
             public void onLaunchStarted() {
                 runOnUiThread(() -> {
-                    setLaunchInProgress(false);
+                    launchAwaitingReturn = true;
+                    updateLaunchProgress(100);
+                });
+            }
+
+            @Override
+            public void onLaunchProgress(int progress) {
+                runOnUiThread(() -> {
+                    if (launchInProgress) updateLaunchProgress(progress);
                 });
             }
 
             @Override
             public void onLaunchFailed(Exception ignored) {
                 runOnUiThread(() -> {
+                    launchAwaitingReturn = false;
                     setLaunchInProgress(false);
                     new CustomAlertDialog(RustHomeActivity.this)
                             .setTitleText(getString(R.string.minecraft))
@@ -270,6 +285,21 @@ public class RustHomeActivity extends BaseActivity {
         binding.launchLabel.setTextColor(getColor(inProgress ? R.color.primary_light : R.color.on_primary));
         binding.launchLabel.setText(inProgress
                 ? R.string.minecraft_loading_title : R.string.rust_home_launch);
+        binding.launchHint.setVisibility(inProgress ? View.GONE : View.VISIBLE);
+        binding.launchStatePanel.setVisibility(inProgress ? View.VISIBLE : View.GONE);
+        if (inProgress) updateLaunchProgress(0);
+    }
+
+    private void updateLaunchProgress(int progress) {
+        if (binding == null) return;
+        int boundedProgress = Math.max(0, Math.min(progress, 100));
+        binding.launchProgressBar.setProgress(boundedProgress);
+        binding.launchStatus.setText(boundedProgress >= 100
+                ? R.string.minecraft_loading_entering_game
+                : R.string.minecraft_loading_status_preparing);
+        java.util.Locale locale = getResources().getConfiguration().getLocales().get(0);
+        binding.launchPercent.setText(NumberFormat.getPercentInstance(locale)
+                .format(boundedProgress / 100.0d));
     }
 
     private void showEulaIfNeeded() {
