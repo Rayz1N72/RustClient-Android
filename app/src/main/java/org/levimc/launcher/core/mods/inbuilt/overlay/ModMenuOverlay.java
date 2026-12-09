@@ -1401,9 +1401,8 @@ public class ModMenuOverlay {
         safeArea.set(left, top, right, bottom);
         availableWidth = Math.max(1, width - left - right);
         availableHeight = Math.max(1, height - top - bottom);
-        ModMenuGeometry geometry = ModMenuGeometry.fit(availableWidth, availableHeight,
-                activity.getResources().getDisplayMetrics().density, preferences.width(compactMode), preferences.height(),
-                preferences.positionX(), preferences.positionY());
+        ModMenuGeometry geometry = ModMenuGeometry.centered(availableWidth, availableHeight,
+                activity.getResources().getDisplayMetrics().density, preferences.width(compactMode), preferences.height());
         applyGeometry(geometry.width, geometry.height, geometry.x + left, geometry.y + top);
     }
 
@@ -1490,8 +1489,7 @@ public class ModMenuOverlay {
                         if (dragged) {
                             preferences.saveGeometry(Math.round(params.width * 100f / Math.max(1, availableWidth)),
                                     Math.round(params.height * 100f / Math.max(1, availableHeight)),
-                                    ModMenuGeometry.fraction(params.leftMargin - safeArea.left, availableWidth - params.width),
-                                    ModMenuGeometry.fraction(params.topMargin - safeArea.top, availableHeight - params.height), compactMode);
+                                    500, 500, compactMode);
                         } else if (event.getActionMasked() == MotionEvent.ACTION_UP) view.performClick();
                         dragged = false;
                         view.getParent().requestDisallowInterceptTouchEvent(false);
