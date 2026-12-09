@@ -33,15 +33,17 @@ public final class CutoutAvoider {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return;
         View bar = shell.findViewById(R.id.nav_bar_root);
         View content = shell.findViewById(R.id.shell_content);
-        Base base = new Base(bar, content);
+        Base base = new Base(shell, bar, content);
         String[] applied = {null};
         shell.setOnApplyWindowInsetsListener((v, insets) -> {
             List<Rect> holes = holes(insets);
-            // Insets are re-dispatched often (system bars, focus); recompute only when the camera moved.
-            String signature = holes.toString();
+            int statusBarTop = visibleStatusBarInset(insets);
+            // Insets are re-dispatched often; recompute only when a cutout or system bar inset changed.
+            String signature = holes + ":statusBarTop=" + statusBarTop;
             if (signature.equals(applied[0])) return insets;
             applied[0] = signature;
             base.restore();
+            base.applyTopInset(shell, statusBarTop);
             beforeNextDraw(v, () -> {
                 float density = v.getResources().getDisplayMetrics().density;
                 int gap = Math.round(GAP_DP * density);
@@ -65,10 +67,12 @@ public final class CutoutAvoider {
         String[] applied = {null};
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             List<Rect> holes = holes(insets);
-            String signature = holes.toString();
+            int statusBarTop = visibleStatusBarInset(insets);
+            String signature = holes + ":statusBarTop=" + statusBarTop;
             if (signature.equals(applied[0])) return insets;
             applied[0] = signature;
             base.restore();
+            base.applyTopInset(root, statusBarTop);
             beforeNextDraw(v, () -> {
                 int gap = Math.round(GAP_DP * v.getResources().getDisplayMetrics().density);
                 boolean changed = false;
@@ -129,6 +133,13 @@ public final class CutoutAvoider {
             return insets;
         });
         root.requestApplyInsets();
+    }
+
+    private static int visibleStatusBarInset(WindowInsets insets) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            return insets.getInsets(WindowInsets.Type.statusBars()).top;
+        }
+        return insets.getSystemWindowInsetTop();
     }
 
     /**
@@ -224,6 +235,11 @@ public final class CutoutAvoider {
                 int[] p = e.getValue();
                 e.getKey().setPadding(p[0], p[1], p[2], p[3]);
             }
+        }
+
+        void applyTopInset(View view, int inset) {
+            int[] p = paddings.get(view);
+            if (p != null) view.setPadding(p[0], p[1] + inset, p[2], p[3]);
         }
     }
 }
