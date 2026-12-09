@@ -5,44 +5,35 @@ import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.res.ColorStateList
 import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
+import android.view.ViewTreeObserver
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
-import android.view.ViewTreeObserver
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.ProgressBar
-import android.widget.ScrollView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import org.levimc.launcher.R
 import org.levimc.launcher.ui.activities.BaseActivity
 import org.levimc.launcher.ui.dialogs.CustomAlertDialog
-import org.levimc.launcher.util.PersonalizationManager
 import org.levimc.launcher.util.InstanceIcons
 import org.levimc.launcher.util.LauncherBackgroundController
-import java.text.SimpleDateFormat
-import java.util.ArrayDeque
-import java.util.Date
-import java.util.Locale
+import java.text.NumberFormat
 import java.util.concurrent.Executors
 
 class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.ProgressListener {
     private val mainHandler = Handler(Looper.getMainLooper())
     private val executor = Executors.newSingleThreadExecutor()
-    private val timeFormat = SimpleDateFormat("HH:mm:ss", Locale.US)
 
     private lateinit var progressBar: ProgressBar
     private lateinit var statusView: TextView
-    private lateinit var detailView: TextView
-    private lateinit var logView: TextView
-    private lateinit var logScroll: ScrollView
+    private lateinit var percentView: TextView
     private lateinit var returnButton: Button
     private lateinit var trace: LaunchTrace
 
@@ -52,8 +43,6 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
     private var enteringGame = false
     private var progressAnimator: ValueAnimator? = null
     private var currentProgress = 0
-    private var lastLogMessage: String? = null
-    private val visibleLogMessages = ArrayDeque<String>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         LauncherBackgroundController.suspendForMinecraft()
@@ -74,22 +63,14 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
 
         progressBar = findViewById(R.id.minecraftLaunchProgress)
         statusView = findViewById(R.id.minecraftLaunchStatus)
-        detailView = findViewById(R.id.minecraftLaunchDetail)
-        logView = findViewById(R.id.minecraftLaunchLog)
-        logScroll = findViewById(R.id.minecraftLaunchLogScroll)
+        percentView = findViewById(R.id.minecraftLaunchPercent)
         returnButton = findViewById(R.id.minecraftLaunchReturn)
-
-        returnButton.setOnClickListener {
-            appendLog("Returning to launcher")
-            returnToLauncher()
-        }
+        returnButton.setOnClickListener { returnToLauncher() }
 
         applyLaunchTheme()
-
+        updateProgress(0, getString(R.string.minecraft_loading_status_preparing))
         MinecraftLaunchSession.clear()
         trace.milestone("Launch screen ready")
-        appendLog("Preparing launch")
-        appendLog("Preparing game files")
         startPreparingAfterFirstDraw()
     }
 
@@ -104,9 +85,7 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) {
-            hideSystemUi()
-        }
+        if (hasFocus) hideSystemUi()
     }
 
     private fun startPreparingAfterFirstDraw() {
@@ -118,22 +97,21 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
                 }
                 content.post {
                     hideSystemUi()
-                    startPreparingOnce("loading first frame drawn")
+                    startPreparingOnce()
                 }
                 return true
             }
         })
         content.postDelayed({
             hideSystemUi()
-            startPreparingOnce("loading first frame fallback")
+            startPreparingOnce()
         }, FIRST_FRAME_FALLBACK_MS)
     }
 
-    private fun startPreparingOnce(reason: String) {
+    private fun startPreparingOnce() {
         if (preparingStarted) return
         preparingStarted = true
         trace.milestone("Runtime preparation continuing")
-        appendLog("Preparing game")
         startPreparing()
     }
 
@@ -141,9 +119,7 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
         val version = MinecraftRuntimePreparer.resolveGameVersion(intent)
         val launchVertically = version?.launchVertically
             ?: intent.getBooleanExtra("LAUNCH_VERTICALLY", false)
-        if (launchVertically) {
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        }
+        if (launchVertically) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
     }
 
     private fun startPreparing() {
@@ -157,61 +133,45 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
 
                 mainHandler.post {
                     if (returningToLauncher || isFinishing || isDestroyed) return@post
-                    updateProgress(100, getString(R.string.minecraft_loading_complete), getString(R.string.minecraft_loading_entering_game))
+                    updateProgress(100, getString(R.string.minecraft_loading_entering_game))
                     trace.milestone("Entering game")
-                    appendLog("Entering Minecraft")
                     showSkippedIncompatibleModsIfNeeded(preparedRuntime, gameIntent)
                 }
             } catch (throwable: Throwable) {
-                mainHandler.post {
-                    showFailure(throwable)
-                }
+                mainHandler.post { showFailure(throwable) }
             }
         }
     }
 
     override fun onProgress(progress: Int, status: String, detail: String?) {
-        mainHandler.post {
-            updateProgress(progress, status, detail)
+        val localizedStatus = if (progress >= 100) {
+            getString(R.string.minecraft_loading_entering_game)
+        } else {
+            getString(R.string.minecraft_loading_status_preparing)
         }
+        mainHandler.post { updateProgress(progress, localizedStatus) }
     }
 
     override fun onLog(message: String) {
-        mainHandler.post {
-            appendLog(message)
-        }
+        // Diagnostic messages remain in LaunchTrace and are not rendered as untranslated UI text.
     }
 
-    private fun updateProgress(progress: Int, status: String, detail: String?) {
+    private fun updateProgress(progress: Int, localizedStatus: String) {
         if (isFinishing || isDestroyed) return
-        animateProgressTo(progress.coerceIn(0, 100))
-        statusView.text = status
-        detailView.text = detail.orEmpty()
-    }
-
-    private fun appendLog(message: String) {
-        if (isFinishing || isDestroyed) return
-        if (message == lastLogMessage) return
-        val timestamp = timeFormat.format(Date())
-        lastLogMessage = message
-        visibleLogMessages.addLast("[$timestamp] ${trace.formatForUi(message)}")
-        while (visibleLogMessages.size > MAX_VISIBLE_LOG_LINES) {
-            visibleLogMessages.removeFirst()
-        }
-        logView.text = visibleLogMessages.joinToString(separator = "\n", postfix = "\n")
-        logScroll.post {
-            logScroll.fullScroll(ScrollView.FOCUS_DOWN)
-        }
+        val boundedProgress = progress.coerceIn(0, 100)
+        animateProgressTo(boundedProgress)
+        statusView.text = localizedStatus
+        val locale = resources.configuration.locales[0]
+        percentView.text = NumberFormat.getPercentInstance(locale).format(boundedProgress / 100.0)
     }
 
     private fun showFailure(throwable: Throwable) {
         if (isFinishing || isDestroyed) return
-        val message = throwable.message ?: throwable.javaClass.simpleName
-        updateProgress(100, getString(R.string.minecraft_loading_failed), null)
-        detailView.visibility = View.GONE
-        trace.error("Launch failed", message)
-        appendLog("Launch failed")
-        appendLog(message)
+        trace.error("Launch failed", throwable.message ?: throwable.javaClass.simpleName)
+        statusView.text = getString(R.string.minecraft_loading_failed)
+        statusView.setTextColor(ContextCompat.getColor(this, R.color.rust_error))
+        progressBar.visibility = View.GONE
+        percentView.visibility = View.GONE
         returnButton.visibility = View.VISIBLE
     }
 
@@ -229,55 +189,21 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
     }
 
     private fun applyLaunchTheme() {
-        val configuredAccent = PersonalizationManager(this).getAccentColor()
-        val accent = if (configuredAccent != 0) configuredAccent else ContextCompat.getColor(this, R.color.primary)
+        val accent = ContextCompat.getColor(this, R.color.primary)
         val accentTint = ColorStateList.valueOf(accent)
-        val secondaryText = ContextCompat.getColor(this, R.color.text_secondary)
-
         progressBar.progressTintList = accentTint
-        progressBar.progressBackgroundTintList = ColorStateList.valueOf(withAlpha(accent, TRACK_ALPHA))
-        progressBar.indeterminateTintList = accentTint
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            progressBar.progressDrawable?.colorFilter = null
-        }
-
-        logScroll.background = GradientDrawable().apply {
-            cornerRadius = dp(8).toFloat()
-            setColor(ContextCompat.getColor(this@MinecraftLoadingActivity, R.color.surface))
-            setStroke(dp(1), withAlpha(accent, 88))
-        }
-        logView.setTextColor(blendColors(ContextCompat.getColor(this, R.color.on_background), accent, 0.10f))
-        detailView.setTextColor(blendColors(secondaryText, accent, 0.18f))
+        progressBar.progressBackgroundTintList = ColorStateList.valueOf(
+            ContextCompat.getColor(this, R.color.outline)
+        )
+        statusView.setTextColor(ContextCompat.getColor(this, R.color.primary_light))
+        percentView.setTextColor(ContextCompat.getColor(this, R.color.primary_light))
         returnButton.backgroundTintList = accentTint
-    }
-
-    private fun withAlpha(color: Int, alpha: Int): Int {
-        return Color.argb(
-            alpha.coerceIn(0, 255),
-            Color.red(color),
-            Color.green(color),
-            Color.blue(color)
-        )
-    }
-
-    private fun blendColors(from: Int, to: Int, ratio: Float): Int {
-        val boundedRatio = ratio.coerceIn(0f, 1f)
-        val inverse = 1f - boundedRatio
-        return Color.rgb(
-            (Color.red(from) * inverse + Color.red(to) * boundedRatio).toInt(),
-            (Color.green(from) * inverse + Color.green(to) * boundedRatio).toInt(),
-            (Color.blue(from) * inverse + Color.blue(to) * boundedRatio).toInt()
-        )
-    }
-
-    private fun dp(value: Int): Int {
-        return (value * resources.displayMetrics.density + 0.5f).toInt()
+        returnButton.setTextColor(ContextCompat.getColor(this, R.color.on_primary))
     }
 
     private fun transitionToGame(gameIntent: Intent) {
         if (enteringGame) return
         enteringGame = true
-
         if (returningToLauncher || isFinishing || isDestroyed) return
         startActivity(gameIntent)
         overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
@@ -311,14 +237,12 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
     }
 
     override fun onBackPressed() {
-        appendLog("Returning to launcher")
         returnToLauncher()
     }
 
     private fun returnToLauncher() {
         if (returningToLauncher) return
         returningToLauncher = true
-
         MinecraftLaunchSession.clear()
         MinecraftProcessRestarter.restartLauncherAfterMinecraftExit(this)
         finish()
@@ -332,7 +256,6 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
 
     private fun hideSystemUi() {
         val decorView = window.decorView
-
         window.addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
@@ -345,8 +268,7 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             window.setDecorFitsSystemWindows(false)
             decorView.windowInsetsController?.let { controller ->
-                controller.systemBarsBehavior =
-                    WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                controller.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
                 controller.hide(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
             }
         }
@@ -363,7 +285,5 @@ class MinecraftLoadingActivity : BaseActivity(), MinecraftRuntimePreparer.Progre
     private companion object {
         private const val FIRST_FRAME_FALLBACK_MS = 240L
         private const val PROGRESS_ANIMATION_MS = 140L
-        private const val TRACK_ALPHA = 42
-        private const val MAX_VISIBLE_LOG_LINES = 48
     }
 }

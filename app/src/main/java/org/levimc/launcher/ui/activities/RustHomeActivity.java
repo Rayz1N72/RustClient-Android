@@ -244,12 +244,12 @@ public class RustHomeActivity extends BaseActivity {
             }
 
             @Override
-            public void onLaunchFailed(Exception e) {
+            public void onLaunchFailed(Exception ignored) {
                 runOnUiThread(() -> {
                     setLaunchInProgress(false);
                     new CustomAlertDialog(RustHomeActivity.this)
-                            .setTitleText(getString(R.string.dialog_title_launch_failed))
-                            .setMessage(getString(R.string.dialog_message_launch_failed, e.getMessage()))
+                            .setTitleText(getString(R.string.minecraft))
+                            .setMessage(getString(R.string.minecraft_loading_failed))
                             .setPositiveButton(getString(R.string.dialog_positive_ok), null)
                             .show();
                 });
@@ -260,11 +260,14 @@ public class RustHomeActivity extends BaseActivity {
     private void setLaunchInProgress(boolean inProgress) {
         launchInProgress = inProgress;
         binding.launchButton.setEnabled(!inProgress);
-        binding.launchButton.setAlpha(inProgress ? 0.72f : 1f);
+        binding.launchButton.setAlpha(1f);
         binding.launchButton.setBackgroundTintList(inProgress
-                ? ColorStateList.valueOf(getColor(R.color.text_secondary)) : null);
+                ? ColorStateList.valueOf(getColor(R.color.surface_variant)) : null);
         binding.launchIcon.setVisibility(inProgress ? View.GONE : View.VISIBLE);
         binding.launchProgress.setVisibility(inProgress ? View.VISIBLE : View.GONE);
+        binding.launchProgress.setIndeterminateTintList(ColorStateList.valueOf(
+                getColor(inProgress ? R.color.primary_light : R.color.on_primary)));
+        binding.launchLabel.setTextColor(getColor(inProgress ? R.color.primary_light : R.color.on_primary));
         binding.launchLabel.setText(inProgress
                 ? R.string.minecraft_loading_title : R.string.rust_home_launch);
     }

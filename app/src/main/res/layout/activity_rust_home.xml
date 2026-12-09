@@ -174,7 +174,7 @@
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:indeterminate="true"
-                        android:indeterminateTint="@color/on_primary"
+                        android:indeterminateTint="@color/primary_light"
                         android:visibility="gone" />
 
                     <TextView

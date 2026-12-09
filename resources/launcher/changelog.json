@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.19",
-  "summary": "A cleaner home screen and a smoother Minecraft launch flow.",
+  "headline": "RUST CLIENT v1.8.20",
+  "summary": "A cleaner, fully localized Minecraft launch experience.",
   "sections": [
     {
-      "title": "v1.8.19 - Home screen and launch improvements",
+      "title": "v1.8.20 - Minecraft launch screen",
       "items": [
         {
-          "text": "Minecraft now prepares in the background from the home screen; the launch button turns gray and shows a localized spinner status until the game is ready."
+          "text": "Redesigned the Minecraft loading screen with a modern graphite layout and violet highlights."
         },
         {
-          "text": "Removed the Bedrock client/launcher tagline from the home and settings headers."
+          "text": "Loading status now follows the selected app language; untranslated diagnostic lines are no longer shown on screen."
         },
         {
-          "text": "Simplified the home header to the RUST CLIENT logo and name."
+          "text": "The home-screen launch button now uses a clear violet loading indicator and stronger contrast."
         }
       ]
     }
