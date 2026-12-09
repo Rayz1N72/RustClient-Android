@@ -218,7 +218,6 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         updateFavoriteView(row, favoriteStates.getOrDefault(mod.getStableKey(), false));
         row.itemView.setOnClickListener(v -> row.toggle.setChecked(!row.toggle.isChecked()));
         row.itemView.setOnLongClickListener(v -> {
-            String description = mod.getDescription();
             ModMenuDialogs.info(v, mod.getName(), description == null || description.isEmpty() ? mod.getGroupName() : description,
                     mod.hasConfig() ? () -> { if (listener != null) listener.onConfig(mod); } : null);
             return true;
