@@ -87,7 +87,10 @@ public class ModMenuOverlay {
      * panel stays in front no matter when a feature window is created.
      */
     private static final int PANEL_WINDOW_TYPE = WindowManager.LayoutParams.TYPE_APPLICATION_SUB_PANEL;
+    /** True when the panel really runs on the higher sub-window layer. */
     private boolean elevatedLayer;
+    /** Guards against stacking several detach/attach passes in the same frame. */
+    private boolean raiseScheduled;
     
     private RecyclerView modsRecycler;
     private final android.os.Handler searchHandler = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -263,8 +266,17 @@ public class ModMenuOverlay {
             }
             wmParams.gravity = Gravity.CENTER;
             wmParams.token = activity.getWindow().getDecorView().getWindowToken();
-            
-            windowManager.addView(overlayView, wmParams);
+
+            elevatedLayer = true;
+            try {
+                windowManager.addView(overlayView, wmParams);
+            } catch (Exception layerError) {
+                // A few OEM builds reject the elevated sub-window layer. Fall back to a
+                // plain panel window and let raiseAboveOtherOverlays() re-stack instead.
+                elevatedLayer = false;
+                wmParams.type = WindowManager.LayoutParams.TYPE_APPLICATION_PANEL;
+                windowManager.addView(overlayView, wmParams);
+            }
             isShowing = true;
             restoreLastSection();
             overlayView.requestFocus();
@@ -1229,6 +1241,8 @@ public class ModMenuOverlay {
                 overlayView = null;
                 isShowing = false;
                 hiding = false;
+                elevatedLayer = false;
+                raiseScheduled = false;
             });
         };
         
@@ -1252,9 +1266,16 @@ public class ModMenuOverlay {
      * posted so it never runs in the middle of a touch or click dispatch.
      */
     public void raiseAboveOtherOverlays() {
+        // The panel already sits on a higher sub-window layer than every feature
+        // button, so there is nothing to do. Detaching and re-attaching the window
+        // here is what made the panel blink twice whenever a module was toggled.
+        if (elevatedLayer) return;
+        if (raiseScheduled) return;
         if (!isShowing || overlayView == null || wmParams == null || windowManager == null || hiding) return;
         if (!overlayView.isAttachedToWindow()) return;
+        raiseScheduled = true;
         handler.post(() -> {
+            raiseScheduled = false;
             if (!isShowing || hiding || overlayView == null || wmParams == null) return;
             if (!overlayView.isAttachedToWindow()) return;
             try {
