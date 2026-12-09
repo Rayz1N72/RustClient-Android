@@ -78,10 +78,7 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             if (!compactMode && firstInGroup) {
                 nextItems.add(MenuItem.group(mod.getGroupId(), mod.getGroupName()));
             }
-            boolean showGroupLabel = compactMode
-                && firstInGroup
-                && mod.getSource() == UnifiedMod.Source.EXTERNAL;
-            nextItems.add(MenuItem.mod(mod, showGroupLabel));
+            nextItems.add(MenuItem.mod(mod));
             lastGroupId = mod.getGroupId();
             nextToggleStates.put(mod.getStableKey(), mod.isEnabled());
             nextFavoriteStates.put(mod.getStableKey(),
@@ -121,7 +118,6 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 return Objects.equals(oldItem.mod.getName(), newItem.mod.getName())
                     && Objects.equals(oldItem.mod.getDescription(), newItem.mod.getDescription())
                     && oldItem.mod.hasConfig() == newItem.mod.hasConfig()
-                    && oldItem.showGroupLabel == newItem.showGroupLabel
                     && oldToggleStates.getOrDefault(oldKey, false)
                         .equals(nextToggleStates.getOrDefault(newKey, false))
                     && oldFavoriteStates.getOrDefault(oldKey, false)
@@ -183,21 +179,18 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         }
         ModViewHolder row = (ModViewHolder) holder;
         UnifiedMod mod = item.mod;
-        row.name.setTextSize(12 * ModMenuTheme.textRatio(row.name.getContext()));
-        row.description.setTextSize(10.5f * ModMenuTheme.textRatio(row.description.getContext()));
+        row.name.setTextSize(14 * ModMenuTheme.textRatio(row.name.getContext()));
+        row.description.setTextSize(11 * ModMenuTheme.textRatio(row.description.getContext()));
         row.name.setText(mod.getName());
         row.name.setTextColor(theme.text);
-        row.description.setText(mod.getDescription() == null || mod.getDescription().isEmpty() ? mod.getGroupName() : mod.getDescription());
+        String description = mod.getDescription();
+        row.description.setText(description == null ? "" : description);
         row.description.setTextColor(theme.secondary);
-        if (row.groupText != null) {
-            row.groupText.setText(mod.getGroupName());
-            row.groupText.setTextColor(theme.secondary);
-            row.groupText.setTextSize(10 * ModMenuTheme.textRatio(row.groupText.getContext()));
-            row.groupText.setVisibility(item.showGroupLabel ? View.VISIBLE : View.GONE);
-        }
+        row.description.setVisibility(description == null || description.isEmpty() ? View.GONE : View.VISIBLE);
         row.icon.setImageResource(mod.getSource() == UnifiedMod.Source.INBUILT ? ModIconHelper.getModIcon(mod.getId()) : R.drawable.ic_modmenu_layers);
-        row.icon.setImageTintList(ColorStateList.valueOf(theme.secondary));
-        row.icon.setColorFilter(null);
+        row.icon.setImageTintList(null);
+        row.icon.clearColorFilter();
+        row.icon.setBackground(null);
         row.configBtn.setImageTintList(ColorStateList.valueOf(theme.secondary));
         row.configBtn.setBackground(theme.touch(android.graphics.Color.TRANSPARENT, 5, false));
         row.favoriteBtn.setBackground(theme.touch(android.graphics.Color.TRANSPARENT, 5, false));
@@ -210,18 +203,18 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         row.toggle.setOnCheckedChangeListener((button, enabled) -> {
             if (enabled == toggleStates.getOrDefault(mod.getStableKey(), false)) return;
             toggleStates.put(mod.getStableKey(), enabled);
-            updateStatusView(row, enabled);
+            updateCardState(row, enabled);
             if (listener != null) {
                 listener.onToggle(mod, enabled);
                 boolean applied = mod.isEnabled();
                 if (applied != enabled) {
                     toggleStates.put(mod.getStableKey(), applied);
                     row.toggle.setChecked(applied);
-                    updateStatusView(row, applied);
+                    updateCardState(row, applied);
                 }
             }
         });
-        updateStatusView(row, row.toggle.isChecked());
+        updateCardState(row, row.toggle.isChecked());
         updateFavoriteView(row, favoriteStates.getOrDefault(mod.getStableKey(), false));
         row.itemView.setOnClickListener(v -> row.toggle.setChecked(!row.toggle.isChecked()));
         row.itemView.setOnLongClickListener(v -> {
@@ -230,7 +223,6 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     mod.hasConfig() ? () -> { if (listener != null) listener.onConfig(mod); } : null);
             return true;
         });
-        row.statusText.setOnClickListener(v -> row.toggle.setChecked(!row.toggle.isChecked()));
         row.icon.setOnClickListener(v -> row.toggle.setChecked(!row.toggle.isChecked()));
         row.favoriteBtn.setOnClickListener(v -> {
             boolean favorite = !favoriteStates.getOrDefault(mod.getStableKey(), false);
@@ -258,24 +250,11 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 favorite ? R.string.mod_menu_unfavorite : R.string.mod_menu_favorite));
     }
 
-    private void updateStatusView(ModViewHolder holder, boolean enabled) {
-        ModMenuTheme theme = theme(holder.itemView.getContext());
-        holder.statusText.setText(enabled ? R.string.mod_status_enabled : R.string.mod_status_disabled);
-        holder.statusText.setTextColor(enabled ? android.graphics.Color.WHITE : theme.secondary);
-        holder.statusText.setTextSize(10 * ModMenuTheme.textRatio(holder.statusText.getContext()));
-        holder.statusText.setPadding(theme.dp(9), theme.dp(4), theme.dp(9), theme.dp(4));
-        holder.statusText.setBackground(theme.statusPill(enabled));
-        holder.icon.setImageTintList(ColorStateList.valueOf(enabled ? theme.accent : theme.secondary));
-        holder.icon.setBackground(theme.iconTile(enabled));
-        holder.toggle.setSelected(enabled);
-        if (android.os.Build.VERSION.SDK_INT >= 30) holder.toggle.setStateDescription(holder.itemView.getContext().getString(enabled ? R.string.mod_status_enabled : R.string.mod_status_disabled));
-        updateCardState(holder, enabled);
-    }
-
     private void updateCardState(ModViewHolder holder, boolean enabled) {
         ModMenuTheme theme = theme(holder.itemView.getContext());
+        holder.toggle.setSelected(enabled);
+        if (android.os.Build.VERSION.SDK_INT >= 30) holder.toggle.setStateDescription(holder.itemView.getContext().getString(enabled ? R.string.mod_status_enabled : R.string.mod_status_disabled));
         holder.itemView.setAlpha(1f);
-        holder.icon.setAlpha(1f);
         holder.name.setTextColor(theme.text);
         holder.itemView.setBackground(theme.moduleCard(enabled,
                 Math.max(14, new ModMenuPreferences(holder.itemView.getContext()).elementRadius())));
@@ -304,21 +283,19 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         final String groupId;
         final String groupName;
         final UnifiedMod mod;
-        final boolean showGroupLabel;
 
-        private MenuItem(String groupId, String groupName, UnifiedMod mod, boolean showGroupLabel) {
+        private MenuItem(String groupId, String groupName, UnifiedMod mod) {
             this.groupId = groupId;
             this.groupName = groupName;
             this.mod = mod;
-            this.showGroupLabel = showGroupLabel;
         }
 
         static MenuItem group(String groupId, String groupName) {
-            return new MenuItem(groupId, groupName, null, false);
+            return new MenuItem(groupId, groupName, null);
         }
 
-        static MenuItem mod(UnifiedMod mod, boolean showGroupLabel) {
-            return new MenuItem(null, null, mod, showGroupLabel);
+        static MenuItem mod(UnifiedMod mod) {
+            return new MenuItem(null, null, mod);
         }
 
         boolean isGroup() {
@@ -344,8 +321,6 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         TextView name;
         TextView description;
         ModMenuToggle toggle;
-        TextView statusText;
-        TextView groupText;
         ImageButton favoriteBtn;
         ImageButton configBtn;
 
@@ -355,8 +330,6 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             name = itemView.findViewById(R.id.mod_card_name);
             description = itemView.findViewById(R.id.mod_card_description);
             toggle = itemView.findViewById(R.id.mod_card_toggle);
-            statusText = itemView.findViewById(R.id.mod_card_status);
-            groupText = itemView.findViewById(R.id.mod_card_group);
             favoriteBtn = itemView.findViewById(R.id.mod_card_favorite);
             configBtn = itemView.findViewById(R.id.mod_card_config);
         }

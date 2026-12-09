@@ -73,7 +73,7 @@ final class ModMenuTheme {
         this.context = context;
         ModMenuPreferences prefs = new ModMenuPreferences(context);
         dark = true;
-        int index = 0;
+        int index = prefs.palette();
         int[] palette = colors(index, dark);
         surface = palette[0];
         sidebar = palette[1];
@@ -83,7 +83,7 @@ final class ModMenuTheme {
         outline = palette[4];
         text = palette[5];
         secondary = palette[6];
-        int seed = 0xFFA78BFA;
+        int seed = prefs.accentSource() == 0 ? palette[7] : prefs.customAccent();
         primary = readable(seed, Color.WHITE, 4.5, Color.BLACK);
         accent = readable(seed, raised, 3.0, dark ? Color.WHITE : Color.BLACK);
         radius = prefs.radius();
@@ -99,15 +99,15 @@ final class ModMenuTheme {
         config.setLocale(locale);
         config.setLayoutDirection(locale);
         config.fontScale *= prefs.textScale() / 100f;
-        return new MenuContext(source, config, prefs.textScale());
+        Context localizedContext = source.getApplicationContext().createConfigurationContext(config);
+        return new MenuContext(localizedContext, prefs.textScale());
     }
 
     private static final class MenuContext extends ContextThemeWrapper {
         final int scale;
-        MenuContext(Context source, Configuration configuration, int scale) {
+        MenuContext(Context source, int scale) {
             super(source, R.style.Theme_Levi_ModMenu);
             this.scale = scale;
-            applyOverrideConfiguration(configuration);
         }
     }
 
@@ -180,25 +180,11 @@ final class ModMenuTheme {
     }
 
     RippleDrawable moduleCard(boolean enabled, float radiusDp) {
-        int fill = enabled ? mix(raised, accent, 0.24f) : raised;
+        int fill = enabled ? mix(raised, accent, 0.06f) : raised;
         GradientDrawable background = shape(fill, radiusDp, false);
-        background.setStroke(dp(enabled ? 2 : 1), enabled ? accent : outline);
+        background.setStroke(dp(1), enabled ? mix(outline, accent, 0.22f) : outline);
         return new RippleDrawable(ColorStateList.valueOf(0x24FFFFFF), background,
                 shape(Color.WHITE, radiusDp, false));
-    }
-
-    GradientDrawable statusPill(boolean enabled) {
-        int fill = enabled ? primary : mix(raised, outline, 0.30f);
-        GradientDrawable pill = shape(fill, 20, false);
-        pill.setStroke(dp(1), enabled ? accent : outline);
-        return pill;
-    }
-
-    GradientDrawable iconTile(boolean enabled) {
-        int fill = enabled ? mix(raised, accent, 0.24f) : mix(raised, outline, 0.22f);
-        GradientDrawable tile = shape(fill, 9, false);
-        tile.setStroke(dp(1), enabled ? accent : outline);
-        return tile;
     }
 
     TextView label(CharSequence value, float size, boolean bold) {

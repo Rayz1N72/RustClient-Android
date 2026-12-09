@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.23",
-  "summary": "A visible redesign of the in-game panel adds rounded graphite cards, bold violet selection states, and translated enabled/disabled badges.",
+  "headline": "RUST CLIENT v1.8.24",
+  "summary": "The in-game module panel gets a simpler single-column layout, original module artwork, restrained colors, and an app-language fix for first open.",
   "sections": [
     {
-      "title": "In-game mod panel redesign",
+      "title": "In-game module panel",
       "items": [
         {
-          "text": "Built-in module names, descriptions, configuration labels and group labels now use the selected app locale inside Minecraft."
+          "text": "The Minecraft activity and menu resource context now use the saved app language before the panel is first opened."
         },
         {
-          "text": "Rounded graphite module cards now show a clear violet border, icon tile, and enabled status badge when active."
+          "text": "The panel is reorganized as a clean, full-width module list with the original module icons left untinted."
         },
         {
-          "text": "The title, search field, filter chips, selected navigation and module counter have been visibly restyled without changing touch controls."
+          "text": "The search field moved into the main header, and redundant enabled labels, repeated group labels, and module-count badges were removed."
         },
         {
-          "text": "The duplicate subtitle and navigation caption were removed; app-owned panel text follows the selected language."
+          "text": "Selection colors are now subtle and palette-based; module toggles, favorites, configuration, and long-press information remain available."
         }
       ]
     }

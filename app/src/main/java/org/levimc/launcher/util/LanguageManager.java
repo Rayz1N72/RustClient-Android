@@ -25,17 +25,23 @@ public class LanguageManager {
 
     public void applySavedLanguage() {
         String tag = getSavedLanguage(activity);
+        Locale.setDefault(Locale.forLanguageTag(tag));
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(tag));
     }
 
     public static String getSavedLanguage(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        String savedTag = prefs.getString(LANGUAGE_KEY, Locale.getDefault().toLanguageTag());
+        String savedTag = prefs.getString(LANGUAGE_KEY, currentApplicationLanguageTag());
         String tag = normalizeLanguageTag(savedTag);
         if (!tag.equals(savedTag)) {
             prefs.edit().putString(LANGUAGE_KEY, tag).apply();
         }
         return tag;
+    }
+
+    private static String currentApplicationLanguageTag() {
+        LocaleListCompat locales = AppCompatDelegate.getApplicationLocales();
+        return locales.isEmpty() ? Locale.getDefault().toLanguageTag() : locales.get(0).toLanguageTag();
     }
 
     private static String normalizeLanguageTag(String tag) {
@@ -54,7 +60,7 @@ public class LanguageManager {
         languageCode = normalizeLanguageTag(languageCode);
         SharedPreferences.Editor editor = activity.getSharedPreferences(PREFS_NAME, Activity.MODE_PRIVATE).edit();
         editor.putString(LANGUAGE_KEY, languageCode);
-        editor.apply();
+        editor.commit();
         setLocale(languageCode, true);
     }
 

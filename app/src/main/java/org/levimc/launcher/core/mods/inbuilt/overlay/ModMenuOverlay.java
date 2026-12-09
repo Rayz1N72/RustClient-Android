@@ -480,7 +480,7 @@ public class ModMenuOverlay {
         
         adapter = new ModMenuAdapter();
         adapter.setCompactMode(compactMode);
-        modsLayoutManager = new GridLayoutManager(activity, compactMode ? 1 : 4);
+        modsLayoutManager = new GridLayoutManager(activity, 1);
         modsLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
@@ -655,7 +655,7 @@ public class ModMenuOverlay {
             View searchContainer = overlayView.findViewById(R.id.search_container);
             View configHeader = overlayView.findViewById(R.id.config_header);
             if (modConfigContainer != null) modConfigContainer.setVisibility(View.GONE);
-            if (searchContainer != null) searchContainer.setVisibility(sidebarCollapsed ? View.GONE : View.VISIBLE);
+            if (searchContainer != null) searchContainer.setVisibility(View.VISIBLE);
             if (configHeader != null) configHeader.setVisibility(View.GONE);
             updateFilterBarVisibility();
         }
@@ -682,7 +682,7 @@ public class ModMenuOverlay {
             View searchContainer = overlayView.findViewById(R.id.search_container);
             View configHeader = overlayView.findViewById(R.id.config_header);
             if (modConfigContainer != null) modConfigContainer.setVisibility(View.GONE);
-            if (searchContainer != null) searchContainer.setVisibility(sidebarCollapsed ? View.GONE : View.VISIBLE);
+            if (searchContainer != null) searchContainer.setVisibility(View.GONE);
             if (configHeader != null) configHeader.setVisibility(View.GONE);
             if (filterBar != null) filterBar.setVisibility(View.GONE);
             if (compactFilterBar != null) compactFilterBar.setVisibility(View.GONE);
@@ -726,7 +726,7 @@ public class ModMenuOverlay {
                 modConfigContainer.setVisibility(View.VISIBLE);
                 crossfade(modConfigContainer);
             }
-            if (searchContainer != null) searchContainer.setVisibility(sidebarCollapsed ? View.GONE : View.VISIBLE);
+            if (searchContainer != null) searchContainer.setVisibility(View.GONE);
             if (configHeader != null) configHeader.setVisibility(View.VISIBLE);
             if (filterBar != null) filterBar.setVisibility(View.GONE);
             if (compactFilterBar != null) compactFilterBar.setVisibility(View.GONE);
@@ -950,7 +950,7 @@ public class ModMenuOverlay {
         saveVisibleScrollPosition();
         compactMode = compact;
         if (modsLayoutManager != null) {
-            modsLayoutManager.setSpanCount(ModMenuGeometry.columns(modsRecycler.getWidth(), activity.getResources().getDisplayMetrics().density, compact));
+            modsLayoutManager.setSpanCount(1);
         }
         if (adapter != null) {
             adapter.setCompactMode(compact);
@@ -967,7 +967,7 @@ public class ModMenuOverlay {
         if (menuContainer == null) return;
         if (modMenuSidebar != null) {
             ViewGroup.LayoutParams params = modMenuSidebar.getLayoutParams();
-            params.width = dp(sidebarCollapsed ? 48 : 152);
+            params.width = dp(sidebarCollapsed ? 48 : 144);
             modMenuSidebar.setLayoutParams(params);
         }
         setNavigationMode(navModules, compactNavModules, R.string.mod_menu_modules, compact);
@@ -1008,8 +1008,8 @@ public class ModMenuOverlay {
     private void updateCompactFilterSelector() {
         if (compactFilterSelector == null) return;
         compactFilterSelector.setText(getFilterLabelRes(activeFilter));
-        compactFilterSelector.setTextColor(Color.WHITE);
-        compactFilterSelector.setBackground(theme.touch(theme.primary, 12, true));
+        compactFilterSelector.setTextColor(theme.text);
+        compactFilterSelector.setBackground(theme.touch(theme.selected, 10, false));
         compactFilterSelector.setPadding(dp(11), 0, dp(11), 0);
     }
 
@@ -1101,24 +1101,24 @@ public class ModMenuOverlay {
 
     private void updateFilterButton(TextView view, boolean selected) {
         if (view == null) return;
-        view.setTextColor(selected ? Color.WHITE : theme.secondary);
+        view.setTextColor(selected ? theme.text : theme.secondary);
         view.setAlpha(1f);
         view.setSelected(selected);
-        view.setBackground(theme.touch(selected ? theme.primary : Color.TRANSPARENT, 12, selected));
+        view.setBackground(theme.touch(selected ? theme.selected : Color.TRANSPARENT, 12, false));
     }
 
     private void updateNavigationItem(TextView fullView, ImageButton compactView, boolean selected) {
-        int color = selected ? Color.WHITE : theme.secondary;
+        int color = selected ? theme.text : theme.secondary;
         if (fullView != null) {
             fullView.setTextColor(color);
             fullView.setAlpha(1f);
             fullView.setSelected(selected);
-            fullView.setCompoundDrawableTintList(ColorStateList.valueOf(selected ? Color.WHITE : theme.secondary));
-            fullView.setBackground(theme.touch(selected ? theme.primary : Color.TRANSPARENT, 10, selected));
+            fullView.setCompoundDrawableTintList(ColorStateList.valueOf(selected ? theme.accent : theme.secondary));
+            fullView.setBackground(theme.touch(selected ? theme.selected : Color.TRANSPARENT, 10, false));
         }
         if (compactView != null) {
-            compactView.setImageTintList(ColorStateList.valueOf(selected ? Color.WHITE : theme.secondary));
-            compactView.setBackground(theme.touch(selected ? theme.primary : Color.TRANSPARENT, 10, selected));
+            compactView.setImageTintList(ColorStateList.valueOf(selected ? theme.accent : theme.secondary));
+            compactView.setBackground(theme.touch(selected ? theme.selected : Color.TRANSPARENT, 10, false));
         }
     }
 
@@ -1231,9 +1231,12 @@ public class ModMenuOverlay {
     private void updatePageTitle(int title, boolean search) {
         if (overlayView == null) return;
         TextView label = overlayView.findViewById(R.id.menu_page_title);
-        label.setVisibility(title == 0 ? View.GONE : View.VISIBLE);
+        boolean duplicateModuleTitle = title == R.string.mod_menu_modules;
+        label.setVisibility(title == 0 || duplicateModuleTitle ? View.GONE : View.VISIBLE);
         if (title != 0) label.setText(title);
         overlayView.findViewById(R.id.menu_header_space).setVisibility(View.GONE);
+        overlayView.findViewById(R.id.search_container).setVisibility(search ? View.VISIBLE : View.GONE);
+        overlayView.findViewById(R.id.btn_menu_search).setVisibility(View.GONE);
     }
 
     private void applyAppearance() {
@@ -1253,11 +1256,9 @@ public class ModMenuOverlay {
         ((TextView) overlayView.findViewById(R.id.config_title)).setTextColor(theme.text);
         searchInput.setTextColor(theme.text);
         searchInput.setHintTextColor(theme.secondary);
-        overlayView.findViewById(R.id.menu_brand).setBackground(theme.shape(theme.raised, 13, true));
-        int brandPadding = dp(7);
-        overlayView.findViewById(R.id.menu_brand).setPadding(brandPadding, 0, brandPadding, 0);
-        overlayView.findViewById(R.id.menu_header).setBackground(theme.shape(theme.raised, 13, true));
-        overlayView.findViewById(R.id.search_container).setBackground(theme.shape(theme.raised, 12, true));
+        overlayView.findViewById(R.id.menu_brand).setBackgroundColor(Color.TRANSPARENT);
+        overlayView.findViewById(R.id.menu_header).setBackgroundColor(Color.TRANSPARENT);
+        overlayView.findViewById(R.id.search_container).setBackground(theme.shape(theme.buttonColor, 10, true));
         for (int id : new int[]{R.id.btn_close_menu, R.id.btn_clear_search, R.id.btn_back_to_modules,
                 R.id.menu_resize_handle, R.id.btn_menu_search}) {
             ImageButton button = overlayView.findViewById(id);
@@ -1270,13 +1271,14 @@ public class ModMenuOverlay {
         android.widget.ImageView logo = (android.widget.ImageView) modMenuLogo;
         logo.setImageTintList(null);
         logo.setImageResource(R.drawable.rust_client_logo);
-        logo.setBackground(theme.shape(Color.WHITE, 11, false));
+        logo.setBackground(null);
+        logo.setPadding(0, 0, 0, 0);
         ViewGroup brand = overlayView.findViewById(R.id.menu_brand_labels);
         ((TextView) brand.getChildAt(0)).setTextColor(theme.text);
         overlayView.findViewById(R.id.menu_navigation_label).setVisibility(View.GONE);
         ((TextView) overlayView.findViewById(R.id.menu_sidebar_footer)).setTextColor(theme.secondary);
-        overlayView.findViewById(R.id.menu_sidebar_border).setBackgroundColor(ModMenuTheme.mix(theme.outline, theme.accent, 0.35f));
-        overlayView.findViewById(R.id.menu_header_border).setBackgroundColor(ModMenuTheme.mix(theme.outline, theme.accent, 0.22f));
+        overlayView.findViewById(R.id.menu_sidebar_border).setBackgroundColor(theme.outline);
+        overlayView.findViewById(R.id.menu_header_border).setBackgroundColor(theme.outline);
         emptyStateText.setTextColor(theme.secondary);
         ((android.widget.ImageView) ((ViewGroup) emptyState).getChildAt(0)).setImageTintList(ColorStateList.valueOf(theme.secondary));
         theme.button(overlayView.findViewById(R.id.menu_clear_filters), false);
@@ -1414,7 +1416,7 @@ public class ModMenuOverlay {
             menuContainer.setLayoutParams(params);
         }
         boolean collapsed = compactMode || width < dp(560);
-        int sidebarWidth = collapsed ? 48 : width < dp(680) ? 140 : 152;
+        int sidebarWidth = collapsed ? 48 : width < dp(680) ? 136 : 144;
         ViewGroup.LayoutParams sidebarParams = modMenuSidebar.getLayoutParams();
         boolean navigationChanged = sidebarCollapsed != collapsed || sidebarParams.width != dp(sidebarWidth);
         sidebarCollapsed = collapsed;
@@ -1431,17 +1433,15 @@ public class ModMenuOverlay {
                     sidebarCollapsed ? Gravity.CENTER : Gravity.CENTER_VERTICAL | Gravity.START);
             overlayView.findViewById(R.id.menu_brand_labels).setVisibility(sidebarCollapsed ? View.GONE : View.VISIBLE);
             overlayView.findViewById(R.id.menu_navigation_label).setVisibility(View.GONE);
-            overlayView.findViewById(R.id.menu_sidebar_footer).setVisibility(sidebarCollapsed ? View.GONE : View.VISIBLE);
-            overlayView.findViewById(R.id.search_container).setVisibility(sidebarCollapsed ? View.GONE : View.VISIBLE);
-            overlayView.findViewById(R.id.btn_menu_search).setVisibility(sidebarCollapsed ? View.VISIBLE : View.GONE);
+            overlayView.findViewById(R.id.menu_sidebar_footer).setVisibility(View.GONE);
+            overlayView.findViewById(R.id.search_container).setVisibility(activeSection == MenuSection.MODULES ? View.VISIBLE : View.GONE);
+            overlayView.findViewById(R.id.btn_menu_search).setVisibility(View.GONE);
             setNavigationMode(navModules, compactNavModules, R.string.mod_menu_modules, compactMode);
             setNavigationMode(navHudEditor, compactNavHudEditor, R.string.mod_menu_hud_editor, compactMode);
             setNavigationMode(navSettings, compactNavSettings, R.string.mm_customize, compactMode);
         }
         if (modsLayoutManager != null) {
-            int columns = ModMenuGeometry.columns(Math.max(1, width - dp(sidebarWidth + 24)),
-                    activity.getResources().getDisplayMetrics().density, compactMode);
-            if (modsLayoutManager.getSpanCount() != columns) modsLayoutManager.setSpanCount(columns);
+            if (modsLayoutManager.getSpanCount() != 1) modsLayoutManager.setSpanCount(1);
         }
     }
 
