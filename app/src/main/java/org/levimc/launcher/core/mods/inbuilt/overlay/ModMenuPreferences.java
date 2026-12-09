@@ -4,10 +4,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 final class ModMenuPreferences {
-    /** Palette key bumped so existing installs migrate away from the old gray "Graphite" default. */
-    private static final String PALETTE_KEY = "palette_id_v2";
-    /** Amethyst: the purple palette the mod menu now ships with. */
-    static final int DEFAULT_PALETTE = 4;
     private final SharedPreferences prefs;
 
     ModMenuPreferences(Context context) {
@@ -23,28 +19,32 @@ final class ModMenuPreferences {
     void put(String key, boolean value) { prefs.edit().putBoolean(key, value).apply(); }
     int mode() { return number("theme", 1, 0, 2); }
     int accentSource() { return number("accent_source", 0, 0, 1); }
-    int customAccent() { return prefs.getInt("accent", 0xFFB388FF) | 0xFF000000; }
+    int customAccent() { return prefs.getInt("accent", 0xFF737380) | 0xFF000000; }
     int palette() {
-        String id = prefs.getString(PALETTE_KEY, null);
+        String id = prefs.getString("palette_id", null);
         if (id != null) {
             for (int i = 0; i < ModMenuTheme.PRESET_IDS.length; i++) {
                 if (id.equals(ModMenuTheme.PRESET_IDS[i])) return i;
             }
-            return DEFAULT_PALETTE;
+            return 0;
         }
-        setPalette(DEFAULT_PALETTE);
-        return DEFAULT_PALETTE;
+        if (!prefs.contains("palette")) return 0;
+        int[] legacy = {0, 0, 5, 3, 6, 1, 2, 4, 7, 3, 1, 5, 8, 5, 7, 0};
+        int previous = prefs.getInt("palette", 0);
+        int migrated = previous >= 0 && previous < legacy.length ? legacy[previous] : 0;
+        setPalette(migrated);
+        return migrated;
     }
 
     void setPalette(int index) {
         int selected = ModMenuGeometry.clamp(index, 0, ModMenuTheme.PRESET_IDS.length - 1);
-        prefs.edit().putString(PALETTE_KEY, ModMenuTheme.PRESET_IDS[selected])
-                .remove("palette").remove("palette_id").apply();
+        prefs.edit().putString("palette_id", ModMenuTheme.PRESET_IDS[selected]).remove("palette").apply();
     }
     int elementRadius() { return number("element_radius", 8, 3, 14); }
     int radius() { return number("radius", 14, 6, 22); }
     int textScale() { return number("text_scale", 100, 85, 135); }
-    int width(boolean compact) { return number(compact ? "list_width" : "width", compact ? 52 : 100, 35, 100); }
+    /** Default panel width is ~55% of the usable area so the menu opens compact, not full-screen. */
+    int width(boolean compact) { return number(compact ? "list_width" : "width", compact ? 52 : 55, 35, 100); }
     int height() { return number("height", 100, 55, 100); }
     int positionX() { return number("position_x", 500, 0, 1000); }
     int positionY() { return number("position_y", 500, 0, 1000); }
