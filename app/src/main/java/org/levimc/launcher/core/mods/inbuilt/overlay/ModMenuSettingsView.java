@@ -84,7 +84,7 @@ final class ModMenuSettingsView {
             tabs.get(i).setTypeface(android.graphics.Typeface.create(
                     i == index ? "sans-serif-medium" : "sans-serif", android.graphics.Typeface.NORMAL));
             tabs.get(i).setBackground(i == index ? theme.navItem(true)
-                    : theme.touch(Color.TRANSPARENT, 11, false));
+                    : theme.touch(Color.TRANSPARENT, 12, false));
             tabs.get(i).setSelected(i == index);
         }
     }
@@ -122,7 +122,7 @@ final class ModMenuSettingsView {
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(theme.dp(10), theme.dp(7), theme.dp(9), theme.dp(7));
         row.setMinimumHeight(theme.dp(48));
-        row.setBackground(theme.shape(theme.raised, theme.corner, true));
+        row.setBackground(theme.shape(theme.raised, theme.corner, false));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
         params.setMargins(0, theme.dp(3), 0, theme.dp(3));
         page.addView(row, params);

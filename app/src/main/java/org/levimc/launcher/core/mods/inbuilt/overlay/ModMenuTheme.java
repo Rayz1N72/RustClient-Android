@@ -185,16 +185,22 @@ final class ModMenuTheme {
                 shape(color, radiusDp, border), shape(Color.WHITE, radiusDp, false));
     }
 
-    /** Soft purple wash used behind selected pills and badges. */
-    int accentPill() { return mix(raised, accent, dark ? 0.24f : 0.16f); }
+    /**
+     * Neutral selected surface. Purple is deliberately kept out of large fills so
+     * the menu stays calm; it only shows up on text, switches and thin accents.
+     */
+    int softSurface() { return mix(raised, text, dark ? 0.075f : 0.055f); }
 
-    /** Faint purple wash used as the fill of an enabled module card. */
-    int accentCard() { return mix(raised, accent, dark ? 0.13f : 0.08f); }
+    /** Barely-there violet wash, only used on enabled cards. */
+    int accentCard() { return mix(raised, accent, dark ? 0.055f : 0.035f); }
 
-    /** Purple that stays legible on top of {@link #accentPill()}. */
-    int accentText() { return readable(accent, accentPill(), 4.0, dark ? Color.WHITE : Color.BLACK); }
+    /** Purple that stays legible on neutral surfaces. */
+    int accentText() { return readable(accent, softSurface(), 4.5, dark ? Color.WHITE : Color.BLACK); }
 
-    /** Rounded purple bar used as a heading marker. */
+    /** Hairline that separates sections without shouting. */
+    int hairline() { return mix(surface, outline, dark ? 0.55f : 0.75f); }
+
+    /** Thin rounded purple bar used as the page-title marker. */
     GradientDrawable accentBar(float widthDp, float heightDp) {
         GradientDrawable bar = new GradientDrawable();
         bar.setColor(accent);
@@ -203,34 +209,36 @@ final class ModMenuTheme {
         return bar;
     }
 
-    /** Sidebar / navigation row: purple pill and purple label when selected. */
+    /** Navigation row: neutral pill when selected, purple label only. */
     RippleDrawable navItem(boolean selected) {
-        if (!selected) return touch(Color.TRANSPARENT, 11, false);
-        GradientDrawable pill = shape(accentPill(), 11, false);
-        pill.setStroke(dp(1), mix(outline, accent, 0.45f));
-        return new RippleDrawable(ColorStateList.valueOf(dark ? 0x1FFFFFFF : 0x14000000),
-                pill, shape(Color.WHITE, 11, false));
+        if (!selected) return touch(Color.TRANSPARENT, 12, false);
+        GradientDrawable pill = shape(softSurface(), 12, false);
+        return new RippleDrawable(ColorStateList.valueOf(dark ? 0x14FFFFFF : 0x0F000000),
+                pill, shape(Color.WHITE, 12, false));
     }
 
-    /** Filter chip: solid purple with white label when selected. */
+    /** Filter chip: neutral pill with purple label when selected. */
     RippleDrawable chip(boolean selected) {
-        if (!selected) return touch(Color.TRANSPARENT, 18, false);
-        return new RippleDrawable(ColorStateList.valueOf(dark ? 0x33FFFFFF : 0x22000000),
-                shape(accent, 18, false), shape(Color.WHITE, 18, false));
+        if (!selected) return touch(Color.TRANSPARENT, 17, false);
+        GradientDrawable pill = shape(softSurface(), 17, false);
+        pill.setStroke(dp(1), mix(outline, accent, 0.30f));
+        return new RippleDrawable(ColorStateList.valueOf(dark ? 0x1AFFFFFF : 0x12000000),
+                pill, shape(Color.WHITE, 17, false));
     }
 
-    /** Purple outlined field, used for the search box. */
+    /** Quiet input field; the purple ring only appears while focused. */
     GradientDrawable field(boolean focused) {
-        GradientDrawable field = shape(buttonColor, 12, false);
-        field.setStroke(dp(focused ? 2 : 1), focused ? accent : outline);
+        GradientDrawable field = shape(mix(buttonColor, surface, dark ? 0.25f : 0.5f), 12, false);
+        field.setStroke(dp(focused ? 2 : 1), focused ? accent : hairline());
         return field;
     }
 
+    /** Flat card with a hairline border; enabled cards get the faintest violet tint. */
     RippleDrawable moduleCard(boolean enabled, float radiusDp) {
         int fill = enabled ? accentCard() : raised;
         GradientDrawable background = shape(fill, radiusDp, false);
-        background.setStroke(dp(1), enabled ? mix(outline, accent, 0.55f) : outline);
-        return new RippleDrawable(ColorStateList.valueOf(dark ? 0x1FFFFFFF : 0x12000000), background,
+        background.setStroke(dp(1), enabled ? mix(hairline(), accent, 0.35f) : hairline());
+        return new RippleDrawable(ColorStateList.valueOf(dark ? 0x14FFFFFF : 0x0E000000), background,
                 shape(Color.WHITE, radiusDp, false));
     }
 

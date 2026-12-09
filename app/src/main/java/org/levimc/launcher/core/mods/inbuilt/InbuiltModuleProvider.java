@@ -71,9 +71,6 @@ public final class InbuiltModuleProvider {
         mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.AUTO_SPRINT,
                 R.string.inbuilt_mod_autosprint, R.string.inbuilt_mod_autosprint_desc,
                 groupName));
-        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.CHICK_PET,
-                R.string.inbuilt_mod_chick_pet, R.string.inbuilt_mod_chick_pet_desc,
-                groupName));
         mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.ZOOM,
                 R.string.inbuilt_mod_zoom, R.string.inbuilt_mod_zoom_desc,
                 groupName));
@@ -89,14 +86,8 @@ public final class InbuiltModuleProvider {
         mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.SNAPLOOK,
                 R.string.inbuilt_mod_snaplook, R.string.inbuilt_mod_snaplook_desc,
                 groupName));
-        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.VIRTUAL_CURSOR,
-                R.string.inbuilt_mod_virtual_cursor, R.string.inbuilt_mod_virtual_cursor_desc,
-                groupName));
         mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.GYRO,
                 R.string.inbuilt_mod_gyro, R.string.inbuilt_mod_gyro_desc,
-                groupName));
-        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.POJAV_CONTROLS,
-                R.string.inbuilt_mod_pojav_controls, R.string.inbuilt_mod_pojav_controls_desc,
                 groupName));
         mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.MORE_BUTTONS,
                 R.string.inbuilt_mod_more_buttons, R.string.inbuilt_mod_more_buttons_desc,

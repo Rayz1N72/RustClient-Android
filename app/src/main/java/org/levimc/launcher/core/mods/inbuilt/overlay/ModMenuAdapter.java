@@ -151,7 +151,7 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             title.setLayoutParams(params);
             title.setGravity(Gravity.CENTER_VERTICAL);
             title.setPadding((int) (6 * density), 0, (int) (6 * density), 0);
-            title.setTextColor(theme(parent.getContext()).accent);
+            title.setTextColor(theme(parent.getContext()).secondary);
             title.setTextSize(10);
             title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             title.setAllCaps(true);
@@ -175,7 +175,7 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (item.isGroup()) {
             GroupViewHolder group = (GroupViewHolder) holder;
             group.title.setText(item.groupName);
-            group.title.setTextColor(theme.accent);
+            group.title.setTextColor(theme.secondary);
             group.title.setTextSize(10 * ModMenuTheme.textRatio(group.title.getContext()));
             group.title.setAllCaps(true);
             group.title.setLetterSpacing(0.09f);
@@ -260,8 +260,10 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (android.os.Build.VERSION.SDK_INT >= 30) holder.toggle.setStateDescription(holder.itemView.getContext().getString(enabled ? R.string.mod_status_enabled : R.string.mod_status_disabled));
         holder.itemView.setAlpha(1f);
         holder.name.setTextColor(theme.text);
-        holder.icon.setBackground(theme.shape(enabled ? theme.accentPill()
-                : ModMenuTheme.mix(theme.raised, theme.outline, 0.45f), 11, false));
+        holder.icon.setBackground(theme.shape(enabled ? theme.accentCard()
+                : ModMenuTheme.mix(theme.raised, theme.text, 0.045f), 12, false));
+        holder.icon.setImageTintList(ColorStateList.valueOf(
+                enabled ? theme.accentText() : theme.secondary));
         holder.itemView.setBackground(theme.moduleCard(enabled,
                 Math.max(14, new ModMenuPreferences(holder.itemView.getContext()).elementRadius())));
         holder.itemView.setStateListAnimator(null);
