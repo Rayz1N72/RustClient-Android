@@ -50,61 +50,66 @@ public final class InbuiltModuleProvider {
     }
 
     public static List<UnifiedMod> load(Activity activity) {
+        return load(activity, activity);
+    }
+
+    public static List<UnifiedMod> load(Activity activity, Context stringsContext) {
         InbuiltModManager manager = InbuiltModManager.getInstance(activity);
         InbuiltOverlayManager overlayManager = InbuiltOverlayManager.getInstance();
-        String groupName = activity.getString(R.string.mod_menu_group_inbuilt);
+        String groupName = stringsContext.getString(R.string.mod_menu_group_inbuilt);
         List<UnifiedMod> mods = new ArrayList<>();
 
-        mods.add(create(activity, manager, overlayManager, ModIds.QUICK_DROP,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.QUICK_DROP,
                 R.string.inbuilt_mod_quick_drop, R.string.inbuilt_mod_quick_drop_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.CAMERA_PERSPECTIVE,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.CAMERA_PERSPECTIVE,
                 R.string.inbuilt_mod_camera, R.string.inbuilt_mod_camera_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.TOGGLE_HUD,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.TOGGLE_HUD,
                 R.string.inbuilt_mod_hud, R.string.inbuilt_mod_hud_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.AUTO_SPRINT,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.AUTO_SPRINT,
                 R.string.inbuilt_mod_autosprint, R.string.inbuilt_mod_autosprint_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.CHICK_PET,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.CHICK_PET,
                 R.string.inbuilt_mod_chick_pet, R.string.inbuilt_mod_chick_pet_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.ZOOM,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.ZOOM,
                 R.string.inbuilt_mod_zoom, R.string.inbuilt_mod_zoom_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.FPS_DISPLAY,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.FPS_DISPLAY,
                 R.string.inbuilt_mod_fps_display, R.string.inbuilt_mod_fps_display_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.FPS_UNLOCKER,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.FPS_UNLOCKER,
                 R.string.inbuilt_mod_fps_unlocker, R.string.inbuilt_mod_fps_unlocker_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.CPS_DISPLAY,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.CPS_DISPLAY,
                 R.string.inbuilt_mod_cps_display, R.string.inbuilt_mod_cps_display_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.SNAPLOOK,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.SNAPLOOK,
                 R.string.inbuilt_mod_snaplook, R.string.inbuilt_mod_snaplook_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.VIRTUAL_CURSOR,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.VIRTUAL_CURSOR,
                 R.string.inbuilt_mod_virtual_cursor, R.string.inbuilt_mod_virtual_cursor_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.GYRO,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.GYRO,
                 R.string.inbuilt_mod_gyro, R.string.inbuilt_mod_gyro_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.POJAV_CONTROLS,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.POJAV_CONTROLS,
                 R.string.inbuilt_mod_pojav_controls, R.string.inbuilt_mod_pojav_controls_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.MORE_BUTTONS,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.MORE_BUTTONS,
                 R.string.inbuilt_mod_more_buttons, R.string.inbuilt_mod_more_buttons_desc,
                 groupName));
-        mods.add(create(activity, manager, overlayManager, ModIds.HOTBAR_SLOT,
+        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.HOTBAR_SLOT,
                 R.string.inbuilt_mod_hotbar_slot, R.string.inbuilt_mod_hotbar_slot_desc,
                 groupName));
 
         return mods;
     }
 
-    private static UnifiedMod create(Activity activity, InbuiltModManager manager,
+    private static UnifiedMod create(Activity activity, Context stringsContext,
+                                     InbuiltModManager manager,
                                      InbuiltOverlayManager overlayManager, String id,
                                      int nameRes, int descRes, String groupName) {
         boolean active = overlayManager != null
@@ -113,20 +118,20 @@ public final class InbuiltModuleProvider {
         boolean customConfig = ModIds.MORE_BUTTONS.equals(id);
         UnifiedMod result = new UnifiedMod(
                 id,
-                activity.getString(nameRes),
-                activity.getString(descRes),
+                stringsContext.getString(nameRes),
+                stringsContext.getString(descRes),
                 MOD_ID,
                 UnifiedMod.Source.INBUILT,
                 active,
-                createConfigs(activity, manager, id),
+                createConfigs(stringsContext, manager, id),
                 customConfig,
                 GROUP_ID,
                 groupName,
                 (mod, enabled) -> setEnabled(manager, mod, enabled),
                 (mod, config, value) -> setConfig(manager, mod, config, value),
-                ModIds.MORE_BUTTONS.equals(id) ? mod -> MoreButtonsEditor.show(activity) : null
+                ModIds.MORE_BUTTONS.equals(id) ? mod -> MoreButtonsEditor.show(activity, stringsContext) : null
         );
-        result.setLocalConfigSchema(createLocalConfigSchema(activity, result));
+        result.setLocalConfigSchema(createLocalConfigSchema(stringsContext, result));
         return result;
     }
 

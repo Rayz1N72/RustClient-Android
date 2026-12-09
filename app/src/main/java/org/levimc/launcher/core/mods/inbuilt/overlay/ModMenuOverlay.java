@@ -1139,8 +1139,9 @@ public class ModMenuOverlay {
         InbuiltModManager manager = InbuiltModManager.getInstance(activity);
         favoriteKeys.clear();
         favoriteKeys.addAll(manager.getFavoriteModKeys());
-        allMods.addAll(InbuiltModuleProvider.load(activity));
-        allMods.addAll(ExternalModuleProvider.load(activity));
+        Context stringsContext = menuContext != null ? menuContext : ModMenuTheme.wrap(activity);
+        allMods.addAll(InbuiltModuleProvider.load(activity, stringsContext));
+        allMods.addAll(ExternalModuleProvider.load(activity, stringsContext));
 
         applyFilters();
     }
@@ -1261,11 +1262,12 @@ public class ModMenuOverlay {
         android.widget.ImageView logo = (android.widget.ImageView) modMenuLogo;
         logo.setImageTintList(null);
         logo.setImageResource(R.drawable.rust_client_logo);
-        logo.setBackground(theme.shape(Color.WHITE, 7, false));
+        logo.setBackground(theme.shape(Color.WHITE, 9, false));
         ViewGroup brand = overlayView.findViewById(R.id.menu_brand_labels);
+        brand.getChildAt(1).setVisibility(View.GONE);
         ((TextView) brand.getChildAt(0)).setTextColor(theme.text);
         ((TextView) brand.getChildAt(1)).setTextColor(theme.secondary);
-        ((TextView) overlayView.findViewById(R.id.menu_navigation_label)).setTextColor(theme.secondary);
+        overlayView.findViewById(R.id.menu_navigation_label).setVisibility(View.GONE);
         ((TextView) overlayView.findViewById(R.id.menu_sidebar_footer)).setTextColor(theme.secondary);
         overlayView.findViewById(R.id.menu_sidebar_border).setBackgroundColor(theme.outline);
         overlayView.findViewById(R.id.menu_header_border).setBackgroundColor(theme.outline);

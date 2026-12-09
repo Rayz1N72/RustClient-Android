@@ -1,6 +1,7 @@
 package org.levimc.launcher.core.mods.inbuilt;
 
 import android.app.Activity;
+import android.content.Context;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -23,6 +24,10 @@ public final class ExternalModuleProvider {
     }
 
     public static List<UnifiedMod> load(Activity activity) {
+        return load(activity, activity);
+    }
+
+    public static List<UnifiedMod> load(Activity activity, Context stringsContext) {
         Map<String, String> externalGroupNames = loadExternalModDisplayNames(activity);
         List<UnifiedMod> modules = new ArrayList<>();
         String bulkJson = ExternalModBridge.getExternalModsInfo();
@@ -30,7 +35,7 @@ public final class ExternalModuleProvider {
             try {
                 JSONArray array = new JSONArray(bulkJson);
                 for (int i = 0; i < array.length(); i++) {
-                    UnifiedMod mod = parse(activity, array.getJSONObject(i), externalGroupNames);
+                    UnifiedMod mod = parse(activity, stringsContext, array.getJSONObject(i), externalGroupNames);
                     if (mod != null) modules.add(mod);
                 }
                 return modules;
@@ -42,7 +47,8 @@ public final class ExternalModuleProvider {
         int count = ExternalModBridge.getExternalModCount();
         for (int i = 0; i < count; i++) {
             try {
-                UnifiedMod mod = parse(activity, new JSONObject(ExternalModBridge.getExternalModInfo(i)), externalGroupNames);
+                UnifiedMod mod = parse(activity, stringsContext,
+                        new JSONObject(ExternalModBridge.getExternalModInfo(i)), externalGroupNames);
                 if (mod != null) modules.add(mod);
             } catch (Exception ignored) {
             }
@@ -50,7 +56,7 @@ public final class ExternalModuleProvider {
         return modules;
     }
 
-    private static UnifiedMod parse(Activity activity, JSONObject obj,
+    private static UnifiedMod parse(Activity activity, Context stringsContext, JSONObject obj,
                                     Map<String, String> externalGroupNames) {
         try {
             String moduleId = obj.optString("module_id", "");
@@ -63,7 +69,7 @@ public final class ExternalModuleProvider {
             boolean enabled = resolveEnabled(activity, moduleId, nativeEnabled);
             String groupId = modId.isEmpty() ? UNGROUPED_GROUP_ID : GROUP_PREFIX + modId;
             String groupName = modId.isEmpty()
-                    ? activity.getString(R.string.mod_menu_group_external_ungrouped)
+                    ? stringsContext.getString(R.string.mod_menu_group_external_ungrouped)
                     : externalGroupNames.getOrDefault(modId, modId);
 
             UnifiedMod result = new UnifiedMod(

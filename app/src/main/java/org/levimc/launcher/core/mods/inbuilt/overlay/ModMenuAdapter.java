@@ -270,7 +270,8 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         holder.itemView.setAlpha(1f);
         holder.icon.setAlpha(1f);
         holder.name.setTextColor(theme.text);
-        holder.itemView.setBackground(theme.touch(theme.raised, new ModMenuPreferences(holder.itemView.getContext()).elementRadius(), true));
+        holder.itemView.setBackground(theme.moduleCard(enabled,
+                new ModMenuPreferences(holder.itemView.getContext()).elementRadius()));
         holder.itemView.setStateListAnimator(null);
         holder.itemView.setSelected(enabled);
     }

@@ -179,6 +179,14 @@ final class ModMenuTheme {
                 shape(color, radiusDp, border), shape(Color.WHITE, radiusDp, false));
     }
 
+    RippleDrawable moduleCard(boolean enabled, float radiusDp) {
+        int fill = enabled ? mix(raised, accent, 0.14f) : raised;
+        GradientDrawable background = shape(fill, radiusDp, true);
+        background.setStroke(dp(1), enabled ? accent : outline);
+        return new RippleDrawable(ColorStateList.valueOf(0x24FFFFFF), background,
+                shape(Color.WHITE, radiusDp, false));
+    }
+
     TextView label(CharSequence value, float size, boolean bold) {
         TextView view = new TextView(context);
         view.setText(value);

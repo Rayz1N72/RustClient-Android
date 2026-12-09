@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.21",
-  "summary": "The home-screen launch flow now visibly reports localized Minecraft preparation progress.",
+  "headline": "RUST CLIENT v1.8.22",
+  "summary": "The in-game RUST CLIENT panel now follows the selected app language and has a refined graphite-and-violet design.",
   "sections": [
     {
-      "title": "v1.8.21 - Home-screen launch progress",
+      "title": "In-game mod menu refresh",
       "items": [
         {
-          "text": "Minecraft preparation progress is now shown on the actual home-screen launch flow, with a localized status and percentage."
+          "text": "Built-in module names, descriptions, configuration labels and group labels now use the selected app locale inside Minecraft."
         },
         {
-          "text": "The launch button stays disabled with a moving indicator until Minecraft opens; no separate starting screen is shown."
+          "text": "The panel removes duplicate headings and highlights enabled modules with a violet accent on graphite cards."
         },
         {
-          "text": "Untranslated technical runtime messages remain hidden from the visible interface."
+          "text": "The floating button, module controls, search, favorites, configuration pages and HUD editor retain their existing behavior."
         }
       ]
     }

@@ -1,6 +1,7 @@
 package org.levimc.launcher.core.mods.inbuilt.overlay;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.database.Cursor;
 import android.graphics.Bitmap;
@@ -43,7 +44,7 @@ import java.util.Locale;
 
 public final class MoreButtonsEditor {
     private static final int REQUEST_SVG = 0x4D42;
-    private static final int ACCENT = 0xFF4AE0A0;
+    private static final int ACCENT = 0xFFA78BFA;
     private static EditorHost editor;
     private static WeakReference<Activity> editorActivity = new WeakReference<>(null);
     private static WeakReference<EditPage> pendingSession;
@@ -52,6 +53,10 @@ public final class MoreButtonsEditor {
     private MoreButtonsEditor() {}
 
     public static void show(Activity activity) {
+        show(activity, ModMenuTheme.wrap(activity));
+    }
+
+    public static void show(Activity activity, Context stringsContext) {
         activity.runOnUiThread(() -> {
             if (editor != null && editorActivity.get() == activity && editor.isAttachedToWindow()) {
                 editor.bringToFront();
@@ -61,7 +66,7 @@ public final class MoreButtonsEditor {
             closeImmediately();
             View content = activity.findViewById(android.R.id.content);
             if (!(content instanceof ViewGroup)) return;
-            editor = new EditorHost(activity);
+            editor = new EditorHost(activity, stringsContext);
             ((ViewGroup) content).addView(editor, new ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             editorActivity = new WeakReference<>(activity);
@@ -121,13 +126,15 @@ public final class MoreButtonsEditor {
 
     private static final class EditorHost extends FrameLayout {
         private final Activity activity;
+        private final Context stringsContext;
         private final MoreButtonsManager manager;
         private Runnable backAction;
         private EditPage currentEdit;
 
-        EditorHost(Activity activity) {
-            super(activity);
+        EditorHost(Activity activity, Context stringsContext) {
+            super(stringsContext);
             this.activity = activity;
+            this.stringsContext = stringsContext;
             this.manager = MoreButtonsManager.getInstance(activity);
             setBackgroundColor(0xFF111315);
             setClickable(true);
@@ -158,18 +165,18 @@ public final class MoreButtonsEditor {
             backAction = this::close;
             float d = density(activity);
             LinearLayout root = screenRoot(activity);
-            root.addView(toolbar(activity.getString(R.string.inbuilt_mod_more_buttons), activity.getString(R.string.close), this::close));
+            root.addView(toolbar(stringsContext.getString(R.string.inbuilt_mod_more_buttons), stringsContext.getString(R.string.close), this::close));
 
             ScrollView scroll = new ScrollView(activity);
             LinearLayout content = vertical(activity, 16);
             TextView intro = text(activity,
-                    activity.getString(R.string.more_buttons_intro),
+                    stringsContext.getString(R.string.more_buttons_intro),
                     13, 0xFFD6DADF);
             content.addView(intro);
 
             LinearLayout actions = horizontal(activity);
-            Button add = actionButton(activity, activity.getString(R.string.more_buttons_add_button));
-            Button tutorial = actionButton(activity, activity.getString(R.string.tutorial));
+            Button add = actionButton(activity, stringsContext.getString(R.string.more_buttons_add_button));
+            Button tutorial = actionButton(activity, stringsContext.getString(R.string.tutorial));
             actions.addView(add, weighted());
             LinearLayout.LayoutParams tutorialParams = weighted();
             tutorialParams.leftMargin = Math.round(8 * d);
@@ -178,18 +185,18 @@ public final class MoreButtonsEditor {
 
             add.setOnClickListener(v -> {
                 if (manager.getButtons().size() >= MoreButtonsManager.MAX_BUTTONS) {
-                    Toast.makeText(activity, activity.getString(R.string.more_buttons_limit_reached, MoreButtonsManager.MAX_BUTTONS), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(activity, stringsContext.getString(R.string.more_buttons_limit_reached, MoreButtonsManager.MAX_BUTTONS), Toast.LENGTH_SHORT).show();
                     return;
                 }
                 MoreButtonConfig fresh = new MoreButtonConfig();
-                fresh.name = activity.getString(R.string.more_buttons_default_name);
+                fresh.name = stringsContext.getString(R.string.more_buttons_default_name);
                 showEdit(fresh, true);
             });
             tutorial.setOnClickListener(v -> showTutorial());
 
             List<MoreButtonConfig> buttons = manager.getButtons();
             if (buttons.isEmpty()) {
-                TextView empty = text(activity, activity.getString(R.string.more_buttons_empty), 13, 0xFF9FA7AE);
+                TextView empty = text(activity, stringsContext.getString(R.string.more_buttons_empty), 13, 0xFF9FA7AE);
                 empty.setGravity(Gravity.CENTER);
                 content.addView(empty, topMargin(24, d));
             } else {
@@ -202,21 +209,21 @@ public final class MoreButtonsEditor {
                     TextView title = text(activity, cfg.name, 15, Color.WHITE);
                     title.setTypeface(null, android.graphics.Typeface.BOLD);
                     titleRow.addView(title, weighted());
-                    Switch visible = switchView(activity, activity.getString(R.string.visible), cfg.visible);
+                    Switch visible = switchView(activity, stringsContext.getString(R.string.visible), cfg.visible);
                     titleRow.addView(visible);
                     card.addView(titleRow);
 
                     TextView detail = text(activity,
-                            activity.getString(R.string.more_buttons_summary_format,
-                                    keyName(activity, cfg.keyCode),
-                                    activity.getString(cfg.toggle ? R.string.more_buttons_mode_toggle : R.string.more_buttons_mode_momentary),
+                            stringsContext.getString(R.string.more_buttons_summary_format,
+                                    keyName(stringsContext, cfg.keyCode),
+                                    stringsContext.getString(cfg.toggle ? R.string.more_buttons_mode_toggle : R.string.more_buttons_mode_momentary),
                                     cfg.iconScale),
                             12, 0xFFA8B0B8);
                     card.addView(detail);
 
                     LinearLayout row = horizontal(activity);
-                    Button edit = actionButton(activity, activity.getString(R.string.edit));
-                    Button delete = actionButton(activity, activity.getString(R.string.delete));
+                    Button edit = actionButton(activity, stringsContext.getString(R.string.edit));
+                    Button delete = actionButton(activity, stringsContext.getString(R.string.delete));
                     row.addView(edit, weighted());
                     LinearLayout.LayoutParams deleteParams = weighted();
                     deleteParams.leftMargin = Math.round(8 * d);
@@ -234,10 +241,10 @@ public final class MoreButtonsEditor {
                     delete.setOnClickListener(v -> {
                         if (!confirmDelete[0]) {
                             confirmDelete[0] = true;
-                            delete.setText(R.string.more_buttons_tap_again_delete);
+                            delete.setText(stringsContext.getText(R.string.more_buttons_tap_again_delete));
                             delete.postDelayed(() -> {
                                 confirmDelete[0] = false;
-                                delete.setText(R.string.delete);
+                                delete.setText(stringsContext.getText(R.string.delete));
                             }, 2500);
                             return;
                         }
@@ -273,16 +280,16 @@ public final class MoreButtonsEditor {
             backAction = () -> showEditPage(page);
             float d = density(activity);
             LinearLayout root = screenRoot(activity);
-            root.addView(toolbar(activity.getString(R.string.more_buttons_choose_key), activity.getString(R.string.back), () -> showEditPage(page)));
+            root.addView(toolbar(stringsContext.getString(R.string.more_buttons_choose_key), stringsContext.getString(R.string.back), () -> showEditPage(page)));
 
             LinearLayout content = vertical(activity, 12);
             TextView help = text(activity,
-                    activity.getString(R.string.more_buttons_choose_one_key_help),
+                    stringsContext.getString(R.string.more_buttons_choose_one_key_help),
                     12, 0xFFA8B0B8);
             content.addView(help);
 
             EditText search = new EditText(activity);
-            search.setHint(R.string.more_buttons_search_keys);
+            search.setHint(stringsContext.getText(R.string.more_buttons_search_keys));
             search.setSingleLine(true);
             search.setTextColor(Color.WHITE);
             search.setHintTextColor(0xFF7F8992);
@@ -294,7 +301,7 @@ public final class MoreButtonsEditor {
             }
             ArrayList<KeyMapper.Entry> filtered = new ArrayList<>(all);
             ArrayList<String> names = new ArrayList<>();
-            for (KeyMapper.Entry entry : filtered) names.add(keyName(activity, entry.glfwCode));
+            for (KeyMapper.Entry entry : filtered) names.add(keyName(stringsContext, entry.glfwCode));
             ArrayAdapter<String> adapter = new ArrayAdapter<>(activity,
                     android.R.layout.simple_list_item_1, names);
             ListView list = new ListView(activity);
@@ -312,7 +319,7 @@ public final class MoreButtonsEditor {
                     filtered.clear();
                     names.clear();
                     for (KeyMapper.Entry entry : all) {
-                        String displayName = keyName(activity, entry.glfwCode);
+                        String displayName = keyName(stringsContext, entry.glfwCode);
                         if (query.isEmpty() || displayName.toLowerCase(Locale.ROOT).contains(query)) {
                             filtered.add(entry);
                             names.add(displayName);
@@ -325,7 +332,7 @@ public final class MoreButtonsEditor {
             content.addView(list, new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
 
-            Button hardware = actionButton(activity, activity.getString(R.string.more_buttons_press_hardware_key));
+            Button hardware = actionButton(activity, stringsContext.getString(R.string.more_buttons_press_hardware_key));
             content.addView(hardware, topMargin(8, d));
             hardware.setOnClickListener(v -> showHardwareCapture(page));
 
@@ -337,10 +344,10 @@ public final class MoreButtonsEditor {
         void showHardwareCapture(EditPage page) {
             backAction = () -> showKeyPicker(page);
             LinearLayout root = screenRoot(activity);
-            root.addView(toolbar(activity.getString(R.string.more_buttons_press_one_key), activity.getString(R.string.back), () -> showKeyPicker(page)));
+            root.addView(toolbar(stringsContext.getString(R.string.more_buttons_press_one_key), stringsContext.getString(R.string.back), () -> showKeyPicker(page)));
             LinearLayout body = vertical(activity, 16);
             TextView message = text(activity,
-                    activity.getString(R.string.more_buttons_hardware_key_help), 15, Color.WHITE);
+                    stringsContext.getString(R.string.more_buttons_hardware_key_help), 15, Color.WHITE);
             message.setGravity(Gravity.CENTER);
             body.setGravity(Gravity.CENTER);
             body.addView(message);
@@ -356,7 +363,7 @@ public final class MoreButtonsEditor {
                 }
                 int glfw = KeyMapper.fromAndroidKeyCode(androidKeyCode);
                 if (!KeyMapper.isKeyboardKey(glfw)) {
-                    Toast.makeText(activity, R.string.more_buttons_key_unsupported, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(stringsContext, R.string.more_buttons_key_unsupported, Toast.LENGTH_SHORT).show();
                     return true;
                 }
                 page.working.keyCode = glfw;
@@ -370,15 +377,15 @@ public final class MoreButtonsEditor {
         void showTutorial() {
             backAction = this::showMain;
             LinearLayout root = screenRoot(activity);
-            root.addView(toolbar(activity.getString(R.string.more_buttons_tutorial_title), activity.getString(R.string.back), this::showMain));
+            root.addView(toolbar(stringsContext.getString(R.string.more_buttons_tutorial_title), stringsContext.getString(R.string.back), this::showMain));
             ScrollView scroll = new ScrollView(activity);
             LinearLayout content = vertical(activity, 16);
             content.addView(text(activity,
-                    activity.getString(R.string.more_buttons_tutorial_body),
+                    stringsContext.getString(R.string.more_buttons_tutorial_body),
                     13, 0xFFD6DADF));
 
-            Button svgRepo = actionButton(activity, activity.getString(R.string.more_buttons_open_svg_repo));
-            Button theSvg = actionButton(activity, activity.getString(R.string.more_buttons_open_the_svg));
+            Button svgRepo = actionButton(activity, stringsContext.getString(R.string.more_buttons_open_svg_repo));
+            Button theSvg = actionButton(activity, stringsContext.getString(R.string.more_buttons_open_the_svg));
             content.addView(svgRepo, topMargin(12, density(activity)));
             content.addView(theSvg, topMargin(8, density(activity)));
             svgRepo.setOnClickListener(v -> openUrl(activity, "https://www.svgrepo.com/"));
@@ -417,6 +424,7 @@ public final class MoreButtonsEditor {
     private static final class EditPage {
         private final EditorHost host;
         private final Activity activity;
+        private final Context stringsContext;
         private final MoreButtonsManager manager;
         private final InbuiltModManager inbuilt;
         private final MoreButtonConfig working;
@@ -436,6 +444,7 @@ public final class MoreButtonsEditor {
         EditPage(EditorHost host, MoreButtonConfig working, boolean isNew) {
             this.host = host;
             this.activity = host.activity;
+            this.stringsContext = host.stringsContext;
             this.manager = MoreButtonsManager.getInstance(activity);
             this.inbuilt = InbuiltModManager.getInstance(activity);
             this.working = working;
@@ -449,8 +458,8 @@ public final class MoreButtonsEditor {
         View build() {
             float d = density(activity);
             LinearLayout root = screenRoot(activity);
-            root.addView(host.toolbar(isNew ? activity.getString(R.string.more_buttons_add_button) : activity.getString(R.string.more_buttons_edit_title, working.name),
-                    activity.getString(R.string.back), host::showMain));
+            root.addView(host.toolbar(isNew ? stringsContext.getString(R.string.more_buttons_add_button) : stringsContext.getString(R.string.more_buttons_edit_title, working.name),
+                    stringsContext.getString(R.string.back), host::showMain));
 
             ScrollView scroll = new ScrollView(activity);
             LinearLayout content = vertical(activity, 14);
@@ -461,48 +470,48 @@ public final class MoreButtonsEditor {
             preview.setLayoutParams(new LinearLayout.LayoutParams(previewPx, previewPx));
             content.addView(preview);
 
-            Button previewState = actionButton(activity, activity.getString(previewPressed ? R.string.more_buttons_preview_normal_state : R.string.more_buttons_preview_pressed_state));
+            Button previewState = actionButton(activity, stringsContext.getString(previewPressed ? R.string.more_buttons_preview_normal_state : R.string.more_buttons_preview_pressed_state));
             content.addView(previewState, centeredMargin(8, d));
             previewState.setOnClickListener(v -> {
                 previewPressed = !previewPressed;
-                previewState.setText(previewPressed ? R.string.more_buttons_preview_normal_state : R.string.more_buttons_preview_pressed_state);
+                previewState.setText(stringsContext.getText(previewPressed ? R.string.more_buttons_preview_normal_state : R.string.more_buttons_preview_pressed_state));
                 updatePreview();
             });
 
-            content.addView(sectionLabel(activity, activity.getString(R.string.more_buttons_name), d));
+            content.addView(sectionLabel(activity, stringsContext.getString(R.string.more_buttons_name), d));
             nameInput = new EditText(activity);
-            nameInput.setHint(R.string.more_buttons_button_name_hint);
+            nameInput.setHint(stringsContext.getText(R.string.more_buttons_button_name_hint));
             nameInput.setText(working.name);
             nameInput.setTextColor(Color.WHITE);
             nameInput.setHintTextColor(0xFF7F8992);
             content.addView(nameInput);
 
-            content.addView(sectionLabel(activity, activity.getString(R.string.more_buttons_key_mapping), d));
-            keyButton = actionButton(activity, keyName(activity, working.keyCode));
+            content.addView(sectionLabel(activity, stringsContext.getString(R.string.more_buttons_key_mapping), d));
+            keyButton = actionButton(activity, keyName(stringsContext, working.keyCode));
             content.addView(keyButton);
             keyButton.setOnClickListener(v -> host.showKeyPicker(this));
             content.addView(text(activity,
-                    activity.getString(R.string.more_buttons_one_key_only),
+                    stringsContext.getString(R.string.more_buttons_one_key_only),
                     11, 0xFF9FA7AE));
 
-            Switch toggle = switchView(activity, activity.getString(R.string.more_buttons_toggle_button), working.toggle);
+            Switch toggle = switchView(activity, stringsContext.getString(R.string.more_buttons_toggle_button), working.toggle);
             content.addView(toggle, topMargin(10, d));
             content.addView(text(activity,
-                    activity.getString(R.string.more_buttons_toggle_help),
+                    stringsContext.getString(R.string.more_buttons_toggle_help),
                     11, 0xFF9FA7AE));
             toggle.setOnCheckedChangeListener((buttonView, checked) -> {
                 working.toggle = checked;
             });
 
-            content.addView(sectionLabel(activity, activity.getString(R.string.more_buttons_normal_icon), d));
-            Button normalPick = actionButton(activity, activity.getString(R.string.more_buttons_choose_svg));
-            normalFile = text(activity, svgName(activity, working.normalSvgName), 12, 0xFFA8B0B8);
+            content.addView(sectionLabel(activity, stringsContext.getString(R.string.more_buttons_normal_icon), d));
+            Button normalPick = actionButton(activity, stringsContext.getString(R.string.more_buttons_choose_svg));
+            normalFile = text(activity, svgName(stringsContext, working.normalSvgName), 12, 0xFFA8B0B8);
             content.addView(normalPick);
             content.addView(normalFile);
-            Switch normalColors = switchView(activity, activity.getString(R.string.more_buttons_keep_original_colors), working.keepNormalColors);
+            Switch normalColors = switchView(activity, stringsContext.getString(R.string.more_buttons_keep_original_colors), working.keepNormalColors);
             content.addView(normalColors);
             content.addView(text(activity,
-                    activity.getString(R.string.more_buttons_normal_color_help),
+                    stringsContext.getString(R.string.more_buttons_normal_color_help),
                     11, 0xFF9FA7AE));
             normalPick.setOnClickListener(v -> pickSvg(false));
             normalColors.setOnCheckedChangeListener((b, checked) -> {
@@ -510,15 +519,15 @@ public final class MoreButtonsEditor {
                 updatePreview();
             });
 
-            content.addView(sectionLabel(activity, activity.getString(R.string.more_buttons_pressed_icon), d));
-            Button pressedPick = actionButton(activity, activity.getString(R.string.more_buttons_choose_pressed_svg_optional));
-            pressedFile = text(activity, svgName(activity, working.pressedSvgName), 12, 0xFFA8B0B8);
+            content.addView(sectionLabel(activity, stringsContext.getString(R.string.more_buttons_pressed_icon), d));
+            Button pressedPick = actionButton(activity, stringsContext.getString(R.string.more_buttons_choose_pressed_svg_optional));
+            pressedFile = text(activity, svgName(stringsContext, working.pressedSvgName), 12, 0xFFA8B0B8);
             content.addView(pressedPick);
             content.addView(pressedFile);
-            Switch pressedColors = switchView(activity, activity.getString(R.string.more_buttons_keep_pressed_colors), working.keepPressedColors);
+            Switch pressedColors = switchView(activity, stringsContext.getString(R.string.more_buttons_keep_pressed_colors), working.keepPressedColors);
             content.addView(pressedColors);
             content.addView(text(activity,
-                    activity.getString(R.string.more_buttons_pressed_color_help),
+                    stringsContext.getString(R.string.more_buttons_pressed_color_help),
                     11, 0xFF9FA7AE));
             pressedPick.setOnClickListener(v -> pickSvg(true));
             pressedColors.setOnCheckedChangeListener((b, checked) -> {
@@ -526,35 +535,35 @@ public final class MoreButtonsEditor {
                 updatePreview();
             });
 
-            addSlider(content, activity.getString(R.string.more_buttons_icon_size), 20, 80, working.iconScale, "%", value -> {
+            addSlider(content, stringsContext.getString(R.string.more_buttons_icon_size), 20, 80, working.iconScale, "%", value -> {
                 working.iconScale = value;
                 updatePreview();
             }, d);
-            addSlider(content, activity.getString(R.string.more_buttons_icon_x_offset), -32, 32, working.iconOffsetX, " " + activity.getString(R.string.more_buttons_unit_px), value -> {
+            addSlider(content, stringsContext.getString(R.string.more_buttons_icon_x_offset), -32, 32, working.iconOffsetX, " " + stringsContext.getString(R.string.more_buttons_unit_px), value -> {
                 working.iconOffsetX = value;
                 updatePreview();
             }, d);
-            addSlider(content, activity.getString(R.string.more_buttons_icon_y_offset), -32, 32, working.iconOffsetY, " " + activity.getString(R.string.more_buttons_unit_px), value -> {
+            addSlider(content, stringsContext.getString(R.string.more_buttons_icon_y_offset), -32, 32, working.iconOffsetY, " " + stringsContext.getString(R.string.more_buttons_unit_px), value -> {
                 working.iconOffsetY = value;
                 updatePreview();
             }, d);
-            addSlider(content, activity.getString(R.string.more_buttons_button_size), 24, 100, buttonSize, " " + activity.getString(R.string.more_buttons_unit_dp), value -> buttonSize = value, d);
-            addSlider(content, activity.getString(R.string.more_buttons_opacity), 0, 100, opacity, "%", value -> opacity = value, d);
+            addSlider(content, stringsContext.getString(R.string.more_buttons_button_size), 24, 100, buttonSize, " " + stringsContext.getString(R.string.more_buttons_unit_dp), value -> buttonSize = value, d);
+            addSlider(content, stringsContext.getString(R.string.more_buttons_opacity), 0, 100, opacity, "%", value -> opacity = value, d);
 
-            Switch lock = switchView(activity, activity.getString(R.string.more_buttons_lock_position), locked);
-            Switch everywhere = switchView(activity, activity.getString(R.string.more_buttons_show_outside_hud), showEverywhere);
+            Switch lock = switchView(activity, stringsContext.getString(R.string.more_buttons_lock_position), locked);
+            Switch everywhere = switchView(activity, stringsContext.getString(R.string.more_buttons_show_outside_hud), showEverywhere);
             content.addView(lock, topMargin(8, d));
             content.addView(everywhere);
             lock.setOnCheckedChangeListener((b, checked) -> locked = checked);
             everywhere.setOnCheckedChangeListener((b, checked) -> showEverywhere = checked);
 
             content.addView(text(activity,
-                    activity.getString(R.string.more_buttons_position_help),
+                    stringsContext.getString(R.string.more_buttons_position_help),
                     11, 0xFF9FA7AE), topMargin(6, d));
 
             LinearLayout actions = horizontal(activity);
-            Button cancel = actionButton(activity, activity.getString(R.string.cancel));
-            Button save = actionButton(activity, activity.getString(R.string.save));
+            Button cancel = actionButton(activity, stringsContext.getString(R.string.cancel));
+            Button save = actionButton(activity, stringsContext.getString(R.string.save));
             actions.addView(cancel, weighted());
             LinearLayout.LayoutParams saveParams = weighted();
             saveParams.leftMargin = Math.round(8 * d);
@@ -581,7 +590,7 @@ public final class MoreButtonsEditor {
                 byte[] bytes = readLimited(activity, uri, MoreButtonsManager.MAX_SVG_BYTES);
                 String svg = new String(bytes, StandardCharsets.UTF_8);
                 if (!MoreButtonsManager.looksLikeSvg(svg)) {
-                    Toast.makeText(activity, R.string.more_buttons_invalid_svg, Toast.LENGTH_LONG).show();
+                    Toast.makeText(stringsContext, R.string.more_buttons_invalid_svg, Toast.LENGTH_LONG).show();
                     return;
                 }
                 String name = displayName(activity, uri);
@@ -598,11 +607,11 @@ public final class MoreButtonsEditor {
                 applyImmersive(activity);
             } catch (Exception e) {
                 if (e instanceof IllegalArgumentException) {
-                    Toast.makeText(activity, R.string.more_buttons_svg_too_large, Toast.LENGTH_LONG).show();
+                    Toast.makeText(stringsContext, R.string.more_buttons_svg_too_large, Toast.LENGTH_LONG).show();
                 } else if (e instanceof IllegalStateException) {
-                    Toast.makeText(activity, R.string.more_buttons_cannot_open_file, Toast.LENGTH_LONG).show();
+                    Toast.makeText(stringsContext, R.string.more_buttons_cannot_open_file, Toast.LENGTH_LONG).show();
                 } else {
-                    Toast.makeText(activity, R.string.more_buttons_svg_read_failed, Toast.LENGTH_LONG).show();
+                    Toast.makeText(stringsContext, R.string.more_buttons_svg_read_failed, Toast.LENGTH_LONG).show();
                 }
             }
         }
@@ -629,20 +638,20 @@ public final class MoreButtonsEditor {
             syncName();
             String cleanName = working.name == null ? "" : working.name.trim();
             if (cleanName.isEmpty()) {
-                Toast.makeText(activity, R.string.more_buttons_enter_name, Toast.LENGTH_SHORT).show();
+                Toast.makeText(stringsContext, R.string.more_buttons_enter_name, Toast.LENGTH_SHORT).show();
                 return;
             }
             if (!MoreButtonConfig.isSupportedMapping(working.keyCode)) {
-                Toast.makeText(activity, R.string.more_buttons_choose_valid_key, Toast.LENGTH_SHORT).show();
+                Toast.makeText(stringsContext, R.string.more_buttons_choose_valid_key, Toast.LENGTH_SHORT).show();
                 return;
             }
             if (!MoreButtonsManager.looksLikeSvg(working.normalSvg)) {
-                Toast.makeText(activity, R.string.more_buttons_choose_normal_svg, Toast.LENGTH_SHORT).show();
+                Toast.makeText(stringsContext, R.string.more_buttons_choose_normal_svg, Toast.LENGTH_SHORT).show();
                 return;
             }
             working.name = cleanName;
             if (!manager.saveButton(working)) {
-                Toast.makeText(activity, R.string.more_buttons_save_failed, Toast.LENGTH_SHORT).show();
+                Toast.makeText(stringsContext, R.string.more_buttons_save_failed, Toast.LENGTH_SHORT).show();
                 return;
             }
             inbuilt.setOverlayButtonSize(working.overlayKey(), buttonSize);
