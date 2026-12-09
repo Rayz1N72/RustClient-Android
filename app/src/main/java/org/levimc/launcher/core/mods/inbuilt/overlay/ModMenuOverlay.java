@@ -1008,7 +1008,9 @@ public class ModMenuOverlay {
     private void updateCompactFilterSelector() {
         if (compactFilterSelector == null) return;
         compactFilterSelector.setText(getFilterLabelRes(activeFilter));
-        compactFilterSelector.setTextColor(getAccentColor());
+        compactFilterSelector.setTextColor(Color.WHITE);
+        compactFilterSelector.setBackground(theme.touch(theme.primary, 12, true));
+        compactFilterSelector.setPadding(dp(11), 0, dp(11), 0);
     }
 
     private int getFilterLabelRes(ModuleFilter filter) {
@@ -1099,24 +1101,24 @@ public class ModMenuOverlay {
 
     private void updateFilterButton(TextView view, boolean selected) {
         if (view == null) return;
-        view.setTextColor(selected ? theme.text : theme.secondary);
+        view.setTextColor(selected ? Color.WHITE : theme.secondary);
         view.setAlpha(1f);
         view.setSelected(selected);
-        view.setBackground(theme.touch(selected ? theme.selected : Color.TRANSPARENT, 6, false));
+        view.setBackground(theme.touch(selected ? theme.primary : Color.TRANSPARENT, 12, selected));
     }
 
     private void updateNavigationItem(TextView fullView, ImageButton compactView, boolean selected) {
-        int color = selected ? theme.text : theme.secondary;
+        int color = selected ? Color.WHITE : theme.secondary;
         if (fullView != null) {
             fullView.setTextColor(color);
             fullView.setAlpha(1f);
             fullView.setSelected(selected);
-            fullView.setCompoundDrawableTintList(ColorStateList.valueOf(selected ? theme.accent : theme.secondary));
-            fullView.setBackground(theme.touch(selected ? theme.selected : Color.TRANSPARENT, 6, false));
+            fullView.setCompoundDrawableTintList(ColorStateList.valueOf(selected ? Color.WHITE : theme.secondary));
+            fullView.setBackground(theme.touch(selected ? theme.primary : Color.TRANSPARENT, 10, selected));
         }
         if (compactView != null) {
-            compactView.setImageTintList(ColorStateList.valueOf(selected ? theme.text : theme.secondary));
-            compactView.setBackground(theme.touch(selected ? theme.selected : Color.TRANSPARENT, 6, false));
+            compactView.setImageTintList(ColorStateList.valueOf(selected ? Color.WHITE : theme.secondary));
+            compactView.setBackground(theme.touch(selected ? theme.primary : Color.TRANSPARENT, 10, selected));
         }
     }
 
@@ -1245,11 +1247,17 @@ public class ModMenuOverlay {
         surface.setRadius(dp(theme.radius));
         applyMenuOpacity();
         overlayView.setBackgroundColor(Color.argb(Math.round(preferences.dim() * 2.55f), 0, 0, 0));
-        ((TextView) overlayView.findViewById(R.id.menu_page_title)).setTextColor(theme.text);
+        TextView pageTitle = overlayView.findViewById(R.id.menu_page_title);
+        pageTitle.setTextColor(theme.text);
+        pageTitle.setTextSize(18 * ModMenuTheme.textRatio(pageTitle.getContext()));
         ((TextView) overlayView.findViewById(R.id.config_title)).setTextColor(theme.text);
         searchInput.setTextColor(theme.text);
         searchInput.setHintTextColor(theme.secondary);
-        overlayView.findViewById(R.id.search_container).setBackground(theme.shape(theme.raised, 6, true));
+        overlayView.findViewById(R.id.menu_brand).setBackground(theme.shape(theme.raised, 13, true));
+        int brandPadding = dp(7);
+        overlayView.findViewById(R.id.menu_brand).setPadding(brandPadding, 0, brandPadding, 0);
+        overlayView.findViewById(R.id.menu_header).setBackground(theme.shape(theme.raised, 13, true));
+        overlayView.findViewById(R.id.search_container).setBackground(theme.shape(theme.raised, 12, true));
         for (int id : new int[]{R.id.btn_close_menu, R.id.btn_clear_search, R.id.btn_back_to_modules,
                 R.id.menu_resize_handle, R.id.btn_menu_search}) {
             ImageButton button = overlayView.findViewById(id);
@@ -1262,22 +1270,24 @@ public class ModMenuOverlay {
         android.widget.ImageView logo = (android.widget.ImageView) modMenuLogo;
         logo.setImageTintList(null);
         logo.setImageResource(R.drawable.rust_client_logo);
-        logo.setBackground(theme.shape(Color.WHITE, 9, false));
+        logo.setBackground(theme.shape(Color.WHITE, 11, false));
         ViewGroup brand = overlayView.findViewById(R.id.menu_brand_labels);
-        brand.getChildAt(1).setVisibility(View.GONE);
         ((TextView) brand.getChildAt(0)).setTextColor(theme.text);
-        ((TextView) brand.getChildAt(1)).setTextColor(theme.secondary);
         overlayView.findViewById(R.id.menu_navigation_label).setVisibility(View.GONE);
         ((TextView) overlayView.findViewById(R.id.menu_sidebar_footer)).setTextColor(theme.secondary);
-        overlayView.findViewById(R.id.menu_sidebar_border).setBackgroundColor(theme.outline);
-        overlayView.findViewById(R.id.menu_header_border).setBackgroundColor(theme.outline);
+        overlayView.findViewById(R.id.menu_sidebar_border).setBackgroundColor(ModMenuTheme.mix(theme.outline, theme.accent, 0.35f));
+        overlayView.findViewById(R.id.menu_header_border).setBackgroundColor(ModMenuTheme.mix(theme.outline, theme.accent, 0.22f));
         emptyStateText.setTextColor(theme.secondary);
         ((android.widget.ImageView) ((ViewGroup) emptyState).getChildAt(0)).setImageTintList(ColorStateList.valueOf(theme.secondary));
         theme.button(overlayView.findViewById(R.id.menu_clear_filters), false);
         compactFilterSelector.setBackground(theme.touch(theme.buttonColor, 6, true));
         compactFilterSelector.setCompoundDrawableTintList(ColorStateList.valueOf(theme.secondary));
-        moduleCountText.setTextColor(theme.secondary);
-        compactModuleCount.setTextColor(theme.secondary);
+        moduleCountText.setTextColor(theme.accent);
+        moduleCountText.setBackground(theme.shape(ModMenuTheme.mix(theme.raised, theme.primary, 0.30f), 20, false));
+        moduleCountText.setPadding(dp(8), dp(4), dp(8), dp(4));
+        compactModuleCount.setTextColor(theme.accent);
+        compactModuleCount.setBackground(theme.shape(ModMenuTheme.mix(theme.raised, theme.primary, 0.30f), 20, false));
+        compactModuleCount.setPadding(dp(8), dp(4), dp(8), dp(4));
         updateFilterButtons();
         ViewGroup hud = overlayView.findViewById(R.id.hud_editor_tools);
         ((androidx.cardview.widget.CardView) hud).setCardBackgroundColor(theme.raised);
@@ -1420,7 +1430,7 @@ public class ModMenuOverlay {
             ((android.widget.LinearLayout) overlayView.findViewById(R.id.menu_brand)).setGravity(
                     sidebarCollapsed ? Gravity.CENTER : Gravity.CENTER_VERTICAL | Gravity.START);
             overlayView.findViewById(R.id.menu_brand_labels).setVisibility(sidebarCollapsed ? View.GONE : View.VISIBLE);
-            overlayView.findViewById(R.id.menu_navigation_label).setVisibility(sidebarCollapsed ? View.GONE : View.VISIBLE);
+            overlayView.findViewById(R.id.menu_navigation_label).setVisibility(View.GONE);
             overlayView.findViewById(R.id.menu_sidebar_footer).setVisibility(sidebarCollapsed ? View.GONE : View.VISIBLE);
             overlayView.findViewById(R.id.search_container).setVisibility(sidebarCollapsed ? View.GONE : View.VISIBLE);
             overlayView.findViewById(R.id.btn_menu_search).setVisibility(sidebarCollapsed ? View.VISIBLE : View.GONE);

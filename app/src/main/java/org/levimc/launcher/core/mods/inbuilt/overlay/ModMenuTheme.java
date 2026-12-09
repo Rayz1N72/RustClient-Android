@@ -180,11 +180,25 @@ final class ModMenuTheme {
     }
 
     RippleDrawable moduleCard(boolean enabled, float radiusDp) {
-        int fill = enabled ? mix(raised, accent, 0.14f) : raised;
-        GradientDrawable background = shape(fill, radiusDp, true);
-        background.setStroke(dp(1), enabled ? accent : outline);
+        int fill = enabled ? mix(raised, accent, 0.24f) : raised;
+        GradientDrawable background = shape(fill, radiusDp, false);
+        background.setStroke(dp(enabled ? 2 : 1), enabled ? accent : outline);
         return new RippleDrawable(ColorStateList.valueOf(0x24FFFFFF), background,
                 shape(Color.WHITE, radiusDp, false));
+    }
+
+    GradientDrawable statusPill(boolean enabled) {
+        int fill = enabled ? primary : mix(raised, outline, 0.30f);
+        GradientDrawable pill = shape(fill, 20, false);
+        pill.setStroke(dp(1), enabled ? accent : outline);
+        return pill;
+    }
+
+    GradientDrawable iconTile(boolean enabled) {
+        int fill = enabled ? mix(raised, accent, 0.24f) : mix(raised, outline, 0.22f);
+        GradientDrawable tile = shape(fill, 9, false);
+        tile.setStroke(dp(1), enabled ? accent : outline);
+        return tile;
     }
 
     TextView label(CharSequence value, float size, boolean bold) {

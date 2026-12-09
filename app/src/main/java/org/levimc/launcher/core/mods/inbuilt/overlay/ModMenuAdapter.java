@@ -196,7 +196,7 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             row.groupText.setVisibility(item.showGroupLabel ? View.VISIBLE : View.GONE);
         }
         row.icon.setImageResource(mod.getSource() == UnifiedMod.Source.INBUILT ? ModIconHelper.getModIcon(mod.getId()) : R.drawable.ic_modmenu_layers);
-        row.icon.setImageTintList(mod.getSource() == UnifiedMod.Source.EXTERNAL ? ColorStateList.valueOf(theme.secondary) : null);
+        row.icon.setImageTintList(ColorStateList.valueOf(theme.secondary));
         row.icon.setColorFilter(null);
         row.configBtn.setImageTintList(ColorStateList.valueOf(theme.secondary));
         row.configBtn.setBackground(theme.touch(android.graphics.Color.TRANSPARENT, 5, false));
@@ -259,7 +259,14 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     }
 
     private void updateStatusView(ModViewHolder holder, boolean enabled) {
+        ModMenuTheme theme = theme(holder.itemView.getContext());
         holder.statusText.setText(enabled ? R.string.mod_status_enabled : R.string.mod_status_disabled);
+        holder.statusText.setTextColor(enabled ? android.graphics.Color.WHITE : theme.secondary);
+        holder.statusText.setTextSize(10 * ModMenuTheme.textRatio(holder.statusText.getContext()));
+        holder.statusText.setPadding(theme.dp(9), theme.dp(4), theme.dp(9), theme.dp(4));
+        holder.statusText.setBackground(theme.statusPill(enabled));
+        holder.icon.setImageTintList(ColorStateList.valueOf(enabled ? theme.accent : theme.secondary));
+        holder.icon.setBackground(theme.iconTile(enabled));
         holder.toggle.setSelected(enabled);
         if (android.os.Build.VERSION.SDK_INT >= 30) holder.toggle.setStateDescription(holder.itemView.getContext().getString(enabled ? R.string.mod_status_enabled : R.string.mod_status_disabled));
         updateCardState(holder, enabled);
@@ -271,7 +278,7 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         holder.icon.setAlpha(1f);
         holder.name.setTextColor(theme.text);
         holder.itemView.setBackground(theme.moduleCard(enabled,
-                new ModMenuPreferences(holder.itemView.getContext()).elementRadius()));
+                Math.max(14, new ModMenuPreferences(holder.itemView.getContext()).elementRadius())));
         holder.itemView.setStateListAnimator(null);
         holder.itemView.setSelected(enabled);
     }
