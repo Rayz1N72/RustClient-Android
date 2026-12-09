@@ -1101,24 +1101,29 @@ public class ModMenuOverlay {
 
     private void updateFilterButton(TextView view, boolean selected) {
         if (view == null) return;
-        view.setTextColor(selected ? theme.text : theme.secondary);
+        view.setTextColor(selected ? Color.WHITE : theme.secondary);
         view.setAlpha(1f);
         view.setSelected(selected);
-        view.setBackground(theme.touch(selected ? theme.selected : Color.TRANSPARENT, 12, false));
+        view.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        view.setBackground(theme.chip(selected));
+        if (selected) view.setPadding(dp(14), 0, dp(14), 0);
+        else view.setPadding(dp(11), 0, dp(11), 0);
     }
 
     private void updateNavigationItem(TextView fullView, ImageButton compactView, boolean selected) {
-        int color = selected ? theme.text : theme.secondary;
+        int color = selected ? theme.accentText() : theme.secondary;
         if (fullView != null) {
             fullView.setTextColor(color);
             fullView.setAlpha(1f);
             fullView.setSelected(selected);
+            fullView.setTypeface(android.graphics.Typeface.create(
+                    selected ? "sans-serif-medium" : "sans-serif", android.graphics.Typeface.NORMAL));
             fullView.setCompoundDrawableTintList(ColorStateList.valueOf(selected ? theme.accent : theme.secondary));
-            fullView.setBackground(theme.touch(selected ? theme.selected : Color.TRANSPARENT, 10, false));
+            fullView.setBackground(theme.navItem(selected));
         }
         if (compactView != null) {
             compactView.setImageTintList(ColorStateList.valueOf(selected ? theme.accent : theme.secondary));
-            compactView.setBackground(theme.touch(selected ? theme.selected : Color.TRANSPARENT, 10, false));
+            compactView.setBackground(theme.navItem(selected));
         }
     }
 
@@ -1253,12 +1258,19 @@ public class ModMenuOverlay {
         TextView pageTitle = overlayView.findViewById(R.id.menu_page_title);
         pageTitle.setTextColor(theme.text);
         pageTitle.setTextSize(18 * ModMenuTheme.textRatio(pageTitle.getContext()));
+        pageTitle.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        pageTitle.setCompoundDrawablesRelativeWithIntrinsicBounds(theme.accentBar(3, 17), null, null, null);
+        pageTitle.setCompoundDrawablePadding(dp(9));
         ((TextView) overlayView.findViewById(R.id.config_title)).setTextColor(theme.text);
         searchInput.setTextColor(theme.text);
         searchInput.setHintTextColor(theme.secondary);
         overlayView.findViewById(R.id.menu_brand).setBackgroundColor(Color.TRANSPARENT);
         overlayView.findViewById(R.id.menu_header).setBackgroundColor(Color.TRANSPARENT);
-        overlayView.findViewById(R.id.search_container).setBackground(theme.shape(theme.buttonColor, 10, true));
+        View searchBox = overlayView.findViewById(R.id.search_container);
+        searchBox.setBackground(theme.field(false));
+        if (searchInput != null) {
+            searchInput.setOnFocusChangeListener((v, focused) -> searchBox.setBackground(theme.field(focused)));
+        }
         for (int id : new int[]{R.id.btn_close_menu, R.id.btn_clear_search, R.id.btn_back_to_modules,
                 R.id.btn_menu_search}) {
             ImageButton button = overlayView.findViewById(id);
@@ -1277,19 +1289,23 @@ public class ModMenuOverlay {
         ((TextView) brand.getChildAt(0)).setTextColor(theme.text);
         overlayView.findViewById(R.id.menu_navigation_label).setVisibility(View.GONE);
         ((TextView) overlayView.findViewById(R.id.menu_sidebar_footer)).setTextColor(theme.secondary);
-        overlayView.findViewById(R.id.menu_sidebar_border).setBackgroundColor(theme.outline);
-        overlayView.findViewById(R.id.menu_header_border).setBackgroundColor(theme.outline);
+        int divider = ModMenuTheme.mix(theme.outline, theme.accent, 0.22f);
+        overlayView.findViewById(R.id.menu_sidebar_border).setBackgroundColor(divider);
+        overlayView.findViewById(R.id.menu_header_border).setBackgroundColor(divider);
         emptyStateText.setTextColor(theme.secondary);
         ((android.widget.ImageView) ((ViewGroup) emptyState).getChildAt(0)).setImageTintList(ColorStateList.valueOf(theme.secondary));
         theme.button(overlayView.findViewById(R.id.menu_clear_filters), false);
-        compactFilterSelector.setBackground(theme.touch(theme.buttonColor, 6, true));
+        compactFilterSelector.setBackground(theme.field(false));
+        compactFilterSelector.setTextColor(theme.text);
         compactFilterSelector.setCompoundDrawableTintList(ColorStateList.valueOf(theme.secondary));
-        moduleCountText.setTextColor(theme.accent);
-        moduleCountText.setBackground(theme.shape(ModMenuTheme.mix(theme.raised, theme.primary, 0.30f), 20, false));
-        moduleCountText.setPadding(dp(8), dp(4), dp(8), dp(4));
-        compactModuleCount.setTextColor(theme.accent);
-        compactModuleCount.setBackground(theme.shape(ModMenuTheme.mix(theme.raised, theme.primary, 0.30f), 20, false));
-        compactModuleCount.setPadding(dp(8), dp(4), dp(8), dp(4));
+        moduleCountText.setTextColor(theme.accentText());
+        moduleCountText.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        moduleCountText.setBackground(theme.shape(theme.accentPill(), 20, false));
+        moduleCountText.setPadding(dp(9), dp(4), dp(9), dp(4));
+        compactModuleCount.setTextColor(theme.accentText());
+        compactModuleCount.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        compactModuleCount.setBackground(theme.shape(theme.accentPill(), 20, false));
+        compactModuleCount.setPadding(dp(9), dp(4), dp(9), dp(4));
         updateFilterButtons();
         ViewGroup hud = overlayView.findViewById(R.id.hud_editor_tools);
         ((androidx.cardview.widget.CardView) hud).setCardBackgroundColor(theme.raised);

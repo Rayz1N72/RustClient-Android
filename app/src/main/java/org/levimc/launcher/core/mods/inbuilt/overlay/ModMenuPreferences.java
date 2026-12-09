@@ -40,8 +40,8 @@ final class ModMenuPreferences {
         int selected = ModMenuGeometry.clamp(index, 0, ModMenuTheme.PRESET_IDS.length - 1);
         prefs.edit().putString("palette_id", ModMenuTheme.PRESET_IDS[selected]).remove("palette").apply();
     }
-    int elementRadius() { return number("element_radius", 8, 3, 14); }
-    int radius() { return number("radius", 14, 6, 22); }
+    int elementRadius() { return number("element_radius", 10, 3, 16); }
+    int radius() { return number("radius", 16, 6, 24); }
     int textScale() { return number("text_scale", 100, 85, 135); }
     /** Default panel width is ~55% of the usable area so the menu opens compact, not full-screen. */
     int width(boolean compact) { return number(compact ? "list_width" : "width", compact ? 52 : 55, 35, 100); }

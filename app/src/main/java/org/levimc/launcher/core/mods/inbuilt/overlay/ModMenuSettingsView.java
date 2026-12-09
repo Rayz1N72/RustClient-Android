@@ -80,8 +80,11 @@ final class ModMenuSettingsView {
         prefs.put("settings_page", index);
         for (int i = 0; i < pages.size(); i++) {
             pages.get(i).setVisibility(i == index ? View.VISIBLE : View.GONE);
-            tabs.get(i).setTextColor(i == index ? theme.text : theme.secondary);
-            tabs.get(i).setBackground(theme.touch(i == index ? theme.selected : Color.TRANSPARENT, 6, false));
+            tabs.get(i).setTextColor(i == index ? theme.accentText() : theme.secondary);
+            tabs.get(i).setTypeface(android.graphics.Typeface.create(
+                    i == index ? "sans-serif-medium" : "sans-serif", android.graphics.Typeface.NORMAL));
+            tabs.get(i).setBackground(i == index ? theme.navItem(true)
+                    : theme.touch(Color.TRANSPARENT, 11, false));
             tabs.get(i).setSelected(i == index);
         }
     }
