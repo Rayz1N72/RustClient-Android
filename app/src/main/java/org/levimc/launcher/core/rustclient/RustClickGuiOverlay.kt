@@ -59,11 +59,11 @@ class RustClickGuiOverlay(
     private val purple = Color.parseColor("#8068B8")
     private val purpleLight = Color.parseColor("#B6A2E3")
     private val textPrimary = Color.parseColor("#F5F3FF")
-    private val textSecondary = Color.parseColor("#A6A0B5")
-    private val cardColor = Color.parseColor("#15141F")
-    private val secondary = Color.parseColor("#201B2D")
-    private val border = Color.parseColor("#302842")
-    private val selectedSurface = Color.parseColor("#292338")
+    private val textSecondary = Color.parseColor("#B7A8D6")
+    private val cardColor = Color.parseColor("#171126")
+    private val secondary = Color.parseColor("#241B3D")
+    private val border = Color.parseColor("#463263")
+    private val selectedSurface = Color.parseColor("#362853")
 
     fun isShowing(): Boolean = root != null
 
