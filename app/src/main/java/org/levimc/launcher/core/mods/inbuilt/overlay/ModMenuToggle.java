@@ -70,13 +70,21 @@ public final class ModMenuToggle extends CompoundButton {
         paint.setStrokeWidth(Math.max(1, getResources().getDisplayMetrics().density));
         paint.setColor(ModMenuTheme.mix(palette.outline, palette.primary, position));
         canvas.drawRoundRect(track, height / 2, height / 2, paint);
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(ModMenuTheme.mix(offThumb, 0xFFF8F8FA, position));
-        paint.setAlpha(isEnabled() ? 255 : 160);
         float travel = width - height;
         if (getLayoutDirection() == LAYOUT_DIRECTION_RTL) travel *= -1;
         float start = getLayoutDirection() == LAYOUT_DIRECTION_RTL ? left + width - height / 2 : left + height / 2;
-        canvas.drawCircle(start + travel * position, top + height / 2, dp(8f), paint);
+        float thumbX = start + travel * position;
+        float thumbY = top + height / 2;
+        if (position > 0f) {
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(palette.accent);
+            paint.setAlpha(Math.round(46 * position * (isEnabled() ? 1f : 0.5f)));
+            canvas.drawCircle(thumbX, thumbY, dp(10.5f), paint);
+        }
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(ModMenuTheme.mix(offThumb, 0xFFF8F8FA, position));
+        paint.setAlpha(isEnabled() ? 255 : 160);
+        canvas.drawCircle(thumbX, thumbY, dp(8.5f), paint);
         if (isFocused()) {
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(dp(1));

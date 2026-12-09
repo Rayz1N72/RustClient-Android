@@ -32,8 +32,14 @@ final class ModMenuTheme {
             R.string.mm_palette_ocean, R.string.mm_palette_forest, R.string.mm_palette_amethyst,
             R.string.mm_palette_rose, R.string.mm_palette_ember, R.string.mm_palette_sandstone,
             R.string.mm_palette_monokai};
+    /**
+     * Violet used as the highlight colour on top of the neutral Graphite surfaces.
+     * Kept separate from the palette row so the base stays grey while headings,
+     * active navigation, switches and badges read as purple.
+     */
+    static final int HIGHLIGHT = 0xFF8B5CF6;
     private static final int[][] DARK_COLORS = {
-            {0xFF101010, 0xFF121215, 0xFF18181B, 0xFF222226, 0xFF39393E, 0xFFFFFFFF, 0xFFA1A1AA, 0xFF52525B},
+            {0xFF101010, 0xFF121215, 0xFF18181B, 0xFF222226, 0xFF39393E, 0xFFFFFFFF, 0xFFA1A1AA, HIGHLIGHT},
             {0xFF0A1020, 0xFF070C18, 0xFF121D35, 0xFF1C2D4C, 0xFF33496E, 0xFFE9F0FF, 0xFFA4B6D6, 0xFF7DA7FF},
             {0xFF071E23, 0xFF06171C, 0xFF10303A, 0xFF184450, 0xFF2E626D, 0xFFE3FAFF, 0xFF9CBFC7, 0xFF45D4D2},
             {0xFF112017, 0xFF0C1810, 0xFF1C3222, 0xFF2B4630, 0xFF49654B, 0xFFF0F5E8, 0xFFAFBEA6, 0xFF62C990},
@@ -44,7 +50,7 @@ final class ModMenuTheme {
             {0xFF24251F, 0xFF191B16, 0xFF303229, 0xFF414437, 0xFF60644D, 0xFFF8F8EC, 0xFFB8BD9D, 0xFFA8D65A}
     };
     private static final int[][] LIGHT_COLORS = {
-            {0xFFEDEDEE, 0xFFF1F2F5, 0xFFFFFFFF, 0xFFF2F2F4, 0xFFD1D1D5, 0xFF18181B, 0xFF62626B, 0xFF52525B},
+            {0xFFEDEDEE, 0xFFF1F2F5, 0xFFFFFFFF, 0xFFF2F2F4, 0xFFD1D1D5, 0xFF18181B, 0xFF62626B, 0xFF7C3AED},
             {0xFFECF1FF, 0xFFDEE7FC, 0xFFF9FAFF, 0xFFD6E2FF, 0xFFA8BCDF, 0xFF182B4C, 0xFF4F6485, 0xFF416CD7},
             {0xFFEAF9F8, 0xFFD5EEED, 0xFFF8FEFD, 0xFFCBEBE8, 0xFF92BEBE, 0xFF123A40, 0xFF49737A, 0xFF117D87},
             {0xFFEFF6E9, 0xFFDFEBD3, 0xFFFCFEF8, 0xFFDCEACA, 0xFFADC19D, 0xFF253C28, 0xFF5C7459, 0xFF217B4C},
@@ -179,11 +185,52 @@ final class ModMenuTheme {
                 shape(color, radiusDp, border), shape(Color.WHITE, radiusDp, false));
     }
 
+    /** Soft purple wash used behind selected pills and badges. */
+    int accentPill() { return mix(raised, accent, dark ? 0.24f : 0.16f); }
+
+    /** Faint purple wash used as the fill of an enabled module card. */
+    int accentCard() { return mix(raised, accent, dark ? 0.13f : 0.08f); }
+
+    /** Purple that stays legible on top of {@link #accentPill()}. */
+    int accentText() { return readable(accent, accentPill(), 4.0, dark ? Color.WHITE : Color.BLACK); }
+
+    /** Rounded purple bar used as a heading marker. */
+    GradientDrawable accentBar(float widthDp, float heightDp) {
+        GradientDrawable bar = new GradientDrawable();
+        bar.setColor(accent);
+        bar.setCornerRadius(dp(widthDp) / 2f);
+        bar.setSize(dp(widthDp), dp(heightDp));
+        return bar;
+    }
+
+    /** Sidebar / navigation row: purple pill and purple label when selected. */
+    RippleDrawable navItem(boolean selected) {
+        if (!selected) return touch(Color.TRANSPARENT, 11, false);
+        GradientDrawable pill = shape(accentPill(), 11, false);
+        pill.setStroke(dp(1), mix(outline, accent, 0.45f));
+        return new RippleDrawable(ColorStateList.valueOf(dark ? 0x1FFFFFFF : 0x14000000),
+                pill, shape(Color.WHITE, 11, false));
+    }
+
+    /** Filter chip: solid purple with white label when selected. */
+    RippleDrawable chip(boolean selected) {
+        if (!selected) return touch(Color.TRANSPARENT, 18, false);
+        return new RippleDrawable(ColorStateList.valueOf(dark ? 0x33FFFFFF : 0x22000000),
+                shape(accent, 18, false), shape(Color.WHITE, 18, false));
+    }
+
+    /** Purple outlined field, used for the search box. */
+    GradientDrawable field(boolean focused) {
+        GradientDrawable field = shape(buttonColor, 12, false);
+        field.setStroke(dp(focused ? 2 : 1), focused ? accent : outline);
+        return field;
+    }
+
     RippleDrawable moduleCard(boolean enabled, float radiusDp) {
-        int fill = enabled ? mix(raised, accent, 0.06f) : raised;
+        int fill = enabled ? accentCard() : raised;
         GradientDrawable background = shape(fill, radiusDp, false);
-        background.setStroke(dp(1), enabled ? mix(outline, accent, 0.22f) : outline);
-        return new RippleDrawable(ColorStateList.valueOf(0x24FFFFFF), background,
+        background.setStroke(dp(1), enabled ? mix(outline, accent, 0.55f) : outline);
+        return new RippleDrawable(ColorStateList.valueOf(dark ? 0x1FFFFFFF : 0x12000000), background,
                 shape(Color.WHITE, radiusDp, false));
     }
 
@@ -244,8 +291,9 @@ final class ModMenuTheme {
         int range = view.getMax() - view.getMin();
         layers.findDrawableByLayerId(android.R.id.progress).setLevel(range > 0
                 ? Math.round((view.getProgress() - view.getMin()) * 10000f / range) : 0);
-        GradientDrawable thumb = shape(dark ? 0xFFE1E1E7 : 0xFF555563, 8, false);
-        thumb.setSize(dp(16), dp(16));
+        GradientDrawable thumb = shape(dark ? 0xFFF6F3FF : 0xFFFFFFFF, 9, false);
+        thumb.setStroke(dp(2), accent);
+        thumb.setSize(dp(18), dp(18));
         view.setThumb(thumb);
         view.setThumbOffset(dp(8));
         view.setSplitTrack(false);
