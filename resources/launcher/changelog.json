@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.14",
-  "summary": "Kept launcher content clear of the status bar when system bars appear.",
+  "headline": "RUST CLIENT v1.8.15",
+  "summary": "Kept launcher pages inside the Android status bar safe area.",
   "sections": [
     {
-      "title": "v1.8.14 - Status bar spacing",
+      "title": "v1.8.15 - Status bar layout",
       "items": [
         {
-          "text": "Added automatic top inset spacing when the status bar becomes visible, preventing page content from sitting underneath it."
+          "text": "Launcher screens now keep the Android status bar visible so page content cannot sit underneath it."
         },
         {
-          "text": "Applied the spacing consistently to launcher pages with and without the navigation shell."
+          "text": "Restored system window fitting for launcher pages while keeping the navigation bar immersive."
         }
       ]
     }
