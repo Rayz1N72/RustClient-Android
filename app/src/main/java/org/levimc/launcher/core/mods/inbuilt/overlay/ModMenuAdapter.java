@@ -262,8 +262,11 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         holder.name.setTextColor(theme.text);
         holder.icon.setBackground(theme.shape(enabled ? theme.accentCard()
                 : ModMenuTheme.mix(theme.raised, theme.text, 0.045f), 12, false));
-        holder.icon.setImageTintList(ColorStateList.valueOf(
-                enabled ? theme.accentText() : theme.secondary));
+        // Keep the original colourful module artwork: tinting it flattened every icon
+        // into a single grey silhouette and made the list look like it lost its images.
+        holder.icon.setImageTintList(null);
+        holder.icon.clearColorFilter();
+        holder.icon.setAlpha(enabled ? 1f : 0.82f);
         holder.itemView.setBackground(theme.moduleCard(enabled,
                 Math.max(14, new ModMenuPreferences(holder.itemView.getContext()).elementRadius())));
         holder.itemView.setStateListAnimator(null);

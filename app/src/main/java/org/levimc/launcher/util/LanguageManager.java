@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.PopupMenu;
 
 import androidx.appcompat.app.AppCompatDelegate;
+import androidx.core.app.LocaleManagerCompat;
 import androidx.core.os.LocaleListCompat;
 
 import org.levimc.launcher.R;
@@ -31,12 +32,42 @@ public class LanguageManager {
 
     public static String getSavedLanguage(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        String savedTag = prefs.getString(LANGUAGE_KEY, currentApplicationLanguageTag());
-        String tag = normalizeLanguageTag(savedTag);
-        if (!tag.equals(savedTag)) {
-            prefs.edit().putString(LANGUAGE_KEY, tag).apply();
+        String savedTag = prefs.getString(LANGUAGE_KEY, null);
+        if (savedTag != null && !savedTag.isEmpty()) {
+            String tag = normalizeLanguageTag(savedTag);
+            if (!tag.equals(savedTag)) {
+                prefs.edit().putString(LANGUAGE_KEY, tag).apply();
+            }
+            return tag;
         }
-        return tag;
+        return resolveLanguageTag(context);
+    }
+
+    /**
+     * Resolves the language that is actually in use without ever falling back to a
+     * stale {@link Locale#getDefault()}. AppCompat keeps its stored locales in a
+     * separate file and only loads them lazily, so on the very first call in a
+     * process {@link AppCompatDelegate#getApplicationLocales()} can still be empty.
+     * The context configuration is the most reliable source at that point, otherwise
+     * overlays opened early (for example the in-game mod menu) would render in the
+     * device language instead of the language picked in the launcher.
+     */
+    public static String resolveLanguageTag(Context context) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        String saved = prefs.getString(LANGUAGE_KEY, null);
+        if (saved != null && !saved.isEmpty()) return normalizeLanguageTag(saved);
+        // LocaleManagerCompat reads the persisted per-app locales straight from disk,
+        // so it already knows the chosen language even in a fresh process where
+        // AppCompat has not loaded (and applied) them yet.
+        LocaleListCompat locales = LocaleManagerCompat.getApplicationLocales(context);
+        if (locales.isEmpty()) locales = AppCompatDelegate.getApplicationLocales();
+        if (!locales.isEmpty()) return normalizeLanguageTag(locales.get(0).toLanguageTag());
+        android.content.res.Configuration configuration = context.getResources().getConfiguration();
+        android.os.LocaleList configured = configuration.getLocales();
+        if (configured != null && !configured.isEmpty()) {
+            return normalizeLanguageTag(configured.get(0).toLanguageTag());
+        }
+        return normalizeLanguageTag(Locale.getDefault().toLanguageTag());
     }
 
     /** Creates a resource context using the saved app language, including for non-AppCompat screens. */

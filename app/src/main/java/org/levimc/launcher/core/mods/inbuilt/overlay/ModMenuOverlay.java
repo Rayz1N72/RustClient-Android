@@ -338,7 +338,7 @@ public class ModMenuOverlay {
         View btnHudCancel = overlayView.findViewById(R.id.btn_hud_cancel);
         View modMenuContainer = overlayView.findViewById(R.id.mod_menu_container);
         hudButtonSizeSeekBar = overlayView.findViewById(R.id.seekbar_hud_button_size);
-        hudButtonSizeText = overlayView.findViewById(R.id.text_hud_button_size);
+        hudButtonSizeText = overlayView.findViewById(R.id.text_hud_button_size_value);
 
         if (hudButtonSizeSeekBar != null) {
             hudButtonSizeSeekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -913,6 +913,7 @@ public class ModMenuOverlay {
         if (hudButtonSizeSeekBar == null) return;
         boolean hasSelection = sizeDp > 0;
         hudButtonSizeSeekBar.setEnabled(hasSelection);
+        hudButtonSizeSeekBar.setAlpha(hasSelection ? 1f : 0.4f);
         if (!hasSelection) {
             updateHudButtonSizeText(0);
             return;
@@ -1307,19 +1308,69 @@ public class ModMenuOverlay {
         compactModuleCount.setBackground(theme.shape(theme.softSurface(), 20, false));
         compactModuleCount.setPadding(dp(8), dp(3), dp(8), dp(3));
         updateFilterButtons();
-        ViewGroup hud = overlayView.findViewById(R.id.hud_editor_tools);
-        ((androidx.cardview.widget.CardView) hud).setCardBackgroundColor(theme.raised);
-        theme.controls(hud);
-        View handle = overlayView.findViewById(R.id.hud_editor_drag_handle);
-        handle.setBackground(theme.touch(theme.selected, 6, false));
-        ((android.widget.ImageView) ((ViewGroup) handle).getChildAt(0)).setImageTintList(ColorStateList.valueOf(theme.secondary));
-        for (int id : new int[]{R.id.btn_hud_save, R.id.btn_hud_reset, R.id.btn_hud_cancel}) {
-            ImageButton button = overlayView.findViewById(id);
-            button.setBackgroundTintList(null);
-            button.setImageTintList(ColorStateList.valueOf(theme.text));
-            button.setBackground(theme.touch(Color.TRANSPARENT, 6, false));
-        }
+        styleHudEditor(overlayView.findViewById(R.id.hud_editor_tools));
         if (adapter != null) adapter.refreshTheme();
+    }
+
+    /**
+     * Styles the floating HUD editor toolbar. It lives in its own window and is not
+     * part of the main panel hierarchy, so it needs a dedicated pass over the theme;
+     * {@code theme.controls()} would flatten every label into one text colour and
+     * lose the primary/secondary/accent hierarchy.
+     */
+    private void styleHudEditor(ViewGroup hud) {
+        if (hud == null) return;
+        ((androidx.cardview.widget.CardView) hud).setCardBackgroundColor(theme.raised);
+
+        View accent = overlayView.findViewById(R.id.hud_editor_accent);
+        if (accent != null) accent.setBackground(theme.accentBar(3f, 32f));
+
+        TextView title = overlayView.findViewById(R.id.hud_editor_title);
+        if (title != null) {
+            title.setTextColor(theme.text);
+            title.setTypeface(android.graphics.Typeface.create(
+                    "sans-serif-medium", android.graphics.Typeface.NORMAL));
+        }
+        TextView subtitle = overlayView.findViewById(R.id.hud_editor_subtitle);
+        if (subtitle != null) subtitle.setTextColor(theme.secondary);
+
+        View divider = overlayView.findViewById(R.id.hud_editor_divider);
+        if (divider != null) divider.setBackgroundColor(theme.hairline());
+
+        View grip = overlayView.findViewById(R.id.hud_editor_grip);
+        if (grip != null) {
+            ((android.widget.ImageView) grip).setImageTintList(ColorStateList.valueOf(theme.secondary));
+        }
+
+        View handle = overlayView.findViewById(R.id.hud_editor_drag_handle);
+        if (handle != null) handle.setBackground(theme.touch(Color.TRANSPARENT, 14, false));
+
+        TextView sizeLabel = overlayView.findViewById(R.id.text_hud_button_size);
+        if (sizeLabel != null) sizeLabel.setTextColor(theme.secondary);
+        if (hudButtonSizeText != null) {
+            hudButtonSizeText.setTextColor(theme.accentText());
+            hudButtonSizeText.setTypeface(android.graphics.Typeface.create(
+                    "sans-serif-medium", android.graphics.Typeface.NORMAL));
+        }
+        if (hudButtonSizeSeekBar != null) theme.seek(hudButtonSizeSeekBar);
+
+        TextView reset = overlayView.findViewById(R.id.btn_hud_reset);
+        if (reset != null) {
+            theme.button(reset, false);
+            reset.setGravity(Gravity.CENTER);
+        }
+        TextView cancel = overlayView.findViewById(R.id.btn_hud_cancel);
+        if (cancel != null) {
+            theme.button(cancel, false);
+            cancel.setGravity(Gravity.CENTER);
+        }
+        TextView save = overlayView.findViewById(R.id.btn_hud_save);
+        if (save != null) {
+            theme.button(save, true);
+            save.setGravity(Gravity.CENTER);
+            save.setTypeface(android.graphics.Typeface.create(
+                    "sans-serif-medium", android.graphics.Typeface.NORMAL));
+        }
     }
 
     private void applyLiveAppearance(String key) {

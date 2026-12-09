@@ -806,6 +806,10 @@
     <string name="mod_config_color_blue_short">B</string>
     <string name="mod_config_color_hex_hint" formatted="false">#AARRGGBB</string>
     <string name="hud_editor_drag_hint">Paneli taşımak için sürükleyin</string>
+    <string name="hud_editor_reset">Sıfırla</string>
+    <string name="hud_editor_subtitle">Boyutunu değiştirmek için bir öğeye dokun. Paneli taşımak için bu başlığı sürükle.</string>
+    <string name="hud_editor_size_value">%1$d px</string>
+    <string name="hud_editor_no_selection">—</string>
     <string name="hud_editor_drag_description">HUD Düzenleyici. Paneli taşımak için bu alanı sürükleyin.</string>
 
     <!-- Options Editor -->

@@ -101,7 +101,7 @@ final class ModMenuTheme {
         ModMenuPreferences prefs = new ModMenuPreferences(source);
         Configuration config = new Configuration(source.getResources().getConfiguration());
         config.uiMode = (config.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | Configuration.UI_MODE_NIGHT_YES;
-        Locale locale = Locale.forLanguageTag(LanguageManager.getSavedLanguage(source));
+        Locale locale = Locale.forLanguageTag(LanguageManager.resolveLanguageTag(source));
         config.setLocale(locale);
         config.setLayoutDirection(locale);
         config.fontScale *= prefs.textScale() / 100f;
