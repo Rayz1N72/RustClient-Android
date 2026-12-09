@@ -6,7 +6,7 @@
     <!-- Cards -->
     <style name="Widget.Levi.Card" parent="Widget.MaterialComponents.CardView">
         <item name="cardBackgroundColor">@color/ui_card_surface</item>
-        <item name="cardCornerRadius">20dp</item>
+        <item name="cardCornerRadius">22dp</item>
         <item name="cardElevation">0dp</item>
         <item name="strokeColor">@color/ui_card_stroke</item>
         <item name="strokeWidth">1dp</item>
@@ -77,7 +77,7 @@
         <item name="android:paddingEnd">16dp</item>
         <item name="android:paddingTop">0dp</item>
         <item name="android:paddingBottom">0dp</item>
-        <item name="cornerRadius">14dp</item>
+        <item name="cornerRadius">16dp</item>
         <item name="iconPadding">8dp</item>
         <item name="iconSize">18dp</item>
         <item name="iconGravity">textStart</item>
@@ -91,7 +91,9 @@
     </style>
 
     <style name="Widget.Levi.Button.Secondary">
-        <item name="backgroundTint">@color/ui_default</item>
+        <item name="backgroundTint">@color/ui_card_surface</item>
+        <item name="strokeColor">@color/ui_card_stroke</item>
+        <item name="strokeWidth">1dp</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="iconTint">@color/text_primary</item>
         <item name="rippleColor">#1F808080</item>
@@ -126,7 +128,7 @@
         <item name="android:minHeight">44dp</item>
         <item name="android:paddingStart">0dp</item>
         <item name="android:paddingEnd">0dp</item>
-        <item name="cornerRadius">14dp</item>
+        <item name="cornerRadius">16dp</item>
         <item name="iconPadding">0dp</item>
         <item name="iconSize">20dp</item>
         <item name="iconGravity">textStart</item>
