@@ -39,6 +39,15 @@ public class LanguageManager {
         return tag;
     }
 
+    /** Creates a resource context using the saved app language, including for non-AppCompat screens. */
+    public static Context createLocalizedContext(Context base) {
+        Locale locale = Locale.forLanguageTag(getSavedLanguage(base));
+        android.content.res.Configuration configuration =
+                new android.content.res.Configuration(base.getResources().getConfiguration());
+        configuration.setLocale(locale);
+        return base.createConfigurationContext(configuration);
+    }
+
     private static String currentApplicationLanguageTag() {
         LocaleListCompat locales = AppCompatDelegate.getApplicationLocales();
         return locales.isEmpty() ? Locale.getDefault().toLanguageTag() : locales.get(0).toLanguageTag();

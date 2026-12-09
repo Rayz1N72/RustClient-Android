@@ -20,8 +20,10 @@ import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
+import org.levimc.launcher.R
 import org.levimc.launcher.core.mods.inbuilt.overlay.InbuiltOverlayManager
 import org.levimc.launcher.rust.RustCore
+import org.levimc.launcher.util.LanguageManager
 
 /**
  * RUST CLIENT ClickGUI rendered inside the Minecraft activity window.
@@ -35,6 +37,7 @@ class RustClickGuiOverlay(
 ) {
     private val windowManager = activity.getSystemService(Activity.WINDOW_SERVICE) as WindowManager
     private val density = activity.resources.displayMetrics.density
+    private val uiContext = LanguageManager.createLocalizedContext(activity)
 
     private var root: FrameLayout? = null
     private var params: WindowManager.LayoutParams? = null
@@ -46,44 +49,42 @@ class RustClickGuiOverlay(
     private val chips = HashMap<String, TextView>()
 
     private val categories = linkedMapOf(
-        "hud" to "HUD",
-        "movement" to "Movement",
-        "visuals" to "Visuals",
-        "performance" to "Performance",
-        "client" to "Client"
+        "hud" to R.string.rust_gui_category_hud,
+        "movement" to R.string.rust_gui_category_movement,
+        "visuals" to R.string.rust_gui_category_visuals,
+        "performance" to R.string.rust_gui_category_performance,
+        "client" to R.string.rust_gui_category_client
     )
 
-    private val purple = Color.parseColor("#8B5CF6")
-    private val purpleLight = Color.parseColor("#A78BFA")
+    private val purple = Color.parseColor("#8068B8")
+    private val purpleLight = Color.parseColor("#B6A2E3")
     private val textPrimary = Color.parseColor("#F5F3FF")
     private val textSecondary = Color.parseColor("#A6A0B5")
     private val cardColor = Color.parseColor("#15141F")
     private val secondary = Color.parseColor("#201B2D")
     private val border = Color.parseColor("#302842")
+    private val selectedSurface = Color.parseColor("#292338")
 
     fun isShowing(): Boolean = root != null
 
     fun show() {
         if (root != null) return
-        val overlay = FrameLayout(activity).apply {
+        val overlay = FrameLayout(uiContext).apply {
             setBackgroundColor(Color.parseColor("#D909090F"))
             isClickable = true
         }
 
-        val card = LinearLayout(activity).apply {
+        val card = LinearLayout(uiContext).apply {
             orientation = LinearLayout.VERTICAL
             background = rounded(cardColor, dp(22f), border)
             setPadding(dp(16f), dp(16f), dp(16f), dp(12f))
             elevation = dp(12f).toFloat()
             isClickable = true
         }
-        val cardParams = FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.MATCH_PARENT,
-            FrameLayout.LayoutParams.WRAP_CONTENT
-        ).apply {
+        val screen = activity.resources.displayMetrics
+        val panelSize = RustClickGuiGeometry.fit(screen.widthPixels, screen.heightPixels, density)
+        val cardParams = FrameLayout.LayoutParams(panelSize.width, panelSize.height).apply {
             gravity = Gravity.CENTER
-            marginStart = dp(16f)
-            marginEnd = dp(16f)
         }
         overlay.addView(card, cardParams)
 
@@ -91,13 +92,13 @@ class RustClickGuiOverlay(
         card.addView(buildSearch())
         card.addView(buildCategories())
 
-        val body = FrameLayout(activity)
+        val body = FrameLayout(uiContext)
         card.addView(body, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, dp(380f)
+            LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
         ))
 
-        val list = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
-        val scroll = ScrollView(activity).apply {
+        val list = LinearLayout(uiContext).apply { orientation = LinearLayout.VERTICAL }
+        val scroll = ScrollView(uiContext).apply {
             isFillViewport = true
             scrollBarSize = 0
             addView(list)
@@ -107,8 +108,6 @@ class RustClickGuiOverlay(
         ))
         listContainer = list
         content = body
-
-        card.addView(buildFooter())
 
         val wmParams = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
@@ -149,15 +148,14 @@ class RustClickGuiOverlay(
     }
 
     private fun buildHeader(): View {
-        val row = LinearLayout(activity).apply {
+        val row = LinearLayout(uiContext).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        val titles = LinearLayout(activity).apply {
+        val titles = LinearLayout(uiContext).apply {
             orientation = LinearLayout.VERTICAL
         }
         titles.addView(label("RUST CLIENT", 18f, textPrimary, bold = true))
-        titles.addView(label("ClickGUI", 11f, textSecondary))
         row.addView(titles, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
 
         val close = label("✕", 16f, textSecondary, bold = true).apply {
@@ -170,8 +168,8 @@ class RustClickGuiOverlay(
     }
 
     private fun buildSearch(): View {
-        val field = EditText(activity).apply {
-            hint = "Search modules…"
+        val field = EditText(uiContext).apply {
+            hint = uiContext.getString(R.string.rust_gui_search)
             setHintTextColor(textSecondary)
             setTextColor(textPrimary)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
@@ -189,7 +187,7 @@ class RustClickGuiOverlay(
                 }
             })
         }
-        val wrapper = LinearLayout(activity).apply {
+        val wrapper = LinearLayout(uiContext).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(0, dp(12f), 0, 0)
         }
@@ -201,13 +199,13 @@ class RustClickGuiOverlay(
     }
 
     private fun buildCategories(): View {
-        val scroll = HorizontalScrollView(activity).apply {
+        val scroll = HorizontalScrollView(uiContext).apply {
             isHorizontalScrollBarEnabled = false
             setPadding(0, dp(10f), 0, dp(4f))
         }
-        val row = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
-        categories.forEach { (id, title) ->
-            val chip = label(title, 12f, textSecondary, bold = true).apply {
+        val row = LinearLayout(uiContext).apply { orientation = LinearLayout.HORIZONTAL }
+        categories.forEach { (id, titleResource) ->
+            val chip = label(uiContext.getString(titleResource), 12f, textSecondary, bold = true).apply {
                 gravity = Gravity.CENTER
                 setPadding(dp(14f), dp(7f), dp(14f), dp(7f))
                 background = rounded(secondary, dp(20f), border)
@@ -225,42 +223,38 @@ class RustClickGuiOverlay(
         return scroll
     }
 
-    private fun buildFooter(): View {
-        val footer = label("Rust core · modules save instantly", 10f, textSecondary)
-        footer.gravity = Gravity.CENTER
-        footer.setPadding(0, dp(10f), 0, 0)
-        return footer
-    }
-
     private fun renderModules() {
         val list = listContainer ?: return
         list.removeAllViews()
         chips.forEach { (id, chip) ->
             val selected = id == category
-            chip.setTextColor(if (selected) Color.WHITE else textSecondary)
-            chip.background = if (selected) rounded(purple, dp(20f), purpleLight)
+            chip.setTextColor(if (selected) purpleLight else textSecondary)
+            chip.background = if (selected) rounded(selectedSurface, dp(20f), purple)
             else rounded(secondary, dp(20f), border)
         }
 
-        val modules = RustCore.setGui(true, category, query)
+        val modules = RustCore.setGui(true, category, "").filter { module ->
+            val name = RustClickGuiText.moduleName(uiContext, module.id, module.name)
+            val description = RustClickGuiText.moduleDescription(uiContext, module.id, module.description)
+            RustClickGuiText.matches(query, module.id, name, description, module.name, module.description)
+        }
         if (modules.isEmpty()) {
-            list.addView(label("No module matches this search.", 12f, textSecondary).apply {
+            list.addView(label(uiContext.getString(R.string.rust_gui_no_match), 12f, textSecondary).apply {
                 gravity = Gravity.CENTER
                 setPadding(0, dp(28f), 0, dp(28f))
             })
         }
         modules.forEach { module ->
-            val row = LinearLayout(activity).apply {
+            val row = LinearLayout(uiContext).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(dp(12f), dp(10f), dp(10f), dp(10f))
                 background = rounded(secondary, dp(14f), border)
             }
-            val texts = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
-            texts.addView(label(module.name, 14f, textPrimary, bold = true))
-            val description = if (module.hudElement == "ping" || module.hudElement == "coords") {
-                "${module.description} (no data source while offline)"
-            } else module.description
+            val texts = LinearLayout(uiContext).apply { orientation = LinearLayout.VERTICAL }
+            val moduleName = RustClickGuiText.moduleName(uiContext, module.id, module.name)
+            val description = RustClickGuiText.moduleDescription(uiContext, module.id, module.description)
+            texts.addView(label(moduleName, 14f, textPrimary, bold = true))
             texts.addView(label(description, 10f, textSecondary))
             row.addView(texts, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
 
@@ -273,7 +267,7 @@ class RustClickGuiOverlay(
                 row.addView(settings, LinearLayout.LayoutParams(dp(32f), dp(36f)))
             }
 
-            val toggle = Switch(activity).apply {
+            val toggle = Switch(uiContext).apply {
                 isChecked = RustCore.isModuleEnabled(module.id)
                 thumbTintList = android.content.res.ColorStateList(
                     arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
@@ -281,7 +275,7 @@ class RustClickGuiOverlay(
                 )
                 trackTintList = android.content.res.ColorStateList(
                     arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
-                    intArrayOf(Color.parseColor("#665B21B6"), secondary)
+                    intArrayOf(Color.parseColor("#665C4C78"), secondary)
                 )
                 setOnCheckedChangeListener { _, checked ->
                     RustCore.setModuleEnabled(module.id, checked)
@@ -304,30 +298,32 @@ class RustClickGuiOverlay(
     }
 
     private fun renderProfiles(list: LinearLayout) {
-        val header = label("PROFILES", 10f, textSecondary, bold = true)
+        val header = label(uiContext.getString(R.string.rust_gui_profiles), 10f, textSecondary, bold = true)
         header.setPadding(0, dp(14f), 0, dp(8f))
         list.addView(header)
 
         RustCore.profiles().forEach { profile ->
-            val row = LinearLayout(activity).apply {
+            val row = LinearLayout(uiContext).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(dp(12f), dp(10f), dp(10f), dp(10f))
-                background = rounded(secondary, dp(14f), if (profile.active) purple else border)
+                background = rounded(if (profile.active) selectedSurface else secondary,
+                    dp(14f), if (profile.active) purple else border)
             }
             row.addView(label(
-                if (profile.active) "${profile.name}  ·  active" else profile.name,
+                if (profile.active) uiContext.getString(R.string.rust_gui_profile_active, profile.name)
+                else profile.name,
                 13f, if (profile.active) purpleLight else textPrimary, bold = true
             ), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
 
             if (!profile.active) {
-                row.addView(actionButton("Load") {
+                row.addView(actionButton(uiContext.getString(R.string.rust_gui_profile_load)) {
                     if (RustCore.activateProfile(profile.name)) {
                         client.onHudConfigChanged()
                         renderModules()
                     }
                 })
-                row.addView(actionButton("Delete") {
+                row.addView(actionButton(uiContext.getString(R.string.rust_gui_profile_delete)) {
                     if (RustCore.deleteProfile(profile.name)) renderModules()
                 })
             }
@@ -336,13 +332,13 @@ class RustClickGuiOverlay(
             ).apply { bottomMargin = dp(6f) })
         }
 
-        val saveRow = LinearLayout(activity).apply {
+        val saveRow = LinearLayout(uiContext).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, dp(8f), 0, 0)
         }
-        val nameField = EditText(activity).apply {
-            hint = "New profile name"
+        val nameField = EditText(uiContext).apply {
+            hint = uiContext.getString(R.string.rust_gui_profile_new_name)
             setHintTextColor(textSecondary)
             setTextColor(textPrimary)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
@@ -353,7 +349,7 @@ class RustClickGuiOverlay(
         saveRow.addView(nameField, LinearLayout.LayoutParams(0, dp(40f), 1f).apply {
             marginEnd = dp(8f)
         })
-        saveRow.addView(actionButton("Save") {
+        saveRow.addView(actionButton(uiContext.getString(R.string.rust_gui_profile_save)) {
             val name = nameField.text.toString()
             if (name.isNotBlank()) {
                 RustCore.saveProfile(name)
@@ -372,17 +368,17 @@ class RustClickGuiOverlay(
         val style = snapshot?.style ?: "glass"
 
         body.removeAllViews()
-        val panel = LinearLayout(activity).apply {
+        val panel = LinearLayout(uiContext).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(0, dp(8f), 0, 0)
         }
 
-        val back = label("← Back to modules", 12f, purpleLight, bold = true).apply {
+        val back = label(uiContext.getString(R.string.rust_gui_back_modules), 12f, purpleLight, bold = true).apply {
             setOnClickListener {
                 body.removeAllViews()
                 val list = listContainer!!
                 (list.parent as? android.view.ViewGroup)?.removeView(list)
-                val scroll = ScrollView(activity).apply {
+                val scroll = ScrollView(uiContext).apply {
                     isFillViewport = true
                     addView(list)
                 }
@@ -393,15 +389,18 @@ class RustClickGuiOverlay(
             }
         }
         panel.addView(back)
-        panel.addView(label(module.name, 18f, textPrimary, bold = true).apply {
+        val moduleName = RustClickGuiText.moduleName(uiContext, module.id, module.name)
+        val moduleDescription = RustClickGuiText.moduleDescription(uiContext, module.id, module.description)
+        panel.addView(label(moduleName, 18f, textPrimary, bold = true).apply {
             setPadding(0, dp(12f), 0, 0)
         })
-        panel.addView(label(module.description, 11f, textSecondary))
+        panel.addView(label(moduleDescription, 11f, textSecondary))
 
-        panel.addView(label("HUD SCALE · ${scale}%", 10f, textSecondary, bold = true).apply {
+        panel.addView(label(uiContext.getString(R.string.rust_gui_hud_scale, scale),
+            10f, textSecondary, bold = true).apply {
             setPadding(0, dp(18f), 0, 0)
         })
-        val seek = SeekBar(activity).apply {
+        val seek = SeekBar(uiContext).apply {
             max = 140
             progress = (scale - 60).coerceIn(0, 140)
             progressTintList = android.content.res.ColorStateList.valueOf(purple)
@@ -410,7 +409,7 @@ class RustClickGuiOverlay(
         val scaleLabel = panel.getChildAt(panel.childCount - 1) as TextView
         seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
-                scaleLabel.text = "HUD SCALE · ${value + 60}%"
+                scaleLabel.text = uiContext.getString(R.string.rust_gui_hud_scale, value + 60)
             }
 
             override fun onStartTrackingTouch(bar: SeekBar?) {}
@@ -427,15 +426,21 @@ class RustClickGuiOverlay(
             LinearLayout.LayoutParams.MATCH_PARENT, dp(44f)
         ))
 
-        panel.addView(label("STYLE", 10f, textSecondary, bold = true).apply {
+        panel.addView(label(uiContext.getString(R.string.rust_gui_style), 10f, textSecondary, bold = true).apply {
             setPadding(0, dp(12f), 0, dp(6f))
         })
-        val styles = LinearLayout(activity).apply { orientation = LinearLayout.HORIZONTAL }
-        listOf("glass" to "Glass", "outline" to "Outline", "minimal" to "Minimal").forEach { (id, name) ->
-            val chip = label(name, 12f, if (id == style) Color.WHITE else textSecondary, bold = true).apply {
+        val styles = LinearLayout(uiContext).apply { orientation = LinearLayout.HORIZONTAL }
+        listOf(
+            "glass" to R.string.rust_gui_style_glass,
+            "outline" to R.string.rust_gui_style_outline,
+            "minimal" to R.string.rust_gui_style_minimal
+        ).forEach { (id, nameResource) ->
+            val selected = id == style
+            val chip = label(uiContext.getString(nameResource), 12f,
+                if (selected) purpleLight else textSecondary, bold = true).apply {
                 gravity = Gravity.CENTER
                 setPadding(dp(14f), dp(7f), dp(14f), dp(7f))
-                background = if (id == style) rounded(purple, dp(20f), purpleLight)
+                background = if (selected) rounded(selectedSurface, dp(20f), purple)
                 else rounded(secondary, dp(20f), border)
                 setOnClickListener {
                     val current = RustCore.hudSnapshot().firstOrNull { it.id == element }
@@ -455,8 +460,7 @@ class RustClickGuiOverlay(
 
         if (element == "ping" || element == "coords") {
             panel.addView(label(
-                "This element shows real data only when the game exposes it. " +
-                    "No sample is available right now, so it renders as \"--\".",
+                uiContext.getString(R.string.rust_gui_live_data_note),
                 10f, textSecondary
             ).apply { setPadding(0, dp(16f), 0, 0) })
         }
@@ -476,7 +480,7 @@ class RustClickGuiOverlay(
     }
 
     private fun label(text: String, size: Float, color: Int, bold: Boolean = false): TextView {
-        return TextView(activity).apply {
+        return TextView(uiContext).apply {
             this.text = text
             setTextColor(color)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, size)

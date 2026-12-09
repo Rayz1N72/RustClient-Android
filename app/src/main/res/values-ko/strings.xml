@@ -1238,4 +1238,48 @@
     <string name="world_editor_save">저장</string>
     <string name="world_editor_export">내보내기</string>
 
+
+    <!-- RUST CLIENT in-game ClickGUI -->
+    <string name="rust_gui_profile_active">%1$s · 활성</string>
+    <string name="rust_gui_module_auto_sprint_description">앞으로 이동하면 자동으로 질주합니다.</string>
+    <string name="rust_gui_module_auto_sprint_name">자동 질주</string>
+    <string name="rust_gui_module_config_autosave_description">모듈과 HUD 변경 사항을 자동으로 저장합니다.</string>
+    <string name="rust_gui_module_config_autosave_name">설정 자동 저장</string>
+    <string name="rust_gui_back_modules">모듈로 돌아가기</string>
+    <string name="rust_gui_module_camera_perspective_description">1인칭과 3인칭 시점을 빠르게 전환합니다.</string>
+    <string name="rust_gui_module_camera_perspective_name">카메라 시점</string>
+    <string name="rust_gui_category_client">클라이언트</string>
+    <string name="rust_gui_category_hud">HUD</string>
+    <string name="rust_gui_category_movement">이동</string>
+    <string name="rust_gui_category_performance">성능</string>
+    <string name="rust_gui_category_visuals">시각 효과</string>
+    <string name="rust_gui_module_coords_description">게임 데이터를 사용할 수 있을 때 현재 위치를 표시합니다.</string>
+    <string name="rust_gui_module_coords_name">좌표</string>
+    <string name="rust_gui_module_cps_description">플레이 중 초당 터치 횟수를 셉니다.</string>
+    <string name="rust_gui_module_cps_name">CPS 표시기</string>
+    <string name="rust_gui_profile_delete">삭제</string>
+    <string name="rust_gui_no_match">검색 결과와 일치하는 모듈이 없습니다.</string>
+    <string name="rust_gui_module_fps_description">게임에서 보고하는 실제 프레임 속도를 표시합니다.</string>
+    <string name="rust_gui_module_fps_name">FPS 표시기</string>
+    <string name="rust_gui_module_fps_unlocker_description">프레임 속도 제한을 높입니다.</string>
+    <string name="rust_gui_module_fps_unlocker_name">FPS 제한 해제</string>
+    <string name="rust_gui_style_glass">글래스</string>
+    <string name="rust_gui_hud_scale">HUD 크기 · %1$d%%</string>
+    <string name="rust_gui_profile_load">불러오기</string>
+    <string name="rust_gui_style_minimal">미니멀</string>
+    <string name="rust_gui_profile_new_name">새 프로필 이름</string>
+    <string name="rust_gui_live_data_note">실시간 핑과 좌표는 Minecraft에서 해당 데이터를 제공할 때만 표시됩니다.</string>
+    <string name="rust_gui_style_outline">윤곽선</string>
+    <string name="rust_gui_module_ping_description">가능한 경우 서버 응답 시간을 표시합니다.</string>
+    <string name="rust_gui_module_ping_name">핑</string>
+    <string name="rust_gui_profiles">프로필</string>
+    <string name="rust_gui_module_quick_drop_description">한 번 탭해 들고 있는 아이템을 버립니다.</string>
+    <string name="rust_gui_module_quick_drop_name">빠른 버리기</string>
+    <string name="rust_gui_profile_save">저장</string>
+    <string name="rust_gui_search">모듈 검색…</string>
+    <string name="rust_gui_module_snaplook_description">키를 누르고 있으면 방향을 돌리지 않고 뒤를 봅니다.</string>
+    <string name="rust_gui_module_snaplook_name">빠른 뒤돌아보기</string>
+    <string name="rust_gui_style">스타일</string>
+    <string name="rust_gui_module_zoom_description">누르고 있는 동안 카메라를 확대합니다.</string>
+    <string name="rust_gui_module_zoom_name">확대</string>
 </resources>

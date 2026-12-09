@@ -1260,7 +1260,7 @@ public class ModMenuOverlay {
         overlayView.findViewById(R.id.menu_header).setBackgroundColor(Color.TRANSPARENT);
         overlayView.findViewById(R.id.search_container).setBackground(theme.shape(theme.buttonColor, 10, true));
         for (int id : new int[]{R.id.btn_close_menu, R.id.btn_clear_search, R.id.btn_back_to_modules,
-                R.id.menu_resize_handle, R.id.btn_menu_search}) {
+                R.id.btn_menu_search}) {
             ImageButton button = overlayView.findViewById(id);
             button.setBackgroundTintList(null);
             button.setImageTintList(ColorStateList.valueOf(theme.secondary));
@@ -1446,12 +1446,11 @@ public class ModMenuOverlay {
     }
 
     private void setupWindowGestures() {
-        setupWindowGesture(overlayView.findViewById(R.id.menu_page_title), false);
-        setupWindowGesture(overlayView.findViewById(R.id.menu_resize_handle), true);
-        setupWindowGesture(modMenuLogo, false);
+        setupWindowGesture(overlayView.findViewById(R.id.menu_page_title));
+        setupWindowGesture(modMenuLogo);
     }
 
-    private void setupWindowGesture(View handle, boolean resize) {
+    private void setupWindowGesture(View handle) {
         if (handle == null) return;
         handle.setOnTouchListener(new View.OnTouchListener() {
             float downX, downY;
@@ -1479,17 +1478,9 @@ public class ModMenuOverlay {
                         int dy = Math.round(event.getRawY() - downY);
                         if (Math.abs(dx) + Math.abs(dy) > ViewConfiguration.get(activity).getScaledTouchSlop()) dragged = true;
                         if (!dragged) return true;
-                        if (resize) {
-                            int width = ModMenuGeometry.clamp(startWidth + dx, Math.min(Math.max(dp(320), Math.round(availableWidth * 0.35f)), availableWidth), availableWidth);
-                            int height = ModMenuGeometry.clamp(startHeight + dy, Math.min(Math.max(dp(210), Math.round(availableHeight * 0.55f)), availableHeight), availableHeight);
-                            int x = ModMenuGeometry.clamp(startX, safeArea.left, safeArea.left + availableWidth - width);
-                            int y = ModMenuGeometry.clamp(startY, safeArea.top, safeArea.top + availableHeight - height);
-                            applyGeometry(width, height, x, y);
-                        } else {
-                            applyGeometry(startWidth, startHeight,
-                                    ModMenuGeometry.clamp(startX + dx, safeArea.left, safeArea.left + availableWidth - startWidth),
-                                    ModMenuGeometry.clamp(startY + dy, safeArea.top, safeArea.top + availableHeight - startHeight));
-                        }
+                        applyGeometry(startWidth, startHeight,
+                                ModMenuGeometry.clamp(startX + dx, safeArea.left, safeArea.left + availableWidth - startWidth),
+                                ModMenuGeometry.clamp(startY + dy, safeArea.top, safeArea.top + availableHeight - startHeight));
                         return true;
                     case MotionEvent.ACTION_POINTER_UP:
                         if (event.getPointerId(event.getActionIndex()) != pointerId) return true;

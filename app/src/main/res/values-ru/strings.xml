@@ -1247,4 +1247,48 @@
     <string name="world_editor_save">Сохранить</string>
     <string name="world_editor_export">Экспортировать</string>
 
+
+    <!-- RUST CLIENT in-game ClickGUI -->
+    <string name="rust_gui_profile_active">%1$s · активен</string>
+    <string name="rust_gui_module_auto_sprint_description">Автоматически бежит при движении вперёд.</string>
+    <string name="rust_gui_module_auto_sprint_name">Автобег</string>
+    <string name="rust_gui_module_config_autosave_description">Автоматически сохраняет изменения модулей и HUD.</string>
+    <string name="rust_gui_module_config_autosave_name">Автосохранение настроек</string>
+    <string name="rust_gui_back_modules">К модулям</string>
+    <string name="rust_gui_module_camera_perspective_description">Быстро переключает вид от первого и третьего лица.</string>
+    <string name="rust_gui_module_camera_perspective_name">Ракурс камеры</string>
+    <string name="rust_gui_category_client">Клиент</string>
+    <string name="rust_gui_category_hud">HUD</string>
+    <string name="rust_gui_category_movement">Движение</string>
+    <string name="rust_gui_category_performance">Производительность</string>
+    <string name="rust_gui_category_visuals">Визуальное</string>
+    <string name="rust_gui_module_coords_description">Показывает ваше местоположение, если данные игры доступны.</string>
+    <string name="rust_gui_module_coords_name">Координаты</string>
+    <string name="rust_gui_module_cps_description">Подсчитывает касания в секунду во время игры.</string>
+    <string name="rust_gui_module_cps_name">Счётчик CPS</string>
+    <string name="rust_gui_profile_delete">Удалить</string>
+    <string name="rust_gui_no_match">Модули не найдены.</string>
+    <string name="rust_gui_module_fps_description">Показывает реальную частоту кадров, которую сообщает игра.</string>
+    <string name="rust_gui_module_fps_name">Счётчик FPS</string>
+    <string name="rust_gui_module_fps_unlocker_description">Повышает ограничение частоты кадров.</string>
+    <string name="rust_gui_module_fps_unlocker_name">Снятие лимита FPS</string>
+    <string name="rust_gui_style_glass">Стекло</string>
+    <string name="rust_gui_hud_scale">МАСШТАБ HUD · %1$d%%</string>
+    <string name="rust_gui_profile_load">Загрузить</string>
+    <string name="rust_gui_style_minimal">Минимализм</string>
+    <string name="rust_gui_profile_new_name">Имя нового профиля</string>
+    <string name="rust_gui_live_data_note">Пинг и координаты отображаются только при наличии этих данных в Minecraft.</string>
+    <string name="rust_gui_style_outline">Контур</string>
+    <string name="rust_gui_module_ping_description">Показывает время отклика сервера, если данные доступны.</string>
+    <string name="rust_gui_module_ping_name">Пинг</string>
+    <string name="rust_gui_profiles">ПРОФИЛИ</string>
+    <string name="rust_gui_module_quick_drop_description">Выбрасывает предмет в руке одним касанием.</string>
+    <string name="rust_gui_module_quick_drop_name">Быстрое выбрасывание</string>
+    <string name="rust_gui_profile_save">Сохранить</string>
+    <string name="rust_gui_search">Поиск модулей…</string>
+    <string name="rust_gui_module_snaplook_description">Удерживайте клавишу, чтобы посмотреть назад, не поворачиваясь.</string>
+    <string name="rust_gui_module_snaplook_name">Взгляд назад</string>
+    <string name="rust_gui_style">СТИЛЬ</string>
+    <string name="rust_gui_module_zoom_description">Удерживайте кнопку, чтобы приблизить камеру.</string>
+    <string name="rust_gui_module_zoom_name">Приближение</string>
 </resources>
