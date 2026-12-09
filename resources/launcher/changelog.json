@@ -1,22 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.18",
-  "summary": "Modernized settings, content packs, and mod navigation to match the launcher home.",
+  "headline": "RUST CLIENT v1.8.19",
+  "summary": "A cleaner home screen and a smoother Minecraft launch flow.",
   "sections": [
     {
-      "title": "v1.8.18 - Launcher UI refresh",
+      "title": "v1.8.19 - Home screen and launch improvements",
       "items": [
         {
-          "text": "Settings now use the same purple graphite visual language as the launcher home."
+          "text": "Minecraft now prepares in the background from the home screen; the launch button turns gray and shows a localized spinner status until the game is ready."
         },
         {
-          "text": "Added a cleaner search field, category navigation, and card-based settings layout."
+          "text": "Removed the Bedrock client/launcher tagline from the home and settings headers."
         },
         {
-          "text": "Improved portrait spacing and introduced a dedicated navigation panel for wider screens."
-        },
-        {
-          "text": "Refined content-pack and mod management navigation for more consistent touch targets and card spacing."
+          "text": "Simplified the home header to the RUST CLIENT logo and name."
         }
       ]
     }

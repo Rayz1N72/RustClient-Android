@@ -2,6 +2,7 @@ package org.levimc.launcher.ui.activities;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -43,6 +44,7 @@ public class RustHomeActivity extends BaseActivity {
     private VersionManager versionManager;
     private MinecraftLauncher minecraftLauncher;
     private LanguageManager languageManager;
+    private boolean launchInProgress;
 
     @Override
     protected boolean shouldSkipNavBar() {
@@ -66,7 +68,6 @@ public class RustHomeActivity extends BaseActivity {
         languageManager = new LanguageManager(this);
         binding.footerVersion.setText(getString(R.string.rust_home_version_footer,
                 BuildConfig.VERSION_NAME, "1.0.0"));
-        binding.heroVersion.setText(getString(R.string.version_prefix) + BuildConfig.VERSION_NAME);
         bindActions();
         showEulaIfNeeded();
     }
@@ -203,6 +204,7 @@ public class RustHomeActivity extends BaseActivity {
     }
 
     private void launchMinecraft() {
+        if (launchInProgress) return;
         MinecraftCompatibility.Result compatibility = MinecraftCompatibility.evaluate(this);
         if (compatibility.status == MinecraftCompatibility.Status.NOT_INSTALLED) {
             PlayStoreValidationDialog.showNotInstalledDialog(this);
@@ -231,23 +233,20 @@ public class RustHomeActivity extends BaseActivity {
             return;
         }
 
-        binding.launchButton.setEnabled(false);
-        binding.launchLabel.setText(R.string.loading);
+        setLaunchInProgress(true);
         final GameVersion target = version;
-        minecraftLauncher.launch(new Intent(), target, new MinecraftLauncher.LaunchCallback() {
+        minecraftLauncher.launchInline(new Intent(), target, new MinecraftLauncher.LaunchCallback() {
             @Override
             public void onLaunchStarted() {
                 runOnUiThread(() -> {
-                    binding.launchButton.setEnabled(true);
-                    binding.launchLabel.setText(R.string.rust_home_launch);
+                    setLaunchInProgress(false);
                 });
             }
 
             @Override
             public void onLaunchFailed(Exception e) {
                 runOnUiThread(() -> {
-                    binding.launchButton.setEnabled(true);
-                    binding.launchLabel.setText(R.string.rust_home_launch);
+                    setLaunchInProgress(false);
                     new CustomAlertDialog(RustHomeActivity.this)
                             .setTitleText(getString(R.string.dialog_title_launch_failed))
                             .setMessage(getString(R.string.dialog_message_launch_failed, e.getMessage()))
@@ -256,6 +255,18 @@ public class RustHomeActivity extends BaseActivity {
                 });
             }
         });
+    }
+
+    private void setLaunchInProgress(boolean inProgress) {
+        launchInProgress = inProgress;
+        binding.launchButton.setEnabled(!inProgress);
+        binding.launchButton.setAlpha(inProgress ? 0.72f : 1f);
+        binding.launchButton.setBackgroundTintList(inProgress
+                ? ColorStateList.valueOf(getColor(R.color.text_secondary)) : null);
+        binding.launchIcon.setVisibility(inProgress ? View.GONE : View.VISIBLE);
+        binding.launchProgress.setVisibility(inProgress ? View.VISIBLE : View.GONE);
+        binding.launchLabel.setText(inProgress
+                ? R.string.minecraft_loading_title : R.string.rust_home_launch);
     }
 
     private void showEulaIfNeeded() {

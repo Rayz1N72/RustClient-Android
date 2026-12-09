@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.os.Build;
 import android.widget.Toast;
+import android.text.TextUtils;
 
 import org.levimc.launcher.BuildConfig;
 import org.levimc.launcher.R;
@@ -18,6 +19,8 @@ import android.util.Log;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class MinecraftLauncher {
     private static final String TAG = "MinecraftLauncher";
@@ -98,6 +101,16 @@ public class MinecraftLauncher {
     }
 
     public void launch(Intent sourceIntent, GameVersion version, LaunchCallback callback) {
+        launchInternal(sourceIntent, version, callback, false);
+    }
+
+    /** Prepare the game while the caller remains visible, then open Minecraft directly. */
+    public void launchInline(Intent sourceIntent, GameVersion version, LaunchCallback callback) {
+        launchInternal(sourceIntent, version, callback, true);
+    }
+
+    private void launchInternal(Intent sourceIntent, GameVersion version, LaunchCallback callback,
+                                boolean inline) {
         Activity activity = (Activity) context;
 
         try {
@@ -164,8 +177,12 @@ public class MinecraftLauncher {
                         notifyLaunchFailed(callback, new IllegalStateException(compatibility.reason()));
                         return;
                     }
-                    launchMinecraftActivity(sourceIntent, version, false);
-                    notifyLaunchStarted(callback);
+                    if (inline) {
+                        prepareAndLaunchInline(sourceIntent, version, false, callback);
+                    } else {
+                        launchMinecraftActivity(sourceIntent, version, false);
+                        notifyLaunchStarted(callback);
+                    }
                 } catch (Exception e) {
                     LauncherBackgroundController.launchFailed(activity);
                     Log.e(TAG, "Launch failed: " + e.getMessage(), e);
@@ -207,15 +224,25 @@ public class MinecraftLauncher {
 
     private void launchMinecraftActivity(Intent sourceIntent, GameVersion version, boolean modsEnabled) {
         Activity activity = (Activity) context;
+        Intent launchIntent = createLaunchIntent(sourceIntent, version, modsEnabled, MinecraftLoadingActivity.class);
+        LaunchTrace trace = LaunchTrace.ensure(launchIntent);
 
+        LauncherBackgroundController.suspendForMinecraft();
+        activity.startActivity(launchIntent);
+        activity.overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+        trace.mark("MinecraftLoadingActivity startActivity called");
+    }
+
+    private Intent createLaunchIntent(Intent sourceIntent, GameVersion version, boolean modsEnabled,
+                                      Class<?> targetActivity) {
         Intent launchIntent = sourceIntent == null ? new Intent() : new Intent(sourceIntent);
         LaunchTrace trace = LaunchTrace.ensure(launchIntent);
-        trace.mark("Building MinecraftLoadingActivity intent");
+        trace.mark("Building " + targetActivity.getSimpleName() + " intent");
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
             launchIntent.putExtra("DISABLE_SPLASH_SCREEN", true);
         }
         fillIntentWithStoragePaths(launchIntent, version);
-        launchIntent.setClass(context, MinecraftLoadingActivity.class);
+        launchIntent.setClass(context, targetActivity);
         launchIntent.putExtra(EXTRA_GAME_VERSION, version);
         launchIntent.putExtra("MODS_ENABLED", modsEnabled);
         launchIntent.putExtra("MINECRAFT_VERSION", version.versionCode);
@@ -225,11 +252,79 @@ public class MinecraftLauncher {
                 org.levimc.launcher.core.versions.VersionManager.get(context).isInstanceModMenuEnabled(version));
         launchIntent.putExtra("VERSION_ISOLATION", version.versionIsolation);
         launchIntent.removeExtra("LAUNCH_WITH_URI");
+        return launchIntent;
+    }
 
+    private void prepareAndLaunchInline(Intent sourceIntent, GameVersion version, boolean modsEnabled,
+                                        LaunchCallback callback) {
+        Activity activity = (Activity) context;
+        Intent gameIntent = createLaunchIntent(sourceIntent, version, modsEnabled, MinecraftActivity.class);
+        LaunchTrace trace = LaunchTrace.ensure(gameIntent);
+        MinecraftLaunchSession.INSTANCE.clear();
         LauncherBackgroundController.suspendForMinecraft();
-        activity.startActivity(launchIntent);
-        activity.overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
-        trace.mark("MinecraftLoadingActivity startActivity called");
+
+        ExecutorService worker = Executors.newSingleThreadExecutor();
+        worker.execute(() -> {
+            try {
+                MinecraftRuntimePreparer.ProgressListener silentListener =
+                        new MinecraftRuntimePreparer.ProgressListener() {
+                            @Override public void onProgress(int progress, String status, String detail) { }
+                            @Override public void onLog(String message) { }
+                        };
+                MinecraftRuntimePreparer.PreparedRuntime prepared =
+                        MinecraftRuntimePreparer.INSTANCE.prepare(activity, gameIntent, silentListener);
+                MinecraftLaunchSession.INSTANCE.setPreparedRuntime(prepared);
+                activity.runOnUiThread(() -> {
+                    if (activity.isFinishing() || activity.isDestroyed()) {
+                        MinecraftLaunchSession.INSTANCE.clear();
+                        LauncherBackgroundController.launchFailed(activity);
+                        return;
+                    }
+                    Runnable startGame = () -> {
+                        try {
+                            trace.mark("Runtime ready; opening Minecraft directly");
+                            notifyLaunchStarted(callback);
+                            activity.startActivity(gameIntent);
+                            activity.overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+                        } catch (Exception error) {
+                            MinecraftLaunchSession.INSTANCE.clear();
+                            LauncherBackgroundController.launchFailed(activity);
+                            notifyLaunchFailed(callback, error);
+                        }
+                    };
+                    java.util.List<String> skippedMods = prepared.getSkippedIncompatibleMods();
+                    if (skippedMods == null || skippedMods.isEmpty()) {
+                        startGame.run();
+                        return;
+                    }
+                    String gameVersion = prepared.getVersion() != null
+                            ? prepared.getVersion().versionCode : activity.getString(R.string.minecraft);
+                    org.levimc.launcher.ui.dialogs.CustomAlertDialog dialog =
+                            new org.levimc.launcher.ui.dialogs.CustomAlertDialog(activity)
+                                    .setTitleText(activity.getString(R.string.dialog_title_incompatible_mods))
+                                    .setMessage(activity.getString(R.string.dialog_message_incompatible_mods,
+                                            gameVersion, TextUtils.join("\n", skippedMods)))
+                                    .setBlurBackground(true)
+                                    .setPositiveButton(activity.getString(R.string.dialog_positive_ok), view -> startGame.run());
+                    dialog.setCancelable(false);
+                    dialog.show();
+                });
+            } catch (Throwable error) {
+                activity.runOnUiThread(() -> {
+                    MinecraftLaunchSession.INSTANCE.clear();
+                    LauncherBackgroundController.launchFailed(activity);
+                    Exception exception = error instanceof Exception
+                            ? (Exception) error : new RuntimeException(error);
+                    if (callback != null) {
+                        notifyLaunchFailed(callback, exception);
+                    } else {
+                        showLaunchErrorOnUi("Launch failed: " + exception.getMessage());
+                    }
+                });
+            } finally {
+                worker.shutdown();
+            }
+        });
     }
 
     private void showLaunchErrorOnUi(String message) {
