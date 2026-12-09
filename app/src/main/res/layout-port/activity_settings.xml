@@ -5,51 +5,95 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="@color/background"
     android:paddingStart="16dp"
     android:paddingTop="16dp"
     android:paddingEnd="16dp"
-    android:paddingBottom="12dp"
+    android:paddingBottom="10dp"
     android:focusable="true"
     android:focusableInTouchMode="true">
 
-    <TextView
-        android:id="@+id/settings_title"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:ellipsize="end"
-        android:accessibilityHeading="true"
-        android:includeFontPadding="false"
-        android:singleLine="true"
-        android:text="@string/settings_title"
-        android:textAppearance="@style/TextAppearance.Levi.SectionTitle"
-        android:textSize="26sp" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    <EditText
-        android:id="@+id/settings_search"
-        style="@style/Widget.Levi.Input"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="12dp"
-        android:drawableStart="@drawable/ic_ui_search"
-        android:hint="@string/settings_ui_search_hint"
-        android:imeOptions="actionSearch|flagNoExtractUi"
-        android:importantForAutofill="no"
-        android:inputType="text" />
+        <ImageView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitCenter"
+            android:src="@drawable/rust_client_logo" />
 
-    <TextView
-        android:id="@+id/settings_search_empty"
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="11dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/settings_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:accessibilityHeading="true"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:text="@string/settings_title"
+                android:textAppearance="@style/TextAppearance.Levi.PageTitle"
+                android:textSize="24sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:ellipsize="end"
+                android:singleLine="true"
+                android:text="@string/rust_home_tagline"
+                android:textAppearance="@style/TextAppearance.Levi.PageSubtitle" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/settings_ui_search_none"
-        android:textAppearance="@style/TextAppearance.Levi.Caption"
-        android:visibility="gone" />
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_rust_card"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <EditText
+            android:id="@+id/settings_search"
+            style="@style/Widget.Levi.Input"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:drawableStart="@drawable/ic_ui_search"
+            android:hint="@string/settings_ui_search_hint"
+            android:imeOptions="actionSearch|flagNoExtractUi"
+            android:importantForAutofill="no"
+            android:inputType="text" />
+
+        <TextView
+            android:id="@+id/settings_search_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/settings_ui_search_none"
+            android:textAppearance="@style/TextAppearance.Levi.Caption"
+            android:visibility="gone" />
+    </LinearLayout>
 
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginTop="12dp"
+        android:background="@drawable/bg_rust_card"
+        android:clipToPadding="false"
         android:overScrollMode="never"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
         android:scrollbars="none">
 
         <org.levimc.launcher.ui.widget.SettingsNavigationView
@@ -58,22 +102,16 @@
             android:layout_height="match_parent" />
     </HorizontalScrollView>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginTop="8dp"
-        android:background="@color/divider" />
-
     <ScrollView
         android:id="@+id/settings_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginTop="12dp"
         android:layout_weight="1"
         android:clipToPadding="false"
         android:fillViewport="true"
         android:scrollbars="none">
 
-        <include
-            layout="@layout/view_settings_sections" />
+        <include layout="@layout/view_settings_sections" />
     </ScrollView>
 </LinearLayout>
