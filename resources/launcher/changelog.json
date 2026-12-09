@@ -1,16 +1,22 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.15",
-  "summary": "Kept launcher pages inside the Android status bar safe area.",
+  "headline": "RUST CLIENT v1.8.18",
+  "summary": "Modernized settings, content packs, and mod navigation to match the launcher home.",
   "sections": [
     {
-      "title": "v1.8.15 - Status bar layout",
+      "title": "v1.8.18 - Launcher UI refresh",
       "items": [
         {
-          "text": "Launcher screens now keep the Android status bar visible so page content cannot sit underneath it."
+          "text": "Settings now use the same purple graphite visual language as the launcher home."
         },
         {
-          "text": "Restored system window fitting for launcher pages while keeping the navigation bar immersive."
+          "text": "Added a cleaner search field, category navigation, and card-based settings layout."
+        },
+        {
+          "text": "Improved portrait spacing and introduced a dedicated navigation panel for wider screens."
+        },
+        {
+          "text": "Refined content-pack and mod management navigation for more consistent touch targets and card spacing."
         }
       ]
     }
