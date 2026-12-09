@@ -105,6 +105,8 @@ public class FpsDisplayOverlay {
             overlayView.setOnTouchListener(this::handleTouch);
             overlayView.setVisibility(View.GONE);
             windowManager.addView(overlayView, wmParams);
+            InbuiltOverlayManager overlayManager = InbuiltOverlayManager.getInstance();
+            if (overlayManager != null) overlayManager.keepMenuOnTop();
             isShowing = true;
 
             syncUpdates();

@@ -56,18 +56,58 @@ public class LanguageManager {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         String saved = prefs.getString(LANGUAGE_KEY, null);
         if (saved != null && !saved.isEmpty()) return normalizeLanguageTag(saved);
-        // LocaleManagerCompat reads the persisted per-app locales straight from disk,
-        // so it already knows the chosen language even in a fresh process where
-        // AppCompat has not loaded (and applied) them yet.
+
+        // AppCompat keeps the per-app locale in its own record file and only loads it
+        // lazily. Reading that file directly works in a brand new process where
+        // AppCompatDelegate.getApplicationLocales() still returns an empty list.
+        String recorded = readAppCompatRecord(context);
+        if (recorded != null) return remember(context, recorded);
+
         LocaleListCompat locales = LocaleManagerCompat.getApplicationLocales(context);
         if (locales.isEmpty()) locales = AppCompatDelegate.getApplicationLocales();
-        if (!locales.isEmpty()) return normalizeLanguageTag(locales.get(0).toLanguageTag());
+        if (!locales.isEmpty()) {
+            return remember(context, locales.get(0).toLanguageTag());
+        }
+
         android.content.res.Configuration configuration = context.getResources().getConfiguration();
         android.os.LocaleList configured = configuration.getLocales();
         if (configured != null && !configured.isEmpty()) {
+            // The context configuration can simply mirror the device locale, so it is
+            // only used as a hint and never persisted.
             return normalizeLanguageTag(configured.get(0).toLanguageTag());
         }
         return normalizeLanguageTag(Locale.getDefault().toLanguageTag());
+    }
+
+    /** Reads the locale AppCompat persisted for the app without initialising it. */
+    private static String readAppCompatRecord(Context context) {
+        try {
+            SharedPreferences record = context.getSharedPreferences(
+                    "androidx.appcompat.app.AppCompatDelegate.application_locales_record_file",
+                    Context.MODE_PRIVATE);
+            String raw = record.getString("application_locales", null);
+            if (raw == null || raw.trim().isEmpty()) return null;
+            LocaleListCompat list = LocaleListCompat.forLanguageTags(raw);
+            if (list.isEmpty()) return null;
+            return normalizeLanguageTag(list.get(0).toLanguageTag());
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    /**
+     * Caches a language that came from AppCompat or the framework so later reads are
+     * stable even if those APIs are not ready yet. The device locale is never cached
+     * here, that is what used to poison the panel with the system language.
+     */
+    private static String remember(Context context, String tag) {
+        String normalized = normalizeLanguageTag(tag);
+        try {
+            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit()
+                    .putString(LANGUAGE_KEY, normalized).apply();
+        } catch (Exception ignored) {
+        }
+        return normalized;
     }
 
     /** Creates a resource context using the saved app language, including for non-AppCompat screens. */

@@ -3,6 +3,7 @@ package org.levimc.launcher.core.mods.inbuilt.overlay;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.ClipDrawable;
@@ -99,22 +100,71 @@ final class ModMenuTheme {
     static Context wrap(Context source) {
         if (source instanceof MenuContext) return source;
         ModMenuPreferences prefs = new ModMenuPreferences(source);
+        String languageTag = LanguageManager.resolveLanguageTag(source);
+        Locale locale = Locale.forLanguageTag(languageTag);
+        // Keep the process default in sync: some platform paths (and any string that
+        // is resolved without an explicit configuration) fall back to it, which used
+        // to make the very first open of the in-game panel render in the device
+        // language instead of the one selected in the launcher.
+        Locale.setDefault(locale);
+
         Configuration config = new Configuration(source.getResources().getConfiguration());
         config.uiMode = (config.uiMode & ~Configuration.UI_MODE_NIGHT_MASK) | Configuration.UI_MODE_NIGHT_YES;
-        Locale locale = Locale.forLanguageTag(LanguageManager.resolveLanguageTag(source));
         config.setLocale(locale);
+        config.setLocales(new android.os.LocaleList(locale));
         config.setLayoutDirection(locale);
         config.fontScale *= prefs.textScale() / 100f;
-        Context localizedContext = source.getApplicationContext().createConfigurationContext(config);
+
+        // Build the resource context and then verify that the requested language really
+        // ended up in the configuration. Some activity contexts silently ignore the
+        // override (the in-game activity is created outside of AppCompat), which is why
+        // the panel used to fall back to the device language on the very first open.
+        Context localizedContext = createLocalizedContext(source, config);
+        if (!hasLanguage(localizedContext, locale)) {
+            Context application = source.getApplicationContext();
+            if (application != null && application != source) {
+                Context fromApplication = createLocalizedContext(application, config);
+                if (hasLanguage(fromApplication, locale)) localizedContext = fromApplication;
+            }
+        }
+        if (localizedContext == null) localizedContext = source;
         return new MenuContext(localizedContext, prefs.textScale());
+    }
+
+    private static Context createLocalizedContext(Context base, Configuration config) {
+        try {
+            return base.createConfigurationContext(config);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static boolean hasLanguage(Context context, Locale locale) {
+        if (context == null || locale == null) return false;
+        try {
+            android.os.LocaleList locales = context.getResources().getConfiguration().getLocales();
+            if (locales == null || locales.isEmpty()) return false;
+            return locale.getLanguage().equals(locales.get(0).getLanguage());
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private static final class MenuContext extends ContextThemeWrapper {
         final int scale;
+        private final Resources localizedResources;
+
         MenuContext(Context source, int scale) {
             super(source, R.style.Theme_Levi_ModMenu);
             this.scale = scale;
+            this.localizedResources = source.getResources();
         }
+
+        @Override
+        public Resources getResources() {
+            return localizedResources;
+        }
+
     }
 
     static float textRatio(Context context) {

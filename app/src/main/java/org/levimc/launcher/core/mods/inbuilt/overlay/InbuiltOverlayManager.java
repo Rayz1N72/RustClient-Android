@@ -162,6 +162,19 @@ public class InbuiltOverlayManager {
         return modMenuOverlay != null && modMenuOverlay.isShowing();
     }
 
+    /**
+     * Keeps the mod menu above the HUD buttons. Every overlay is a
+     * {@code TYPE_APPLICATION_PANEL} sub-window of the activity, and the window
+     * manager stacks those in the order they were added. Enabling a module while the
+     * menu is open adds its button window last, so the button used to appear on top
+     * of the panel until the panel was closed and reopened (which re-added it last).
+     */
+    public void keepMenuOnTop() {
+        if (modMenuOverlay != null && modMenuOverlay.isShowing()) {
+            modMenuOverlay.raiseAboveOtherOverlays();
+        }
+    }
+
     public void showEnabledOverlays() {
         InbuiltModManager manager = InbuiltModManager.getInstance(activity);
         if (!modMenuEnabled) return;
@@ -257,6 +270,7 @@ public class InbuiltOverlayManager {
         
         if (enabled && !wasEnabled) {
             showModOverlay(modId);
+            keepMenuOnTop();
         } else if (!enabled) {
             releaseModKeybind(modId);
             if (wasEnabled) hideModOverlay(modId);
@@ -620,6 +634,7 @@ public class InbuiltOverlayManager {
     public void handleExternalModuleToggle(String moduleId, boolean enabled) {
         if (enabled) {
             showExternalButtonsForModule(moduleId);
+            keepMenuOnTop();
         } else {
             hideExternalButtonsForModule(moduleId);
         }

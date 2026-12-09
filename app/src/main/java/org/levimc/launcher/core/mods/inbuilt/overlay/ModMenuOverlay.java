@@ -77,6 +77,17 @@ public class ModMenuOverlay {
     private WindowManager.LayoutParams wmParams;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean isShowing = false;
+
+    /**
+     * Every feature overlay (module buttons, FPS/CPS counters, notifications) is a
+     * {@code TYPE_APPLICATION_PANEL} sub-window of the activity, and sub-windows are
+     * stacked by the order they were added. Toggling a module therefore used to add
+     * its button on top of the already open panel. {@code TYPE_APPLICATION_ABOVE_SUB_PANEL}
+     * lives on a higher sub-window layer than {@code TYPE_APPLICATION_PANEL}, so the
+     * panel stays in front no matter when a feature window is created.
+     */
+    private static final int PANEL_WINDOW_TYPE = WindowManager.LayoutParams.TYPE_APPLICATION_SUB_PANEL;
+    private boolean elevatedLayer;
     
     private RecyclerView modsRecycler;
     private final android.os.Handler searchHandler = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -241,7 +252,7 @@ public class ModMenuOverlay {
             wmParams = new WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.MATCH_PARENT,
-                WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
+                PANEL_WINDOW_TYPE,
                 WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
                     | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
                     | WindowManager.LayoutParams.FLAG_FULLSCREEN,
@@ -1232,6 +1243,27 @@ public class ModMenuOverlay {
     
     public boolean isShowing() {
         return isShowing;
+    }
+
+    /**
+     * Re-adds the panel window so it is stacked above every other overlay window.
+     * Sub-windows of the same type are ordered by the moment they were added, so the
+     * only way to move the panel back on top is to detach and re-attach it. This is
+     * posted so it never runs in the middle of a touch or click dispatch.
+     */
+    public void raiseAboveOtherOverlays() {
+        if (!isShowing || overlayView == null || wmParams == null || windowManager == null || hiding) return;
+        if (!overlayView.isAttachedToWindow()) return;
+        handler.post(() -> {
+            if (!isShowing || hiding || overlayView == null || wmParams == null) return;
+            if (!overlayView.isAttachedToWindow()) return;
+            try {
+                windowManager.removeViewImmediate(overlayView);
+                windowManager.addView(overlayView, wmParams);
+                if (activeSection != MenuSection.HUD_EDITOR) overlayView.requestFocus();
+            } catch (Exception ignored) {
+            }
+        });
     }
 
     private void updatePageTitle(int title, boolean search) {

@@ -160,6 +160,8 @@ public abstract class BaseOverlayButton {
             overlayView.setVisibility(View.GONE);
             windowManager.addView(overlayView, wmParams);
             isShowing = true;
+            InbuiltOverlayManager overlayManager = InbuiltOverlayManager.getInstance();
+            if (overlayManager != null) overlayManager.keepMenuOnTop();
             applyOpacity();
             updateLockState();
             notifyOverlayGeometryChanged();
