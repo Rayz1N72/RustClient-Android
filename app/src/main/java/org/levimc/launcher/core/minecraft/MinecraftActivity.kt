@@ -190,6 +190,7 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
         // this game activity window and is removed together with it.
         rustClientOverlay = org.levimc.launcher.core.rustclient.RustClientOverlay(this, overlayManager).also {
             it.attach()
+            overlayManager?.setRustClientOverlay(it)
         }
     }
 

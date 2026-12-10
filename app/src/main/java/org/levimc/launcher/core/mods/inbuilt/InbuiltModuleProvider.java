@@ -12,6 +12,7 @@ import org.levimc.launcher.core.mods.inbuilt.manager.InbuiltModManager;
 import org.levimc.launcher.core.mods.inbuilt.model.ModIds;
 import org.levimc.launcher.core.mods.inbuilt.overlay.InbuiltOverlayManager;
 import org.levimc.launcher.core.mods.inbuilt.overlay.MoreButtonsEditor;
+import org.levimc.launcher.rust.RustCore;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -90,7 +91,37 @@ public final class InbuiltModuleProvider {
                 R.string.inbuilt_mod_hotbar_slot, R.string.inbuilt_mod_hotbar_slot_desc,
                 groupName));
 
+        mods.add(createRustBacked(stringsContext, overlayManager, ModIds.ARMOR_HUD,
+                R.string.rust_gui_module_armor_hud_name, R.string.rust_gui_module_armor_hud_description, groupName));
+        mods.add(createRustBacked(stringsContext, overlayManager, ModIds.CROSSHAIR,
+                R.string.rust_gui_module_crosshair_name, R.string.rust_gui_module_crosshair_description, groupName));
+        mods.add(createRustBacked(stringsContext, overlayManager, ModIds.KEYSTROKES,
+                R.string.rust_gui_module_keystrokes_name, R.string.rust_gui_module_keystrokes_description, groupName));
+
         return mods;
+    }
+
+    private static UnifiedMod createRustBacked(Context stringsContext, InbuiltOverlayManager overlayManager,
+                                               String id, int nameRes, int descRes, String groupName) {
+        boolean active = RustCore.isAvailable() && RustCore.isModuleEnabled(id);
+        return new UnifiedMod(
+                id,
+                stringsContext.getString(nameRes),
+                stringsContext.getString(descRes),
+                MOD_ID,
+                UnifiedMod.Source.INBUILT,
+                active,
+                new ArrayList<>(),
+                true,
+                GROUP_ID,
+                groupName,
+                (mod, enabled) -> {
+                    if (RustCore.isAvailable()) RustCore.setModuleEnabled(id, enabled);
+                    if (overlayManager != null) overlayManager.handleModToggle(id, enabled);
+                },
+                (mod, config, value) -> { },
+                mod -> { if (overlayManager != null) overlayManager.openRustSettings(id); }
+        );
     }
 
     private static UnifiedMod create(Activity activity, Context stringsContext,

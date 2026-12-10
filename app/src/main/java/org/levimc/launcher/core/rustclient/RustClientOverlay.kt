@@ -183,6 +183,12 @@ class RustClientOverlay(
         overlay.show()
     }
 
+    fun openSettingsFor(moduleId: String) {
+        if (!RustCore.isAvailable()) return
+        val overlay = gui ?: RustClickGuiOverlay(activity, overlayManager, this).also { gui = it }
+        overlay.showWithModuleSettings(moduleId)
+    }
+
     fun onHudConfigChanged() {
         rebuildHud()
     }

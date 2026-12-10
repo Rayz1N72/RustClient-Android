@@ -1,5 +1,7 @@
 package org.levimc.launcher.core.mods.inbuilt.overlay;
 
+import org.levimc.launcher.core.rustclient.RustClientOverlay;
+
 import android.app.Activity;
 import android.view.MotionEvent;
 import android.view.KeyEvent;
@@ -55,6 +57,13 @@ public class InbuiltOverlayManager {
     private SnaplookOverlay snaplookOverlay;
     private GyroOverlay gyroOverlay;
     private FpsDisplayOverlay fpsDisplayOverlay;
+    private RustClientOverlay rustClientOverlay;
+
+    public void setRustClientOverlay(RustClientOverlay overlay) { this.rustClientOverlay = overlay; }
+
+    public void openRustSettings(String moduleId) {
+        if (rustClientOverlay != null) rustClientOverlay.openSettingsFor(moduleId);
+    }
     private CpsDisplayOverlay cpsDisplayOverlay;
     private ModMenuButton modMenuButton;
     private ModMenuOverlay modMenuOverlay;
@@ -260,6 +269,11 @@ public class InbuiltOverlayManager {
     }
 
     public void handleModToggle(String modId, boolean enabled) {
+        if (ModIds.ARMOR_HUD.equals(modId) || ModIds.CROSSHAIR.equals(modId) || ModIds.KEYSTROKES.equals(modId)) {
+            modActiveStates.put(modId, enabled);
+            if (rustClientOverlay != null) rustClientOverlay.onModuleToggle(modId, enabled);
+            return;
+        }
         if (ModIds.MORE_BUTTONS.equals(modId)) {
             InbuiltModManager.getInstance(activity).setInbuiltModEnabled(modId, false);
             modActiveStates.put(modId, false);

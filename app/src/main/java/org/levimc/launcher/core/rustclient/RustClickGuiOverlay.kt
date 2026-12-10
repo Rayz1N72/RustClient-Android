@@ -68,6 +68,12 @@ class RustClickGuiOverlay(
 
     fun isShowing(): Boolean = root != null
 
+    fun showWithModuleSettings(moduleId: String) {
+        show()
+        val module = RustCore.modules().firstOrNull { it.id == moduleId } ?: return
+        showSettings(module)
+    }
+
     fun show() {
         if (root != null) return
         val overlay = FrameLayout(uiContext).apply {
