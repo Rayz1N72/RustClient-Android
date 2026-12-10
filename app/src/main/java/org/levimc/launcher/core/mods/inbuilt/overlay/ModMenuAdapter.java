@@ -8,7 +8,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -188,18 +187,6 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         row.name.setText(mod.getName());
         row.name.setTextColor(theme.text);
         String description = mod.getDescription();
-        if (row.description != null) {
-            row.description.setTextSize(11 * ModMenuTheme.textRatio(row.description.getContext()));
-            row.description.setText(description == null ? "" : description);
-            row.description.setTextColor(theme.secondary);
-            row.description.setVisibility(description == null || description.isEmpty() ? View.GONE : View.VISIBLE);
-        }
-        if (row.icon != null) {
-            row.icon.setImageResource(mod.getSource() == UnifiedMod.Source.INBUILT ? ModIconHelper.getModIcon(mod.getId()) : R.drawable.ic_modmenu_layers);
-            row.icon.setImageTintList(null);
-            row.icon.clearColorFilter();
-            row.icon.setPadding(dp(row.icon, 7), dp(row.icon, 7), dp(row.icon, 7), dp(row.icon, 7));
-        }
         row.configBtn.setImageResource(R.drawable.ic_modmenu_chevron);
         row.configBtn.setImageTintList(ColorStateList.valueOf(theme.secondary));
         row.configBtn.setBackground(theme.touch(android.graphics.Color.TRANSPARENT, 5, false));
@@ -232,7 +219,6 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     mod.hasConfig() ? () -> { if (listener != null) listener.onConfig(mod); } : null);
             return true;
         });
-        if (row.icon != null) row.icon.setOnClickListener(v -> row.toggle.setChecked(!row.toggle.isChecked()));
         row.favoriteBtn.setOnClickListener(v -> {
             boolean favorite = !favoriteStates.getOrDefault(mod.getStableKey(), false);
             favoriteStates.put(mod.getStableKey(), favorite);
@@ -265,14 +251,6 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (android.os.Build.VERSION.SDK_INT >= 30) holder.toggle.setStateDescription(holder.itemView.getContext().getString(enabled ? R.string.mod_status_enabled : R.string.mod_status_disabled));
         holder.itemView.setAlpha(1f);
         holder.name.setTextColor(theme.text);
-        if (holder.icon != null) {
-            holder.icon.setBackground(theme.shape(enabled ? theme.accentCard()
-                    : ModMenuTheme.mix(theme.raised, theme.text, 0.045f), 12, false));
-            // Keep the original colourful module artwork if a future layout displays it.
-            holder.icon.setImageTintList(null);
-            holder.icon.clearColorFilter();
-            holder.icon.setAlpha(enabled ? 1f : 0.82f);
-        }
         holder.itemView.setBackground(theme.moduleCard(enabled,
                 Math.max(14, new ModMenuPreferences(holder.itemView.getContext()).elementRadius())));
         holder.itemView.setStateListAnimator(null);
@@ -334,18 +312,14 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     }
 
     static class ModViewHolder extends RecyclerView.ViewHolder {
-        ImageView icon;
         TextView name;
-        TextView description;
         ModMenuToggle toggle;
         ImageButton favoriteBtn;
         ImageButton configBtn;
 
         ModViewHolder(View itemView) {
             super(itemView);
-            icon = itemView.findViewById(R.id.mod_card_icon);
             name = itemView.findViewById(R.id.mod_card_name);
-            description = itemView.findViewById(R.id.mod_card_description);
             toggle = itemView.findViewById(R.id.mod_card_toggle);
             favoriteBtn = itemView.findViewById(R.id.mod_card_favorite);
             configBtn = itemView.findViewById(R.id.mod_card_config);
