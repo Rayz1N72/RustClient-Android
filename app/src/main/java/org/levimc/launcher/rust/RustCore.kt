@@ -43,6 +43,10 @@ object RustCore {
 
     data class Profile(val name: String, val active: Boolean)
 
+    data class ArmorSlotValue(val slot: Int, val itemId: Int, val damage: Int, val maxDamage: Int)
+
+    data class ArmorSnapshot(val status: String, val sequence: Long, val slots: List<ArmorSlotValue>)
+
     @Synchronized
     fun initialize(context: Context): Boolean {
         if (available) return true
@@ -172,6 +176,38 @@ object RustCore {
         }
     }
 
+    /** Installs the real armor reader inside the running game process. */
+    fun armorInstall(): String {
+        if (!available) return "unavailable"
+        return runCatching { nativeArmorInstall() }.getOrDefault("unavailable")
+    }
+
+    /** Real equipped-armor snapshot; null when the core is unavailable. */
+    fun armorSnapshot(): ArmorSnapshot? {
+        if (!available) return null
+        return runCatching {
+            val item = JSONObject(nativeArmorSnapshot())
+            val slotsArray = item.optJSONArray("slots") ?: JSONArray()
+            val slots = (0 until slotsArray.length()).map { index ->
+                val slot = slotsArray.getJSONObject(index)
+                ArmorSlotValue(
+                    slot = slot.optInt("slot"),
+                    itemId = slot.optInt("item_id"),
+                    damage = slot.optInt("damage"),
+                    maxDamage = slot.optInt("max_damage")
+                )
+            }
+            ArmorSnapshot(
+                status = item.optString("status", "unavailable"),
+                sequence = item.optLong("sequence"),
+                slots = slots
+            )
+        }.getOrElse {
+            Log.e(TAG, "Failed to parse armor snapshot", it)
+            null
+        }
+    }
+
     fun setGui(open: Boolean, category: String, query: String): List<ModuleDef> {
         if (!available) return emptyList()
         return runCatching {
@@ -237,6 +273,8 @@ object RustCore {
     private external fun nativeSetCoordinates(x: Double, y: Double, z: Double)
     private external fun nativeClearCoordinates()
     private external fun nativeHudSnapshot(): String
+    private external fun nativeArmorInstall(): String
+    private external fun nativeArmorSnapshot(): String
     private external fun nativeSetGui(open: Boolean, category: String, query: String): String
     private external fun nativeSaveProfile(name: String): String
     private external fun nativeActivateProfile(name: String): Boolean

@@ -264,7 +264,9 @@ class RustClickGuiOverlay(
             texts.addView(label(description, 10f, textSecondary))
             row.addView(texts, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
 
-            if (module.hudElement != null || module.id == "crosshair" || module.id == "keystrokes") {
+            if (module.hudElement != null || module.id == "crosshair" || module.id == "keystrokes" ||
+                module.id == "armor_hud"
+            ) {
                 val settings = label("⚙", 16f, purpleLight, bold = true).apply {
                     gravity = Gravity.CENTER
                     setPadding(dp(6f), dp(4f), dp(6f), dp(4f))
@@ -482,6 +484,10 @@ class RustClickGuiOverlay(
     }
 
     private fun showOverlaySettings(module: RustCore.ModuleDef) {
+        if (module.id == "armor_hud") {
+            showArmorSettings(module)
+            return
+        }
         val body = content ?: return
         val panel = LinearLayout(uiContext).apply {
             orientation = LinearLayout.VERTICAL
@@ -597,13 +603,19 @@ class RustClickGuiOverlay(
         }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(40f)))
     }
 
-    private fun addColorOptions(panel: LinearLayout, moduleId: String, fallback: Int) {
+    private fun addColorOptions(
+        panel: LinearLayout,
+        moduleId: String,
+        fallback: Int,
+        key: String = "color",
+        titleResource: Int = R.string.rust_gui_setting_color
+    ) {
         val colors = listOf(
             0xFFFFFFFF.toInt(), 0xFFB6A2E3.toInt(), 0xFF50E3C2.toInt(),
             0xFFFF6B6B.toInt(), 0xFFFFD166.toInt()
         )
-        val selected = (RustCore.moduleSetting(moduleId, "color", fallback) as? Number)?.toInt() ?: fallback
-        panel.addView(label(uiContext.getString(R.string.rust_gui_setting_color), 10f, textSecondary, true)
+        val selected = (RustCore.moduleSetting(moduleId, key, fallback) as? Number)?.toInt() ?: fallback
+        panel.addView(label(uiContext.getString(titleResource), 10f, textSecondary, true)
             .apply { setPadding(0, dp(14f), 0, dp(6f)) })
         val row = LinearLayout(uiContext).apply { orientation = LinearLayout.HORIZONTAL }
         colors.forEach { color ->
@@ -616,10 +628,133 @@ class RustClickGuiOverlay(
                     setColor(color)
                     setStroke(dp(if (selected == color) 2f else 1f), if (selected == color) Color.WHITE else border)
                 }
-                setOnClickListener { saveSetting(moduleId, "color", color); showOverlaySettingsFor(moduleId) }
+                setOnClickListener { saveSetting(moduleId, key, color); showOverlaySettingsFor(moduleId) }
             }, LinearLayout.LayoutParams(dp(34f), dp(34f)).apply { marginEnd = dp(9f) })
         }
         panel.addView(row)
+    }
+
+    private fun addSettingChips(
+        panel: LinearLayout,
+        moduleId: String,
+        key: String,
+        titleResource: Int,
+        options: List<Pair<String, Int>>,
+        fallback: String
+    ) {
+        val selected = RustCore.moduleSetting(moduleId, key, fallback) as? String ?: fallback
+        panel.addView(label(uiContext.getString(titleResource), 10f, textSecondary, true)
+            .apply { setPadding(0, dp(14f), 0, dp(6f)) })
+        val row = LinearLayout(uiContext).apply { orientation = LinearLayout.HORIZONTAL }
+        options.forEach { (id, title) ->
+            row.addView(label(uiContext.getString(title), 11f,
+                if (selected == id) purpleLight else textSecondary, true).apply {
+                gravity = Gravity.CENTER
+                setPadding(dp(6f), dp(7f), dp(6f), dp(7f))
+                background = rounded(if (selected == id) selectedSurface else secondary, dp(18f),
+                    if (selected == id) purple else border)
+                setOnClickListener { saveSetting(moduleId, key, id); showOverlaySettingsFor(moduleId) }
+            }, LinearLayout.LayoutParams(0, dp(34f), 1f).apply { marginEnd = dp(5f) })
+        }
+        panel.addView(row)
+    }
+
+    private fun addSettingSwitch(
+        panel: LinearLayout,
+        moduleId: String,
+        key: String,
+        titleResource: Int,
+        fallback: Boolean
+    ) {
+        val checked = RustCore.moduleSetting(moduleId, key, fallback) as? Boolean ?: fallback
+        panel.addView(Switch(uiContext).apply {
+            text = uiContext.getString(titleResource)
+            setTextColor(textPrimary)
+            isChecked = checked
+            thumbTintList = android.content.res.ColorStateList(
+                arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                intArrayOf(purple, textSecondary)
+            )
+            setOnCheckedChangeListener { _, value -> saveSetting(moduleId, key, value) }
+        })
+    }
+
+    private fun showArmorSettings(module: RustCore.ModuleDef) {
+        val body = content ?: return
+        val panel = LinearLayout(uiContext).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(8f), 0, dp(12f))
+        }
+        panel.addView(label(uiContext.getString(R.string.rust_gui_back_modules), 12f, purpleLight, bold = true).apply {
+            setOnClickListener {
+                body.removeAllViews()
+                val list = listContainer ?: return@setOnClickListener
+                (list.parent as? android.view.ViewGroup)?.removeView(list)
+                val scroll = ScrollView(uiContext).apply {
+                    isFillViewport = true
+                    addView(list)
+                }
+                body.addView(scroll, FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+                ))
+                renderModules()
+            }
+        })
+        panel.addView(label(
+            RustClickGuiText.moduleName(uiContext, module.id, module.name), 18f, textPrimary, bold = true
+        ).apply { setPadding(0, dp(12f), 0, 0) })
+        panel.addView(label(
+            RustClickGuiText.moduleDescription(uiContext, module.id, module.description), 11f, textSecondary
+        ))
+
+        addSettingChips(panel, module.id, "layout", R.string.rust_gui_armor_layout, listOf(
+            "vertical" to R.string.rust_gui_armor_layout_vertical,
+            "horizontal" to R.string.rust_gui_armor_layout_horizontal
+        ), "vertical")
+        addSettingChips(panel, module.id, "order", R.string.rust_gui_armor_order, listOf(
+            "helmet_first" to R.string.rust_gui_armor_order_helmet_first,
+            "boots_first" to R.string.rust_gui_armor_order_boots_first
+        ), "helmet_first")
+        addSettingSlider(panel, module.id, "scale", R.string.rust_gui_armor_scale, 60, 200, 100)
+        addSettingSlider(panel, module.id, "icon_size", R.string.rust_gui_armor_icon_size, 16, 48, 26)
+        addSettingChips(panel, module.id, "background", R.string.rust_gui_armor_background, listOf(
+            "glass" to R.string.rust_gui_style_glass,
+            "outline" to R.string.rust_gui_style_outline,
+            "minimal" to R.string.rust_gui_style_minimal
+        ), "glass")
+        addColorOptions(panel, module.id, 0xFFF5F3FF.toInt())
+        addSettingChips(panel, module.id, "durability_mode", R.string.rust_gui_armor_durability, listOf(
+            "bar" to R.string.rust_gui_armor_dur_bar,
+            "number" to R.string.rust_gui_armor_dur_number,
+            "percent" to R.string.rust_gui_armor_dur_percent,
+            "both" to R.string.rust_gui_armor_dur_both,
+            "none" to R.string.rust_gui_armor_dur_none
+        ), "both")
+        addSettingSlider(panel, module.id, "bar_thickness", R.string.rust_gui_armor_bar_thickness, 2, 8, 4)
+        addSettingChips(panel, module.id, "name_mode", R.string.rust_gui_armor_name_mode, listOf(
+            "full" to R.string.rust_gui_armor_name_full,
+            "short" to R.string.rust_gui_armor_name_short
+        ), "full")
+        addSettingSwitch(panel, module.id, "show_icons", R.string.rust_gui_armor_show_icons, true)
+        addSettingSwitch(panel, module.id, "show_names", R.string.rust_gui_armor_show_names, true)
+        addSettingSlider(panel, module.id, "warning_threshold", R.string.rust_gui_armor_warning_threshold, 5, 50, 20)
+        addColorOptions(panel, module.id, 0xFFFF6B6B.toInt(), "warning_color", R.string.rust_gui_armor_warning_color)
+        addSettingSwitch(panel, module.id, "warning_blink", R.string.rust_gui_armor_warning_blink, true)
+        addSettingSwitch(panel, module.id, "hide_empty", R.string.rust_gui_armor_hide_empty, false)
+        addSettingSwitch(panel, module.id, "show_armor_points", R.string.rust_gui_armor_show_points, true)
+        addSettingSwitch(panel, module.id, "text_shadow", R.string.rust_gui_armor_text_shadow, true)
+        addSettingSlider(panel, module.id, "opacity", R.string.rust_gui_armor_opacity, 20, 100, 85)
+        panel.addView(label(uiContext.getString(R.string.rust_gui_armor_note), 10f, textSecondary)
+            .apply { setPadding(0, dp(14f), 0, 0) })
+
+        body.removeAllViews()
+        val scroll = ScrollView(uiContext).apply {
+            isFillViewport = true
+            addView(panel)
+        }
+        body.addView(scroll, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+        ))
     }
 
     private fun showOverlaySettingsFor(moduleId: String) {

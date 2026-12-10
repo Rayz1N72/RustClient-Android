@@ -49,6 +49,8 @@ class RustClientOverlay(
     private var fpsReady = false
     private var reticleView: ReticleView? = null
     private var keystrokesView: KeystrokesView? = null
+    private var armorView: RustArmorHudView? = null
+    private var armorInstallAttempted = false
     private val pressedKeys = mutableSetOf<Int>()
 
     private val hudTick = object : Runnable {
@@ -79,8 +81,10 @@ class RustClientOverlay(
         hudViews.clear()
         reticleView?.let { safeRemove(it) }
         keystrokesView?.let { safeRemove(it) }
+        armorView?.let { safeRemove(it) }
         reticleView = null
         keystrokesView = null
+        armorView = null
         pressedKeys.clear()
     }
 
@@ -184,11 +188,14 @@ class RustClientOverlay(
     }
 
     fun onModuleToggle(moduleId: String, enabled: Boolean) {
-        if (moduleId == "crosshair" || moduleId == "keystrokes") refreshModuleOverlays()
+        if (moduleId == "crosshair" || moduleId == "keystrokes" || moduleId == "armor_hud") {
+            refreshModuleOverlays()
+        }
     }
 
     fun onModuleSettingChanged(moduleId: String) {
         if (moduleId == "crosshair" || moduleId == "keystrokes") refreshModuleOverlays()
+        if (moduleId == "armor_hud") armorView?.configure(RustArmorHudSettings.read())
     }
 
     /** Tracks real hardware keys before they are forwarded to the game. */
@@ -221,6 +228,83 @@ class RustClientOverlay(
         if (!RustCore.isAvailable()) return
         updateReticle(RustCore.isModuleEnabled("crosshair"))
         updateKeystrokes(RustCore.isModuleEnabled("keystrokes"))
+        updateArmor(RustCore.isModuleEnabled("armor_hud"))
+    }
+
+    private fun ensureArmorReader() {
+        if (armorInstallAttempted || !RustCore.isAvailable()) return
+        armorInstallAttempted = true
+        Thread({ runCatching { RustCore.armorInstall() } }, "ArmorHud-install").apply {
+            isDaemon = true
+        }.start()
+    }
+
+    private fun updateArmor(enabled: Boolean) {
+        if (!enabled) {
+            armorView?.let { safeRemove(it) }
+            armorView = null
+            return
+        }
+        ensureArmorReader()
+        val view = armorView ?: RustArmorHudView(activity).also { armorView = it }
+        val settings = RustArmorHudSettings.read()
+        view.configure(settings)
+        view.update(RustCore.armorSnapshot())
+        if (view.parent == null) {
+            val metrics = activity.resources.displayMetrics
+            val params = WindowManager.LayoutParams(
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.WRAP_CONTENT,
+                WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                    WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT
+            ).apply {
+                gravity = Gravity.TOP or Gravity.START
+                x = if (settings.x >= 0) settings.x
+                else (metrics.widthPixels - dp(210f)).coerceAtLeast(dp(8f))
+                y = if (settings.y >= 0) settings.y else metrics.heightPixels / 4
+                token = activity.window.decorView.windowToken
+            }
+            var downX = 0f
+            var downY = 0f
+            var startX = 0
+            var startY = 0
+            var dragged = false
+            view.setOnTouchListener { _, event ->
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        downX = event.rawX
+                        downY = event.rawY
+                        startX = params.x
+                        startY = params.y
+                        dragged = false
+                        true
+                    }
+                    MotionEvent.ACTION_MOVE -> {
+                        val dx = event.rawX - downX
+                        val dy = event.rawY - downY
+                        if (Math.abs(dx) > dp(8f) || Math.abs(dy) > dp(8f)) dragged = true
+                        if (dragged) {
+                            params.x = (startX + dx.toInt()).coerceAtLeast(0)
+                            params.y = (startY + dy.toInt()).coerceAtLeast(0)
+                            safeUpdate(view, params)
+                        }
+                        true
+                    }
+                    MotionEvent.ACTION_UP -> {
+                        if (dragged) {
+                            RustCore.setModuleSetting("armor_hud", "x", params.x)
+                            RustCore.setModuleSetting("armor_hud", "y", params.y)
+                        }
+                        true
+                    }
+                    else -> false
+                }
+            }
+            safeAdd(view, params)
+        }
     }
 
     private fun updateReticle(enabled: Boolean) {
@@ -370,15 +454,18 @@ class RustClientOverlay(
     }
 
     private fun refreshHudValues() {
-        if (hudViews.isEmpty()) return
+        if (hudViews.isEmpty() && armorView == null) return
         if (fpsReady) {
             val fps = runCatching { FpsMod.nativeGetFps() }.getOrDefault(0)
             RustCore.setFps(fps)
         }
         RustCore.sampleCps(SystemClock.elapsedRealtime())
-        RustCore.hudSnapshot().forEach { value ->
-            hudViews[value.id]?.text = value.value
+        if (hudViews.isNotEmpty()) {
+            RustCore.hudSnapshot().forEach { value ->
+                hudViews[value.id]?.text = value.value
+            }
         }
+        armorView?.update(RustCore.armorSnapshot())
     }
 
     private fun hudBackground(style: String): GradientDrawable = GradientDrawable().apply {
