@@ -46,6 +46,8 @@ class RustClientOverlay(
     private var gui: RustClickGuiOverlay? = null
     private val hudViews = HashMap<String, TextView>()
     private var hudRunning = false
+    private var hudEditMode = false
+    private var hudEditorBar: TextView? = null
     private var fpsReady = false
     private var reticleView: ReticleView? = null
     private var keystrokesView: KeystrokesView? = null
@@ -72,6 +74,9 @@ class RustClientOverlay(
         handler.removeCallbacks(hudTick)
         gui?.hide()
         gui = null
+        hudEditorBar?.let { safeRemove(it) }
+        hudEditorBar = null
+        hudEditMode = false
         buttonView?.let { safeRemove(it) }
         buttonView = null
         buttonParams = null
@@ -181,6 +186,48 @@ class RustClientOverlay(
 
     fun onHudConfigChanged() {
         rebuildHud()
+    }
+
+    fun openHudEditor() {
+        gui?.hide()
+        hudEditMode = true
+        showHudEditorBar()
+        rebuildHud()
+    }
+
+    private fun closeHudEditor() {
+        hudEditMode = false
+        hudEditorBar?.let { safeRemove(it) }
+        hudEditorBar = null
+        rebuildHud()
+    }
+
+    private fun showHudEditorBar() {
+        if (hudEditorBar != null) return
+        val bar = TextView(activity).apply {
+            text = "HUD EDITOR  •  Tap DONE when finished"
+            setTextColor(Color.WHITE)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            gravity = Gravity.CENTER
+            background = GradientDrawable().apply {
+                cornerRadius = dp(18f).toFloat()
+                setColor(Color.parseColor("#E615141F"))
+                setStroke(dp(1f), Color.parseColor("#8B5CF6"))
+            }
+            setOnClickListener { closeHudEditor() }
+        }
+        val metrics = activity.resources.displayMetrics
+        val barParams = WindowManager.LayoutParams(
+            dp(250f), dp(42f), WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+            PixelFormat.TRANSLUCENT
+        ).apply {
+            gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
+            y = dp(18f)
+            token = activity.window.decorView.windowToken
+        }
+        safeAdd(bar, barParams)
+        hudEditorBar = bar
     }
 
     fun onModuleToggle(moduleId: String, enabled: Boolean) {
@@ -318,7 +365,8 @@ class RustClientOverlay(
                 WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                     WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
+                    if (!hudEditMode) WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE else 0,
                 PixelFormat.TRANSLUCENT
             ).apply {
                 gravity = Gravity.TOP or Gravity.START
@@ -330,7 +378,7 @@ class RustClientOverlay(
             var downY = 0f
             var startX = 0
             var startY = 0
-            text.setOnTouchListener { _, event ->
+            if (hudEditMode) text.setOnTouchListener { _, event ->
                 when (event.actionMasked) {
                     MotionEvent.ACTION_DOWN -> {
                         downX = event.rawX

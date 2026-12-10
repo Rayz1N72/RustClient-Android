@@ -46,6 +46,7 @@ class RustClickGuiOverlay(
     private var search: EditText? = null
     private var category = "all"
     private var query = ""
+    private var activeModuleId: String? = null
     private val chips = HashMap<String, TextView>()
 
     private val categories = linkedMapOf(
@@ -159,6 +160,10 @@ class RustClickGuiOverlay(
         titles.addView(label("RUST CLIENT", 18f, textPrimary, bold = true))
         row.addView(titles, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
 
+        row.addView(actionButton("HUD") { client.openHudEditor() }, LinearLayout.LayoutParams(
+            dp(54f), dp(36f)
+        ).apply { marginEnd = dp(8f) })
+
         val close = label("✕", 16f, textSecondary, bold = true).apply {
             gravity = Gravity.CENTER
             background = rounded(secondary, dp(18f), border)
@@ -264,14 +269,16 @@ class RustClickGuiOverlay(
             texts.addView(label(description, 10f, textSecondary))
             row.addView(texts, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
 
-            if (module.hudElement != null || module.id == "crosshair" || module.id == "keystrokes") {
-                val settings = label("⚙", 16f, purpleLight, bold = true).apply {
-                    gravity = Gravity.CENTER
-                    setPadding(dp(6f), dp(4f), dp(6f), dp(4f))
-                    setOnClickListener { showSettings(module) }
-                }
-                row.addView(settings, LinearLayout.LayoutParams(dp(32f), dp(36f)))
+            // Every module gets the same visual details affordance. Modules without
+            // tunables still expose their ownership/implementation details instead of
+            // silently routing the user to another module's screen.
+            val settings = label("⚙", 16f, purpleLight, bold = true).apply {
+                gravity = Gravity.CENTER
+                setPadding(dp(6f), dp(4f), dp(6f), dp(4f))
+                contentDescription = "Module details"
+                setOnClickListener { showSettings(module) }
             }
+            row.addView(settings, LinearLayout.LayoutParams(dp(36f), dp(36f)))
 
             val toggle = Switch(uiContext).apply {
                 isChecked = RustCore.isModuleEnabled(module.id)
@@ -367,13 +374,35 @@ class RustClickGuiOverlay(
         list.addView(saveRow)
     }
 
+    private fun restoreModuleList() {
+        val body = content ?: return
+        body.removeAllViews()
+        val list = listContainer ?: return
+        (list.parent as? android.view.ViewGroup)?.removeView(list)
+        val scroll = ScrollView(uiContext).apply {
+            isFillViewport = true
+            scrollBarSize = 0
+            addView(list)
+        }
+        body.addView(scroll, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+        ))
+        activeModuleId = null
+        renderModules()
+    }
+
     private fun showSettings(module: RustCore.ModuleDef) {
+        activeModuleId = module.id
         if (module.id == "crosshair" || module.id == "keystrokes") {
             showOverlaySettings(module)
             return
         }
+        if (module.hudElement == null) {
+            showModuleDetails(module)
+            return
+        }
         val body = content ?: return
-        val element = module.hudElement ?: return
+        val element = module.hudElement
         val snapshot = RustCore.hudSnapshot().firstOrNull { it.id == element }
         val scale = ((snapshot?.scale ?: 1f) * 100).toInt()
         val style = snapshot?.style ?: "glass"
@@ -383,34 +412,17 @@ class RustClickGuiOverlay(
             orientation = LinearLayout.VERTICAL
             setPadding(0, dp(8f), 0, 0)
         }
-
-        val back = label(uiContext.getString(R.string.rust_gui_back_modules), 12f, purpleLight, bold = true).apply {
-            setOnClickListener {
-                body.removeAllViews()
-                val list = listContainer!!
-                (list.parent as? android.view.ViewGroup)?.removeView(list)
-                val scroll = ScrollView(uiContext).apply {
-                    isFillViewport = true
-                    addView(list)
-                }
-                body.addView(scroll, FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
-                ))
-                renderModules()
-            }
-        }
-        panel.addView(back)
-        val moduleName = RustClickGuiText.moduleName(uiContext, module.id, module.name)
-        val moduleDescription = RustClickGuiText.moduleDescription(uiContext, module.id, module.description)
-        panel.addView(label(moduleName, 18f, textPrimary, bold = true).apply {
-            setPadding(0, dp(12f), 0, 0)
+        panel.addView(label("‹  " + uiContext.getString(R.string.rust_gui_back_modules), 12f, purpleLight, bold = true).apply {
+            setOnClickListener { restoreModuleList() }
         })
-        panel.addView(label(moduleDescription, 11f, textSecondary))
+        panel.addView(label(RustClickGuiText.moduleName(uiContext, module.id, module.name), 18f, textPrimary, bold = true)
+            .apply { setPadding(0, dp(12f), 0, 0) })
+        panel.addView(label(RustClickGuiText.moduleDescription(uiContext, module.id, module.description), 11f, textSecondary))
+        panel.addView(label("HUD konumu yalnızca HUD Editörü ile değiştirilebilir.", 10f, textSecondary)
+            .apply { setPadding(0, dp(12f), 0, 0) })
 
-        panel.addView(label(uiContext.getString(R.string.rust_gui_hud_scale, scale),
-            10f, textSecondary, bold = true).apply {
-            setPadding(0, dp(18f), 0, 0)
-        })
+        panel.addView(label(uiContext.getString(R.string.rust_gui_hud_scale, scale), 10f, textSecondary, bold = true)
+            .apply { setPadding(0, dp(18f), 0, 0) })
         val seek = SeekBar(uiContext).apply {
             max = 140
             progress = (scale - 60).coerceIn(0, 140)
@@ -422,63 +434,61 @@ class RustClickGuiOverlay(
             override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
                 scaleLabel.text = uiContext.getString(R.string.rust_gui_hud_scale, value + 60)
             }
-
             override fun onStartTrackingTouch(bar: SeekBar?) {}
             override fun onStopTrackingTouch(bar: SeekBar?) {
                 val current = RustCore.hudSnapshot().firstOrNull { it.id == element }
-                RustCore.setHudElement(
-                    element, current?.x ?: 0, current?.y ?: 0,
-                    (bar?.progress ?: 40) + 60, current?.style ?: style
-                )
+                RustCore.setHudElement(element, current?.x ?: 0, current?.y ?: 0,
+                    (bar?.progress ?: 40) + 60, current?.style ?: style)
                 client.onHudConfigChanged()
             }
         })
-        panel.addView(seek, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, dp(44f)
-        ))
-
-        panel.addView(label(uiContext.getString(R.string.rust_gui_style), 10f, textSecondary, bold = true).apply {
-            setPadding(0, dp(12f), 0, dp(6f))
-        })
+        panel.addView(seek, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(44f)))
+        panel.addView(label(uiContext.getString(R.string.rust_gui_style), 10f, textSecondary, bold = true)
+            .apply { setPadding(0, dp(12f), 0, dp(6f)) })
         val styles = LinearLayout(uiContext).apply { orientation = LinearLayout.HORIZONTAL }
-        listOf(
-            "glass" to R.string.rust_gui_style_glass,
-            "outline" to R.string.rust_gui_style_outline,
-            "minimal" to R.string.rust_gui_style_minimal
-        ).forEach { (id, nameResource) ->
+        listOf("glass" to R.string.rust_gui_style_glass, "outline" to R.string.rust_gui_style_outline,
+            "minimal" to R.string.rust_gui_style_minimal).forEach { (id, nameResource) ->
             val selected = id == style
-            val chip = label(uiContext.getString(nameResource), 12f,
+            styles.addView(label(uiContext.getString(nameResource), 12f,
                 if (selected) purpleLight else textSecondary, bold = true).apply {
                 gravity = Gravity.CENTER
                 setPadding(dp(14f), dp(7f), dp(14f), dp(7f))
-                background = if (selected) rounded(selectedSurface, dp(20f), purple)
-                else rounded(secondary, dp(20f), border)
+                background = if (selected) rounded(selectedSurface, dp(20f), purple) else rounded(secondary, dp(20f), border)
                 setOnClickListener {
                     val current = RustCore.hudSnapshot().firstOrNull { it.id == element }
-                    RustCore.setHudElement(
-                        element, current?.x ?: 0, current?.y ?: 0,
-                        ((current?.scale ?: 1f) * 100).toInt(), id
-                    )
+                    RustCore.setHudElement(element, current?.x ?: 0, current?.y ?: 0,
+                        ((current?.scale ?: 1f) * 100).toInt(), id)
                     client.onHudConfigChanged()
                     showSettings(module)
                 }
-            }
-            styles.addView(chip, LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, dp(34f)
-            ).apply { marginEnd = dp(8f) })
+            }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(34f)).apply { marginEnd = dp(8f) })
         }
         panel.addView(styles)
+        body.addView(panel, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
+    }
 
-        if (element == "ping" || element == "coords") {
-            panel.addView(label(
-                uiContext.getString(R.string.rust_gui_live_data_note),
-                10f, textSecondary
-            ).apply { setPadding(0, dp(16f), 0, 0) })
+    private fun showModuleDetails(module: RustCore.ModuleDef) {
+        val body = content ?: return
+        body.removeAllViews()
+        val panel = LinearLayout(uiContext).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(8f), 0, 0)
         }
-
-        body.addView(panel, FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
-        ))
+        panel.addView(label("‹  " + uiContext.getString(R.string.rust_gui_back_modules), 12f, purpleLight, bold = true)
+            .apply { setOnClickListener { restoreModuleList() } })
+        panel.addView(label(RustClickGuiText.moduleName(uiContext, module.id, module.name), 18f, textPrimary, bold = true)
+            .apply { setPadding(0, dp(12f), 0, 0) })
+        panel.addView(label(RustClickGuiText.moduleDescription(uiContext, module.id, module.description), 11f, textSecondary))
+        panel.addView(label("Bu modül native oyun katmanı tarafından yönetilir. Konum ve görünüm ayarı bu modüle ait değildir.",
+            11f, textSecondary).apply { setPadding(0, dp(16f), 0, dp(12f)) })
+        panel.addView(actionButton(if (RustCore.isModuleEnabled(module.id)) "Etkin" else "Devre dışı") {
+            val enabled = !RustCore.isModuleEnabled(module.id)
+            RustCore.setModuleEnabled(module.id, enabled)
+            module.nativeMod?.let { overlayManager?.handleModToggle(it, enabled) }
+            renderModules()
+            showModuleDetails(module)
+        })
+        body.addView(panel, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
     }
 
     private fun showOverlaySettings(module: RustCore.ModuleDef) {
@@ -489,17 +499,7 @@ class RustClickGuiOverlay(
         }
         panel.addView(label(uiContext.getString(R.string.rust_gui_back_modules), 12f, purpleLight, bold = true).apply {
             setOnClickListener {
-                body.removeAllViews()
-                val list = listContainer ?: return@setOnClickListener
-                (list.parent as? android.view.ViewGroup)?.removeView(list)
-                val scroll = ScrollView(uiContext).apply {
-                    isFillViewport = true
-                    addView(list)
-                }
-                body.addView(scroll, FrameLayout.LayoutParams(
-                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
-                ))
-                renderModules()
+                restoreModuleList()
             }
         })
         panel.addView(label(

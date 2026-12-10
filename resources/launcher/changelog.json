@@ -1,19 +1,27 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.42",
-  "summary": "Renders the complete native module catalog directly in the in-game panel.",
+  "headline": "RUST CLIENT v1.8.43",
+  "summary": "Makes module details consistent and moves HUD positioning into a dedicated in-game editor.",
   "sections": [
     {
-      "title": "Complete catalog rendering",
+      "title": "Consistent module details",
       "items": [
         {
-          "text": "The panel now renders directly from the complete native module catalog instead of relying on a filtered GUI response."
+          "text": "Every module now has the same visual details action and stays bound to its own module identity, preventing settings from opening another module's screen."
         },
         {
-          "text": "The All tab displays all 20 modules, including the newly added Toggle HUD, Virtual Cursor, Gyroscope, Pojav Controls, More Buttons, Hotbar Slot, and Chick Pet entries."
+          "text": "Modules backed by the native game layer now show a dedicated details view with their current enabled state instead of an empty or misleading settings panel."
+        }
+      ]
+    },
+    {
+      "title": "HUD editor",
+      "items": [
+        {
+          "text": "HUD elements are no longer draggable during normal gameplay; their positions can only be changed from the in-game HUD Editor."
         },
         {
-          "text": "Existing category tabs, search, toggle states, and module behavior remain unchanged."
+          "text": "The HUD Editor includes a visible editor bar and keeps each HUD element's scale and style attached to its own module."
         }
       ]
     }
