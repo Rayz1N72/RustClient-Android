@@ -175,9 +175,7 @@ impl ClientCore {
 
     pub fn set_gui(&mut self, open: bool, category: Option<Category>, query: &str) -> String {
         self.gui.set_open(open);
-        if let Some(category) = category {
-            self.gui.set_category(Some(category));
-        }
+        self.gui.set_category(category);
         self.gui.set_query(query);
         let catalog = registry::module_catalog();
         let visible: Vec<&model::ModuleDef> = self.gui.filtered(&catalog);
@@ -338,6 +336,18 @@ mod tests {
         let json = core.set_gui(true, Some(Category::Hud), "cps");
         assert!(json.contains("\"cps\""));
         assert!(core.gui.open);
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn gui_all_category_returns_complete_catalog() {
+        let (mut core, dir) = core("gui_all");
+        let json = core.set_gui(true, None, "");
+        let modules: Vec<model::ModuleDef> = serde_json::from_str(&json).unwrap();
+        assert_eq!(modules.len(), registry::module_catalog().len());
+        assert_eq!(modules.len(), 20);
+        assert!(json.contains("\"toggle_hud\""));
+        assert!(json.contains("\"chick_pet\""));
         let _ = fs::remove_dir_all(dir);
     }
 }

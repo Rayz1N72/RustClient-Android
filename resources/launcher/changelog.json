@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.40",
-  "summary": "Makes the complete 20-module catalog visible immediately in the in-game panel.",
+  "headline": "RUST CLIENT v1.8.41",
+  "summary": "Fixes the native All filter so every catalog module appears in the in-game panel.",
   "sections": [
     {
-      "title": "Module panel visibility",
+      "title": "Native module filtering",
       "items": [
         {
-          "text": "The in-game module panel now opens on an All tab instead of showing only HUD modules."
+          "text": "The All tab now clears the native category filter instead of retaining the previous HUD category."
         },
         {
-          "text": "All 20 Rust Client modules are visible immediately, while the existing category tabs remain available for filtering."
+          "text": "The native GUI test now verifies that the All view returns all 20 catalog modules, including the newly added entries."
         },
         {
-          "text": "The fix preserves the existing module catalog, toggle states, search, and category filtering behavior."
+          "text": "Existing category tabs, search, toggle states, and module behavior remain unchanged."
         }
       ]
     }
