@@ -13,6 +13,13 @@ const NATIVE_AUTO_SPRINT: &str = "auto_sprint";
 const NATIVE_ZOOM: &str = "zoom";
 const NATIVE_SNAPLOOK: &str = "snaplook";
 const NATIVE_FPS_UNLOCKER: &str = "fps_unlocker";
+const NATIVE_TOGGLE_HUD: &str = "toggle_hud";
+const NATIVE_VIRTUAL_CURSOR: &str = "virtual_cursor";
+const NATIVE_GYRO: &str = "gyro";
+const NATIVE_POJAV_CONTROLS: &str = "pojav_controls";
+const NATIVE_MORE_BUTTONS: &str = "more_buttons";
+const NATIVE_HOTBAR_SLOT: &str = "hotbar_slot";
+const NATIVE_CHICK_PET: &str = "chick_pet";
 
 fn module(
     id: &str,
@@ -154,6 +161,69 @@ pub fn module_catalog() -> Vec<ModuleDef> {
             None,
             None,
         ),
+        module(
+            "toggle_hud",
+            "Toggle HUD",
+            "Shows or hides the in-game overlay controls.",
+            Category::Client,
+            false,
+            None,
+            Some(NATIVE_TOGGLE_HUD),
+        ),
+        module(
+            "virtual_cursor",
+            "Virtual Cursor",
+            "Adds a touch-friendly cursor overlay for pointer input.",
+            Category::Client,
+            false,
+            None,
+            Some(NATIVE_VIRTUAL_CURSOR),
+        ),
+        module(
+            "gyro",
+            "Gyroscope",
+            "Uses the device gyroscope for camera movement.",
+            Category::Movement,
+            false,
+            None,
+            Some(NATIVE_GYRO),
+        ),
+        module(
+            "pojav_controls",
+            "Pojav Controls",
+            "Enables the touch controls overlay for gameplay.",
+            Category::Client,
+            false,
+            None,
+            Some(NATIVE_POJAV_CONTROLS),
+        ),
+        module(
+            "more_buttons",
+            "More Buttons",
+            "Adds configurable touch buttons for supported keybinds.",
+            Category::Client,
+            false,
+            None,
+            Some(NATIVE_MORE_BUTTONS),
+        ),
+        module(
+            "hotbar_slot",
+            "Hotbar Slot",
+            "Adds a quick hotbar slot control to the overlay.",
+            Category::Client,
+            false,
+            None,
+            Some(NATIVE_HOTBAR_SLOT),
+        ),
+        module(
+            "chick_pet",
+            "Chick Pet",
+            "Shows the optional chick companion overlay.",
+            Category::Visuals,
+            false,
+            None,
+            Some(NATIVE_CHICK_PET),
+        ),
     ]
 }
 
@@ -215,5 +285,10 @@ mod tests {
         let json = catalog_json();
         let parsed: Vec<ModuleDef> = serde_json::from_str(&json).unwrap();
         assert_eq!(parsed.len(), module_catalog().len());
+    }
+
+    #[test]
+    fn catalog_contains_all_twenty_modules() {
+        assert_eq!(module_catalog().len(), 20);
     }
 }

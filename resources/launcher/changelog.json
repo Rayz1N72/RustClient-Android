@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.38",
-  "summary": "Adds configurable Crosshair and hardware-input Keystrokes overlays. Bedrock-world features remain unavailable without version-specific native hooks.",
+  "headline": "RUST CLIENT v1.8.39",
+  "summary": "Restores the complete 20-module catalog and connects the missing built-in overlay controls to the in-game panel.",
   "sections": [
     {
-      "title": "New in-game overlays",
+      "title": "Complete module catalog",
       "items": [
         {
-          "text": "Crosshair offers plus, diagonal cross, dot, and circle shapes with saved size, thickness, gap, color, and outline controls."
+          "text": "The in-game panel now exposes all 20 modules instead of stopping at the previous 13 entries."
         },
         {
-          "text": "Keystrokes displays physical WASD, space, and mouse-button input with adjustable key size and accent color."
+          "text": "Toggle HUD, Virtual Cursor, Gyroscope, Pojav Controls, More Buttons, Hotbar Slot, and Chick Pet are connected to their existing Android overlay implementations."
         },
         {
-          "text": "Entity, world-render, camera, lighting, and network features are not enabled as empty toggles; they require Bedrock-version-specific game hooks."
+          "text": "Rust catalog tests verify unique IDs, category coverage, JSON serialization, HUD support, and the expected 20-module count."
         }
       ]
     }

@@ -18,7 +18,14 @@ internal object RustClickGuiText {
         "camera_perspective" to R.string.rust_gui_module_camera_perspective_name,
         "quick_drop" to R.string.rust_gui_module_quick_drop_name,
         "fps_unlocker" to R.string.rust_gui_module_fps_unlocker_name,
-        "config_autosave" to R.string.rust_gui_module_config_autosave_name
+        "config_autosave" to R.string.rust_gui_module_config_autosave_name,
+        "toggle_hud" to R.string.rust_gui_module_toggle_hud_name,
+        "virtual_cursor" to R.string.rust_gui_module_virtual_cursor_name,
+        "gyro" to R.string.rust_gui_module_gyro_name,
+        "pojav_controls" to R.string.rust_gui_module_pojav_controls_name,
+        "more_buttons" to R.string.rust_gui_module_more_buttons_name,
+        "hotbar_slot" to R.string.rust_gui_module_hotbar_slot_name,
+        "chick_pet" to R.string.rust_gui_module_chick_pet_name
     )
 
     private val moduleDescriptionResources = mapOf(
@@ -34,7 +41,14 @@ internal object RustClickGuiText {
         "camera_perspective" to R.string.rust_gui_module_camera_perspective_description,
         "quick_drop" to R.string.rust_gui_module_quick_drop_description,
         "fps_unlocker" to R.string.rust_gui_module_fps_unlocker_description,
-        "config_autosave" to R.string.rust_gui_module_config_autosave_description
+        "config_autosave" to R.string.rust_gui_module_config_autosave_description,
+        "toggle_hud" to R.string.rust_gui_module_toggle_hud_description,
+        "virtual_cursor" to R.string.rust_gui_module_virtual_cursor_description,
+        "gyro" to R.string.rust_gui_module_gyro_description,
+        "pojav_controls" to R.string.rust_gui_module_pojav_controls_description,
+        "more_buttons" to R.string.rust_gui_module_more_buttons_description,
+        "hotbar_slot" to R.string.rust_gui_module_hotbar_slot_description,
+        "chick_pet" to R.string.rust_gui_module_chick_pet_description
     )
 
     fun moduleNameResource(moduleId: String): Int = moduleNameResources[moduleId] ?: 0
