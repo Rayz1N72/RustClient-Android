@@ -368,6 +368,10 @@ class RustClickGuiOverlay(
     }
 
     private fun showSettings(module: RustCore.ModuleDef) {
+        if (module.id == "armor_hud") {
+            showArmorSettings(module)
+            return
+        }
         if (module.id == "crosshair" || module.id == "keystrokes") {
             showOverlaySettings(module)
             return
@@ -571,9 +575,296 @@ class RustClickGuiOverlay(
         ))
     }
 
+
+    private fun restoreModuleList(body: FrameLayout) {
+        body.removeAllViews()
+        val list = listContainer ?: return
+        (list.parent as? android.view.ViewGroup)?.removeView(list)
+        val scroll = ScrollView(uiContext).apply {
+            isFillViewport = true
+            addView(list)
+        }
+        body.addView(scroll, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+        ))
+        renderModules()
+    }
+
+    private fun armorBoolean(key: String, fallback: Boolean): Boolean =
+        RustCore.moduleSetting("armor_hud", key, fallback) as? Boolean ?: fallback
+
+    private fun armorInt(key: String, fallback: Int): Int =
+        (RustCore.moduleSetting("armor_hud", key, fallback) as? Number)?.toInt() ?: fallback
+
+    private fun currentArmorSettings(): RustCore.ArmorSettings = RustCore.ArmorSettings(
+        layout = RustCore.moduleSetting("armor_hud", "layout", "vertical") as? String ?: "vertical",
+        showNames = armorBoolean("show_names", true),
+        showBar = armorBoolean("show_bar", true),
+        showPercent = armorBoolean("show_percent", true),
+        showPoints = armorBoolean("show_points", true),
+        showEmpty = armorBoolean("show_empty", true),
+        showBackground = armorBoolean("show_background", true),
+        showBorder = armorBoolean("show_border", true),
+        reverse = armorBoolean("reverse", false),
+        preview = armorBoolean("preview", true),
+        spacing = armorInt("spacing", 6),
+        iconSize = armorInt("icon_size", 22),
+        barHeight = armorInt("bar_height", 4),
+        textScale = armorInt("text_scale", 100),
+        opacity = armorInt("opacity", 85),
+        accent = armorInt("accent", ArmorHudPreview.DEFAULT_ACCENT),
+        low = armorInt("low", ArmorHudPreview.DEFAULT_LOW),
+        mid = armorInt("mid", ArmorHudPreview.DEFAULT_MID),
+        empty = armorInt("empty", ArmorHudPreview.DEFAULT_EMPTY)
+    )
+
+    private fun currentArmorState(): RustCore.ArmorState {
+        val settings = currentArmorSettings()
+        val state = RustCore.hudSnapshot().firstOrNull { it.id == "armor" }?.armor
+        return if (state != null && state.hasData) state else ArmorHudPreview.state(settings)
+    }
+
+    private fun showArmorSettings(module: RustCore.ModuleDef) {
+        val body = content ?: return
+        body.removeAllViews()
+        val settings = currentArmorSettings()
+
+        val panel = LinearLayout(uiContext).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(6f), 0, dp(8f))
+        }
+        panel.addView(label(uiContext.getString(R.string.rust_gui_back_modules), 12f, purpleLight, true)
+            .apply { setOnClickListener { restoreModuleList(body) } })
+        panel.addView(label(
+            RustClickGuiText.moduleName(uiContext, module.id, module.name), 18f, textPrimary, true
+        ).apply { setPadding(0, dp(12f), 0, 0) })
+        panel.addView(label(
+            RustClickGuiText.moduleDescription(uiContext, module.id, module.description), 11f, textSecondary
+        ))
+
+        panel.addView(label(
+            uiContext.getString(R.string.rust_gui_armor_preview_title), 10f, textSecondary, true
+        ).apply { setPadding(0, dp(14f), 0, dp(6f)) })
+        val previewFrame = FrameLayout(uiContext).apply {
+            background = rounded(Color.parseColor("#CC15141F"), dp(14f), Color.parseColor("#66302842"))
+            setPadding(dp(8f), dp(8f), dp(8f), dp(8f))
+        }
+        val previewView = ArmorHudView(uiContext)
+        previewView.isClickable = false
+        previewFrame.addView(previewView, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER
+        ))
+        panel.addView(previewFrame, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, dp(180f)
+        ).apply { bottomMargin = dp(4f) })
+        val refreshPreview = {
+            previewView.update(currentArmorState(), 1f, "glass")
+        }
+        refreshPreview()
+
+        panel.addView(label(uiContext.getString(R.string.rust_gui_armor_layout), 10f, textSecondary, true)
+            .apply { setPadding(0, dp(14f), 0, dp(6f)) })
+        val layouts = LinearLayout(uiContext).apply { orientation = LinearLayout.HORIZONTAL }
+        listOf(
+            "vertical" to R.string.rust_gui_armor_layout_vertical,
+            "horizontal" to R.string.rust_gui_armor_layout_horizontal,
+            "grid" to R.string.rust_gui_armor_layout_grid
+        ).forEach { (id, title) ->
+            val selected = id == settings.layout
+            layouts.addView(label(uiContext.getString(title), 11f,
+                if (selected) purpleLight else textSecondary, true).apply {
+                gravity = Gravity.CENTER
+                setPadding(dp(10f), dp(7f), dp(10f), dp(7f))
+                background = rounded(if (selected) selectedSurface else secondary, dp(18f),
+                    if (selected) purple else border)
+                setOnClickListener {
+                    saveSetting(module.id, "layout", id)
+                    refreshPreview()
+                    showArmorSettings(module)
+                }
+            }, LinearLayout.LayoutParams(0, dp(34f), 1f).apply { marginEnd = dp(5f) })
+        }
+        panel.addView(layouts)
+
+        addArmorSwitch(panel, module.id, "show_names", R.string.rust_gui_armor_show_names,
+            settings.showNames, refreshPreview)
+        addArmorSwitch(panel, module.id, "show_bar", R.string.rust_gui_armor_show_bar,
+            settings.showBar, refreshPreview)
+        addArmorSwitch(panel, module.id, "show_percent", R.string.rust_gui_armor_show_percent,
+            settings.showPercent, refreshPreview)
+        addArmorSwitch(panel, module.id, "show_points", R.string.rust_gui_armor_show_points,
+            settings.showPoints, refreshPreview)
+        addArmorSwitch(panel, module.id, "show_empty", R.string.rust_gui_armor_show_empty,
+            settings.showEmpty, refreshPreview)
+        addArmorSwitch(panel, module.id, "show_background", R.string.rust_gui_armor_show_background,
+            settings.showBackground, refreshPreview)
+        addArmorSwitch(panel, module.id, "show_border", R.string.rust_gui_armor_show_border,
+            settings.showBorder, refreshPreview)
+        addArmorSwitch(panel, module.id, "reverse", R.string.rust_gui_armor_reverse,
+            settings.reverse, refreshPreview)
+        addArmorSwitch(panel, module.id, "preview", R.string.rust_gui_armor_preview,
+            settings.preview, refreshPreview)
+
+        addSettingSlider(panel, module.id, "icon_size", R.string.rust_gui_armor_icon_size,
+            14, 48, 22, refreshPreview)
+        addSettingSlider(panel, module.id, "bar_height", R.string.rust_gui_armor_bar_height,
+            2, 10, 4, refreshPreview)
+        addSettingSlider(panel, module.id, "spacing", R.string.rust_gui_armor_spacing,
+            0, 24, 6, refreshPreview)
+        addSettingSlider(panel, module.id, "text_scale", R.string.rust_gui_armor_text_scale,
+            70, 150, 100, refreshPreview)
+        addSettingSlider(panel, module.id, "opacity", R.string.rust_gui_armor_opacity,
+            30, 100, 85, refreshPreview)
+
+        addArmorColorRow(panel, module.id, "accent", R.string.rust_gui_armor_color_accent,
+            ArmorHudPreview.DEFAULT_ACCENT, refreshPreview)
+        addArmorColorRow(panel, module.id, "low", R.string.rust_gui_armor_color_low,
+            ArmorHudPreview.DEFAULT_LOW, refreshPreview)
+        addArmorColorRow(panel, module.id, "mid", R.string.rust_gui_armor_color_mid,
+            ArmorHudPreview.DEFAULT_MID, refreshPreview)
+        addArmorColorRow(panel, module.id, "empty", R.string.rust_gui_armor_color_empty,
+            ArmorHudPreview.DEFAULT_EMPTY, refreshPreview)
+
+        val actions = LinearLayout(uiContext).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, dp(16f), 0, 0)
+        }
+        actions.addView(actionButton(uiContext.getString(R.string.rust_gui_armor_reset_position)) {
+            val snapshot = RustCore.hudSnapshot().firstOrNull { it.id == "armor" }
+            RustCore.setHudElement(
+                "armor", 32, 224,
+                ((snapshot?.scale ?: 1f) * 100).toInt(), snapshot?.style ?: "glass"
+            )
+            client.onHudConfigChanged()
+        }, LinearLayout.LayoutParams(0, dp(38f), 1f).apply { marginEnd = dp(8f) })
+        actions.addView(actionButton(uiContext.getString(R.string.rust_gui_armor_reset_settings)) {
+            resetArmorSettings()
+            showArmorSettings(module)
+        }, LinearLayout.LayoutParams(0, dp(38f), 1f))
+        panel.addView(actions)
+
+        panel.addView(label(uiContext.getString(R.string.rust_gui_armor_live_note), 10f, textSecondary)
+            .apply { setPadding(0, dp(14f), 0, 0) })
+
+        val scroll = ScrollView(uiContext).apply {
+            isFillViewport = true
+            addView(panel)
+        }
+        body.addView(scroll, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+        ))
+    }
+
+    private fun resetArmorSettings() {
+        val defaults = mapOf(
+            "layout" to "vertical",
+            "show_names" to true,
+            "show_bar" to true,
+            "show_percent" to true,
+            "show_points" to true,
+            "show_empty" to true,
+            "show_background" to true,
+            "show_border" to true,
+            "reverse" to false,
+            "preview" to true,
+            "icon_size" to 22,
+            "bar_height" to 4,
+            "spacing" to 6,
+            "text_scale" to 100,
+            "opacity" to 85,
+            "accent" to ArmorHudPreview.DEFAULT_ACCENT,
+            "low" to ArmorHudPreview.DEFAULT_LOW,
+            "mid" to ArmorHudPreview.DEFAULT_MID,
+            "empty" to ArmorHudPreview.DEFAULT_EMPTY
+        )
+        defaults.forEach { (key, value) -> RustCore.setModuleSetting("armor_hud", key, value) }
+        client.onModuleSettingChanged("armor_hud")
+    }
+
+    private fun addArmorSwitch(
+        panel: LinearLayout,
+        moduleId: String,
+        key: String,
+        title: Int,
+        fallback: Boolean,
+        refresh: () -> Unit
+    ) {
+        val current = RustCore.moduleSetting(moduleId, key, fallback) as? Boolean ?: fallback
+        val row = LinearLayout(uiContext).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(8f), 0, 0)
+        }
+        row.addView(label(uiContext.getString(title), 12f, textPrimary), LinearLayout.LayoutParams(
+            0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+        ))
+        row.addView(Switch(uiContext).apply {
+            isChecked = current
+            thumbTintList = android.content.res.ColorStateList(
+                arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                intArrayOf(purple, textSecondary)
+            )
+            trackTintList = android.content.res.ColorStateList(
+                arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                intArrayOf(Color.parseColor("#665C4C78"), secondary)
+            )
+            setOnCheckedChangeListener { _, checked ->
+                saveSetting(moduleId, key, checked)
+                refresh()
+            }
+        })
+        panel.addView(row)
+    }
+
+    private fun addArmorColorRow(
+        panel: LinearLayout,
+        moduleId: String,
+        key: String,
+        title: Int,
+        fallback: Int,
+        refresh: () -> Unit
+    ) {
+        val palette = intArrayOf(
+            0xFFFFFFFF.toInt(), 0xFFB6A2E3.toInt(), 0xFF8B5CF6.toInt(), 0xFF50E3C2.toInt(),
+            0xFF6EE7E0.toInt(), 0xFF7BC86C.toInt(), 0xFFFFD166.toInt(), 0xFFFFC857.toInt(),
+            0xFFFF9F43.toInt(), 0xFFFF6B6B.toInt(), 0xFFFF5A5A.toInt(), 0xFF8A6A9E.toInt(),
+            0xFFB5764A.toInt(), 0xFF3A3350.toInt()
+        )
+        val selected = (RustCore.moduleSetting(moduleId, key, fallback) as? Number)?.toInt() ?: fallback
+        panel.addView(label(uiContext.getString(title), 10f, textSecondary, true)
+            .apply { setPadding(0, dp(14f), 0, dp(6f)) })
+        val row = LinearLayout(uiContext).apply { orientation = LinearLayout.HORIZONTAL }
+        palette.forEach { color ->
+            row.addView(TextView(uiContext).apply {
+                text = if (selected == color) "✓" else ""
+                gravity = Gravity.CENTER
+                setTextColor(if (color == Color.WHITE || color == 0xFFFFD166.toInt() ||
+                    color == 0xFFFFC857.toInt()) Color.BLACK else Color.WHITE)
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(color)
+                    setStroke(
+                        dp(if (selected == color) 2.5f else 1f),
+                        if (selected == color) Color.WHITE else border
+                    )
+                }
+                setOnClickListener {
+                    saveSetting(moduleId, key, color)
+                    refresh()
+                    showArmorSettings(RustCore.modules().firstOrNull { it.id == moduleId }!!)
+                }
+            }, LinearLayout.LayoutParams(dp(30f), dp(30f)).apply { marginEnd = dp(7f) })
+        }
+        val scroll = HorizontalScrollView(uiContext).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(row)
+        }
+        panel.addView(scroll)
+    }
+
     private fun addSettingSlider(
         panel: LinearLayout, moduleId: String, key: String, title: Int,
-        minimum: Int, maximum: Int, fallback: Int
+        minimum: Int, maximum: Int, fallback: Int, onChanged: () -> Unit = {}
     ) {
         val current = (RustCore.moduleSetting(moduleId, key, fallback) as? Number)?.toInt()
             ?.coerceIn(minimum, maximum) ?: fallback
@@ -592,6 +883,7 @@ class RustClickGuiOverlay(
                 override fun onStartTrackingTouch(bar: SeekBar?) {}
                 override fun onStopTrackingTouch(bar: SeekBar?) {
                     saveSetting(moduleId, key, (bar?.progress ?: 0) + minimum)
+                    onChanged()
                 }
             })
         }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(40f)))

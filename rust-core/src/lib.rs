@@ -4,6 +4,7 @@
 //! configuration. Kotlin talks to it exclusively through `jni_bridge`; no
 //! client business logic is duplicated on the Android side.
 
+pub mod armor;
 pub mod clickgui;
 pub mod config;
 pub mod hud;
@@ -12,6 +13,7 @@ pub mod model;
 pub mod profiles;
 pub mod registry;
 
+use armor::ArmorSettings;
 use clickgui::ClickGuiState;
 use config::ConfigStore;
 use hud::{Coordinates, HudRuntime};
@@ -72,19 +74,23 @@ impl ClientCore {
         let Ok(value) = serde_json::from_str::<serde_json::Value>(raw_value) else {
             return false;
         };
-        let valid = match (id, key) {
-            ("crosshair", "size") => value.as_i64().is_some_and(|v| (8..=120).contains(&v)),
-            ("crosshair", "thickness") => value.as_i64().is_some_and(|v| (1..=12).contains(&v)),
-            ("crosshair", "gap") => value.as_i64().is_some_and(|v| (0..=30).contains(&v)),
-            ("crosshair", "color") | ("keystrokes", "color") => value
-                .as_i64()
-                .is_some_and(|v| (i32::MIN as i64..=u32::MAX as i64).contains(&v)),
-            ("crosshair", "shape") => value
-                .as_str()
-                .is_some_and(|v| matches!(v, "plus" | "cross" | "dot" | "circle")),
-            ("crosshair", "outline") | ("keystrokes", "mouse_buttons") => value.is_boolean(),
-            ("keystrokes", "size") => value.as_i64().is_some_and(|v| (18..=64).contains(&v)),
-            _ => false,
+        let valid = if id == armor::ARMOR_MODULE_ID {
+            ArmorSettings::validate_setting(key, &value)
+        } else {
+            match (id, key) {
+                ("crosshair", "size") => value.as_i64().is_some_and(|v| (8..=120).contains(&v)),
+                ("crosshair", "thickness") => value.as_i64().is_some_and(|v| (1..=12).contains(&v)),
+                ("crosshair", "gap") => value.as_i64().is_some_and(|v| (0..=30).contains(&v)),
+                ("crosshair", "color") | ("keystrokes", "color") => value
+                    .as_i64()
+                    .is_some_and(|v| (i32::MIN as i64..=u32::MAX as i64).contains(&v)),
+                ("crosshair", "shape") => value
+                    .as_str()
+                    .is_some_and(|v| matches!(v, "plus" | "cross" | "dot" | "circle")),
+                ("crosshair", "outline") | ("keystrokes", "mouse_buttons") => value.is_boolean(),
+                ("keystrokes", "size") => value.as_i64().is_some_and(|v| (18..=64).contains(&v)),
+                _ => false,
+            }
         };
         if !valid {
             return false;
@@ -168,9 +174,42 @@ impl ClientCore {
         self.hud.coords = None;
     }
 
+    /// Accepts live armor data from the Android game bridge.
+    pub fn set_armor_state(&mut self, json: &str) -> bool {
+        match armor::ArmorState::from_json(json) {
+            Ok(state) => {
+                self.hud.armor = state;
+                true
+            }
+            Err(_) => false,
+        }
+    }
+
+    pub fn clear_armor_state(&mut self) {
+        self.hud.armor.clear();
+    }
+
+    /// Builds the HUD snapshot, enriching the armor element with the structured
+    /// armor state and the user's armor HUD settings.
     pub fn hud_json(&self) -> String {
-        serde_json::to_string(&self.hud.snapshot(&self.store.config().hud))
-            .unwrap_or_else(|_| "[]".to_string())
+        let mut values = self.hud.snapshot(&self.store.config().hud);
+        let settings = ArmorSettings::from_module_state(
+            self.store.config().modules.get(armor::ARMOR_MODULE_ID),
+        );
+        let snapshot = self.hud.armor_snapshot(&settings);
+        if let Some(value) = values
+            .iter_mut()
+            .find(|value| value.id == armor::ARMOR_ELEMENT_ID)
+        {
+            value.available = snapshot.source != "none" && !snapshot.slots.is_empty();
+            value.value = if value.available {
+                format!("{} ARMOR  {}%", snapshot.points, snapshot.durability)
+            } else {
+                "No armor data".to_string()
+            };
+            value.armor = Some(snapshot);
+        }
+        serde_json::to_string(&values).unwrap_or_else(|_| "[]".to_string())
     }
 
     pub fn set_gui(&mut self, open: bool, category: Option<Category>, query: &str) -> String {
@@ -331,6 +370,42 @@ mod tests {
     }
 
     #[test]
+    fn armor_module_settings_are_validated() {
+        let (mut core, dir) = core("armor-settings");
+        assert!(core.set_module_setting("armor_hud", "icon_size", "30"));
+        assert!(core.set_module_setting("armor_hud", "layout", "\"grid\""));
+        assert!(!core.set_module_setting("armor_hud", "layout", "\"spiral\""));
+        assert!(!core.set_module_setting("armor_hud", "icon_size", "900"));
+        let saved = core.config_json();
+        assert!(saved.contains("\"icon_size\":30"));
+        assert!(saved.contains("\"layout\":\"grid\""));
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn armor_state_feeds_the_hud_snapshot() {
+        let (mut core, dir) = core("armor-live");
+        assert!(!core.set_armor_state("not json"));
+        let json = serde_json::json!({
+            "slots": [
+                {"slot": "helmet", "name": "Diamond Helmet", "durability": 300,
+                 "max_durability": 363, "protection": 3},
+                {"slot": "boots", "name": "Netherite Boots", "durability": 481,
+                 "max_durability": 481, "protection": 3}
+            ]
+        })
+        .to_string();
+        assert!(core.set_armor_state(&json));
+        let hud = core.hud_json();
+        assert!(hud.contains("\"source\":\"live\""));
+        assert!(hud.contains("Diamond Helmet"));
+        assert!(hud.contains("\"points\":6"));
+        core.clear_armor_state();
+        assert!(core.hud_json().contains("\"source\":\"preview\""));
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
     fn gui_search_returns_json() {
         let (mut core, dir) = core("gui");
         let json = core.set_gui(true, Some(Category::Hud), "cps");
@@ -345,7 +420,7 @@ mod tests {
         let json = core.set_gui(true, None, "");
         let modules: Vec<model::ModuleDef> = serde_json::from_str(&json).unwrap();
         assert_eq!(modules.len(), registry::module_catalog().len());
-        assert_eq!(modules.len(), 20);
+        assert_eq!(modules.len(), 21);
         assert!(json.contains("\"toggle_hud\""));
         assert!(json.contains("\"chick_pet\""));
         let _ = fs::remove_dir_all(dir);

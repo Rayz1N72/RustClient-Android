@@ -25,7 +25,8 @@ internal object RustClickGuiText {
         "pojav_controls" to R.string.rust_gui_module_pojav_controls_name,
         "more_buttons" to R.string.rust_gui_module_more_buttons_name,
         "hotbar_slot" to R.string.rust_gui_module_hotbar_slot_name,
-        "chick_pet" to R.string.rust_gui_module_chick_pet_name
+        "chick_pet" to R.string.rust_gui_module_chick_pet_name,
+        "armor_hud" to R.string.rust_gui_module_armor_hud_name
     )
 
     private val moduleDescriptionResources = mapOf(
@@ -48,7 +49,8 @@ internal object RustClickGuiText {
         "pojav_controls" to R.string.rust_gui_module_pojav_controls_description,
         "more_buttons" to R.string.rust_gui_module_more_buttons_description,
         "hotbar_slot" to R.string.rust_gui_module_hotbar_slot_description,
-        "chick_pet" to R.string.rust_gui_module_chick_pet_description
+        "chick_pet" to R.string.rust_gui_module_chick_pet_description,
+        "armor_hud" to R.string.rust_gui_module_armor_hud_description
     )
 
     fun moduleNameResource(moduleId: String): Int = moduleNameResources[moduleId] ?: 0

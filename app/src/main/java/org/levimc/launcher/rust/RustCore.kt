@@ -29,6 +29,52 @@ object RustCore {
         val nativeMod: String?
     )
 
+    data class ArmorSlotState(
+        val slot: String,
+        val label: String,
+        val name: String,
+        val present: Boolean,
+        val durability: Int,
+        val maxDurability: Int,
+        val percent: Int,
+        val protection: Int,
+        val tint: Int
+    )
+
+    data class ArmorSettings(
+        val layout: String,
+        val showNames: Boolean,
+        val showBar: Boolean,
+        val showPercent: Boolean,
+        val showPoints: Boolean,
+        val showEmpty: Boolean,
+        val showBackground: Boolean,
+        val showBorder: Boolean,
+        val reverse: Boolean,
+        val preview: Boolean,
+        val spacing: Int,
+        val iconSize: Int,
+        val barHeight: Int,
+        val textScale: Int,
+        val opacity: Int,
+        val accent: Int,
+        val low: Int,
+        val mid: Int,
+        val empty: Int
+    )
+
+    /** Structured armor HUD data produced by the Rust core. */
+    data class ArmorState(
+        val source: String,
+        val slots: List<ArmorSlotState>,
+        val points: Int,
+        val durability: Int,
+        val settings: ArmorSettings
+    ) {
+        val isPreview: Boolean get() = source == "preview"
+        val hasData: Boolean get() = source != "none" && slots.any { it.present }
+    }
+
     data class HudValue(
         val id: String,
         val label: String,
@@ -38,7 +84,8 @@ object RustCore {
         val x: Int,
         val y: Int,
         val scale: Float,
-        val style: String
+        val style: String,
+        val armor: ArmorState? = null
     )
 
     data class Profile(val name: String, val active: Boolean)
@@ -144,6 +191,22 @@ object RustCore {
         if (available) nativeSetCoordinates(x, y, z)
     }
 
+    /**
+     * Pushes live armor data into the Rust HUD runtime.
+     *
+     * `json` follows the documented schema:
+     * `{"slots":[{"slot":"helmet","name":"Netherite Helmet","durability":407,
+     * "max_durability":481,"protection":3}]}`
+     */
+    fun setArmorState(json: String): Boolean {
+        if (!available) return false
+        return nativeSetArmorState(json)
+    }
+
+    fun clearArmorState() {
+        if (available) nativeClearArmorState()
+    }
+
     fun clearCoordinates() {
         if (available) nativeClearCoordinates()
     }
@@ -163,7 +226,8 @@ object RustCore {
                     x = item.optInt("x"),
                     y = item.optInt("y"),
                     scale = item.optDouble("scale", 1.0).toFloat(),
-                    style = item.optString("style", "glass")
+                    style = item.optString("style", "glass"),
+                    armor = item.optJSONObject("armor")?.let(::parseArmorState)
                 )
             }
         }.getOrElse {
@@ -219,6 +283,53 @@ object RustCore {
         if (available) nativeSave()
     }
 
+    private fun parseArmorState(item: JSONObject): ArmorState {
+        val settingsJson = item.optJSONObject("settings") ?: JSONObject()
+        val settings = ArmorSettings(
+            layout = settingsJson.optString("layout", "vertical"),
+            showNames = settingsJson.optBoolean("show_names", true),
+            showBar = settingsJson.optBoolean("show_bar", true),
+            showPercent = settingsJson.optBoolean("show_percent", true),
+            showPoints = settingsJson.optBoolean("show_points", true),
+            showEmpty = settingsJson.optBoolean("show_empty", true),
+            showBackground = settingsJson.optBoolean("show_background", true),
+            showBorder = settingsJson.optBoolean("show_border", true),
+            reverse = settingsJson.optBoolean("reverse", false),
+            preview = settingsJson.optBoolean("preview", true),
+            spacing = settingsJson.optInt("spacing", 6),
+            iconSize = settingsJson.optInt("icon_size", 22),
+            barHeight = settingsJson.optInt("bar_height", 4),
+            textScale = settingsJson.optInt("text_scale", 100),
+            opacity = settingsJson.optInt("opacity", 85),
+            accent = settingsJson.optLong("accent", 0xFF8B5CF6L).toInt(),
+            low = settingsJson.optLong("low", 0xFFFF5A5AL).toInt(),
+            mid = settingsJson.optLong("mid", 0xFFFFC857L).toInt(),
+            empty = settingsJson.optLong("empty", 0xFF3A3350L).toInt()
+        )
+        val array = item.optJSONArray("slots") ?: JSONArray()
+        val slots = (0 until array.length()).mapNotNull { index ->
+            val slot = array.optJSONObject(index) ?: return@mapNotNull null
+            ArmorSlotState(
+                slot = slot.optString("slot", ""),
+                label = slot.optString("label", ""),
+                name = slot.optString("name", ""),
+                present = slot.optBoolean("present", false),
+                durability = slot.optInt("durability", 0),
+                maxDurability = slot.optInt("max_durability", 0),
+                percent = slot.optInt("percent", 0),
+                protection = slot.optInt("protection", 0),
+                tint = slot.optLong("tint", 0xFFFFFFFFL).toInt()
+            )
+        }
+        return ArmorState(
+            source = item.optString("source", "none"),
+            slots = slots,
+            points = item.optInt("points", 0),
+            durability = item.optInt("durability", 0),
+            settings = settings
+        )
+    }
+
     private external fun nativeInit(configPath: String): Boolean
     private external fun nativeModuleCatalog(): String
     private external fun nativeGetConfig(): String
@@ -236,6 +347,8 @@ object RustCore {
     private external fun nativePushPing(millis: Int)
     private external fun nativeSetCoordinates(x: Double, y: Double, z: Double)
     private external fun nativeClearCoordinates()
+    private external fun nativeSetArmorState(json: String): Boolean
+    private external fun nativeClearArmorState()
     private external fun nativeHudSnapshot(): String
     private external fun nativeSetGui(open: Boolean, category: String, query: String): String
     private external fun nativeSaveProfile(name: String): String

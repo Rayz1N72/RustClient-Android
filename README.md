@@ -29,6 +29,7 @@ Minecraft runs inside the launcher process, so the in-game layer is attached to 
 - **Round RUST CLIENT button** — draggable, position persisted in the Rust config, opens the ClickGUI.
 - **ClickGUI** — purple theme, categories, search, module toggles, HUD settings and profile management, all driven by the Rust module registry.
 - **HUD** — FPS and CPS modules plus ping/coordinates elements. FPS comes from the game's native frame counter and CPS from real touch input. Ping and coordinates only render when the game exposes a sample; otherwise they show `--` instead of fabricated values.
+- **Armor HUD** — vector armor icons with durability bars, percentages, item names and armor points; vertical, horizontal and grid layouts with full styling, draggable position and profile persistence. Armor data is fed through `nativeSetArmorState`, and a clearly labelled demo loadout keeps the module usable on builds without an armor hook.
 
 Existing inbuilt modules (auto sprint, zoom, snap look, camera perspective, quick drop, FPS unlocker) are toggled through the same overlay manager used by the rest of the launcher.
 

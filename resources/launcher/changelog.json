@@ -1,19 +1,42 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.42",
-  "summary": "Renders the complete native module catalog directly in the in-game panel.",
+  "headline": "RUST CLIENT v1.8.43",
+  "summary": "Adds the Armor HUD module to the in-game module panel, with a live armor renderer and a full armour settings screen.",
   "sections": [
     {
-      "title": "Complete catalog rendering",
+      "title": "Armor HUD",
       "items": [
         {
-          "text": "The panel now renders directly from the complete native module catalog instead of relying on a filtered GUI response."
+          "text": "New Armor HUD entry in the HUD category of the in-game module panel, with its own toggle and gear settings button."
         },
         {
-          "text": "The All tab displays all 20 modules, including the newly added Toggle HUD, Virtual Cursor, Gyroscope, Pojav Controls, More Buttons, Hotbar Slot, and Chick Pet entries."
+          "text": "Vector helmet, chestplate, leggings and boots icons with per-piece durability bars, durability percentages, item names and total armor points."
         },
         {
-          "text": "Existing category tabs, search, toggle states, and module behavior remain unchanged."
+          "text": "Three layouts (vertical, horizontal and grid), scale, spacing, icon size, bar thickness, text scale, panel opacity, borders and four configurable colours."
+        },
+        {
+          "text": "Draggable HUD position and per-element scale persisted in the Rust profile; reset position and reset settings actions in the panel."
+        },
+        {
+          "text": "Rust core accepts live armor data through the new nativeSetArmorState bridge and builds a structured armor snapshot for the renderer."
+        },
+        {
+          "text": "Demo loadout, clearly labelled DEMO on the HUD, keeps the module visible and configurable on Minecraft builds that expose no armor data; it can be switched off."
+        },
+        {
+          "text": "Turkish and English labels for every module and setting."
+        }
+      ]
+    },
+    {
+      "title": "Core and quality",
+      "items": [
+        {
+          "text": "Rust unit tests cover armor parsing, durability maths, preview/live source selection, settings clamping and validation, and the HUD snapshot."
+        },
+        {
+          "text": "Module catalog now exposes 21 modules."
         }
       ]
     }

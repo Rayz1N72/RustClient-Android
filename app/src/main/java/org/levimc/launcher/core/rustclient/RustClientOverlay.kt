@@ -44,7 +44,8 @@ class RustClientOverlay(
     private var buttonView: View? = null
     private var buttonParams: WindowManager.LayoutParams? = null
     private var gui: RustClickGuiOverlay? = null
-    private val hudViews = HashMap<String, TextView>()
+    private val hudViews = HashMap<String, View>()
+    private var armorView: ArmorHudView? = null
     private var hudRunning = false
     private var fpsReady = false
     private var reticleView: ReticleView? = null
@@ -77,6 +78,7 @@ class RustClientOverlay(
         buttonParams = null
         hudViews.values.forEach { safeRemove(it) }
         hudViews.clear()
+        armorView = null
         reticleView?.let { safeRemove(it) }
         keystrokesView?.let { safeRemove(it) }
         reticleView = null
@@ -189,6 +191,7 @@ class RustClientOverlay(
 
     fun onModuleSettingChanged(moduleId: String) {
         if (moduleId == "crosshair" || moduleId == "keystrokes") refreshModuleOverlays()
+        if (moduleId == "armor_hud") rebuildHud()
     }
 
     /** Tracks real hardware keys before they are forwarded to the game. */
@@ -302,8 +305,13 @@ class RustClientOverlay(
     private fun rebuildHud() {
         hudViews.values.forEach { safeRemove(it) }
         hudViews.clear()
+        armorView = null
         RustCore.hudSnapshot().forEach { value ->
             if (!value.enabled) return@forEach
+            if (value.id == "armor" && value.armor != null) {
+                addArmorHud(value)
+                return@forEach
+            }
             val text = TextView(activity).apply {
                 text = value.value
                 setTextColor(Color.parseColor("#F5F3FF"))
@@ -360,6 +368,57 @@ class RustClientOverlay(
         }
     }
 
+    private fun addArmorHud(value: RustCore.HudValue) {
+        val view = ArmorHudView(activity)
+        view.update(value.armor, value.scale, value.style)
+        val params = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            PixelFormat.TRANSLUCENT
+        ).apply {
+            gravity = Gravity.TOP or Gravity.START
+            x = value.x
+            y = value.y
+            token = activity.window.decorView.windowToken
+        }
+        var downX = 0f
+        var downY = 0f
+        var startX = 0
+        var startY = 0
+        view.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    downX = event.rawX
+                    downY = event.rawY
+                    startX = params.x
+                    startY = params.y
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    params.x = (startX + (event.rawX - downX).toInt()).coerceAtLeast(0)
+                    params.y = (startY + (event.rawY - downY).toInt()).coerceAtLeast(0)
+                    safeUpdate(view, params)
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    RustCore.setHudElement(
+                        "armor", params.x, params.y,
+                        (value.scale * 100).toInt(), value.style
+                    )
+                    true
+                }
+                else -> false
+            }
+        }
+        safeAdd(view, params)
+        hudViews[value.id] = view
+        armorView = view
+    }
+
     private fun startHudLoop() {
         if (hudRunning) return
         hudRunning = true
@@ -377,7 +436,10 @@ class RustClientOverlay(
         }
         RustCore.sampleCps(SystemClock.elapsedRealtime())
         RustCore.hudSnapshot().forEach { value ->
-            hudViews[value.id]?.text = value.value
+            when (val view = hudViews[value.id]) {
+                is TextView -> view.text = value.value
+                is ArmorHudView -> view.update(value.armor, value.scale, value.style)
+            }
         }
     }
 

@@ -99,6 +99,15 @@ pub fn module_catalog() -> Vec<ModuleDef> {
             None,
         ),
         module(
+            "armor_hud",
+            "Armor HUD",
+            "Shows equipped armor, durability bars, armor points and a configurable preview loadout.",
+            Category::Hud,
+            false,
+            Some(HudElement::Armor),
+            None,
+        ),
+        module(
             "auto_sprint",
             "Auto Sprint",
             "Sprints automatically while moving forward.",
@@ -288,7 +297,16 @@ mod tests {
     }
 
     #[test]
-    fn catalog_contains_all_twenty_modules() {
-        assert_eq!(module_catalog().len(), 20);
+    fn catalog_contains_all_twenty_one_modules() {
+        assert_eq!(module_catalog().len(), 21);
+    }
+
+    #[test]
+    fn armor_hud_is_a_hud_module() {
+        let module = find_module("armor_hud").expect("armor_hud must exist");
+        assert_eq!(module.category, Category::Hud);
+        assert_eq!(module.hud_element, Some(HudElement::Armor));
+        assert!(module.native_mod.is_none());
+        assert!(!module.default_enabled);
     }
 }

@@ -279,6 +279,24 @@ pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeProfiles(
 }
 
 #[no_mangle]
+pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeSetArmorState(
+    mut env: JNIEnv,
+    _class: JClass,
+    json: JString,
+) -> jboolean {
+    let json = read(&mut env, &json);
+    bool_value(with_core(|core| core.set_armor_state(&json)).unwrap_or(false))
+}
+
+#[no_mangle]
+pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeClearArmorState(
+    _env: JNIEnv,
+    _class: JClass,
+) {
+    with_core(|core| core.clear_armor_state());
+}
+
+#[no_mangle]
 pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeReset(
     _env: JNIEnv,
     _class: JClass,

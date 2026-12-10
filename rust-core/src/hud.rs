@@ -4,6 +4,7 @@
 //! Ping and coordinates are only reported when the caller supplies a sample;
 //! otherwise the element reports `available: false` instead of inventing data.
 
+use crate::armor::{ArmorSettings, ArmorSnapshot, ArmorState};
 use crate::model::{HudConfig, HudElement};
 use serde::Serialize;
 use std::collections::VecDeque;
@@ -159,6 +160,9 @@ pub struct HudValue {
     pub y: i32,
     pub scale: f32,
     pub style: &'static str,
+    /// Structured armor data, only present for the `armor` element.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub armor: Option<ArmorSnapshot>,
 }
 
 /// Snapshot handed to the Android HUD renderer.
@@ -168,9 +172,15 @@ pub struct HudRuntime {
     pub cps: CpsMeter,
     pub ping: PingMeter,
     pub coords: Option<Coordinates>,
+    pub armor: ArmorState,
 }
 
 impl HudRuntime {
+    /// Builds the armor snapshot with the user's module settings.
+    pub fn armor_snapshot(&self, settings: &ArmorSettings) -> ArmorSnapshot {
+        self.armor.snapshot(settings)
+    }
+
     pub fn snapshot(&self, config: &HudConfig) -> Vec<HudValue> {
         let mut values = Vec::with_capacity(HudElement::ALL.len());
         for element in HudElement::ALL {
@@ -186,6 +196,7 @@ impl HudRuntime {
                     Some(coords) => (coords.format(), true),
                     None => ("X --  Y --  Z --".to_string(), false),
                 },
+                HudElement::Armor => ("Armor".to_string(), false),
             };
             values.push(HudValue {
                 id: element.id(),
@@ -197,6 +208,7 @@ impl HudRuntime {
                 y: element_config.y,
                 scale: element_config.scale,
                 style: element_config.style.id(),
+                armor: None,
             });
         }
         values
