@@ -1,19 +1,16 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.33",
-  "summary": "The Turkish CPS label is corrected, More Buttons is removed, and gyroscope input pauses outside active gameplay.",
+  "headline": "RUST CLIENT v1.8.34",
+  "summary": "The mod menu now shows two modules per row, with a purple active switch and the existing panel background preserved.",
   "sections": [
     {
-      "title": "Gameplay fixes",
+      "title": "Mod menu updates",
       "items": [
         {
-          "text": "Corrected the Turkish click display label from TPS to CPS."
+          "text": "Module tiles now use a compact two-column layout, with the toggle on the left."
         },
         {
-          "text": "Removed More Buttons from the inbuilt modules and disabled saved configurations after upgrading."
-        },
-        {
-          "text": "Gyroscope sensor input now pauses in chat, inventory, settings, and other non-gameplay screens, then resumes during gameplay."
+          "text": "The active module switch is purple; existing panel and tile backgrounds remain unchanged."
         }
       ]
     }

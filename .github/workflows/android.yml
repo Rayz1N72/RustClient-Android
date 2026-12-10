@@ -268,6 +268,20 @@ jobs:
           "$BUILD_TOOLS/apksigner" verify --verbose "$SIGNED"
           rm -f "$KEYSTORE"
 
+      - name: Verify established release certificate
+        if: env.HAS_GOOGLE_SERVICES == 'true' && startsWith(github.ref, 'refs/tags/')
+        run: |
+          set -euo pipefail
+          expected='9927e13d970a33847e06895a781d4edb63b80195a71e0d07750a2c7105660526'
+          signed='app/build/outputs/apk/release/signed-release.apk'
+          actual=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$signed" \
+            | awk -F': ' '/Signer #1 certificate SHA-256 digest:/ { print tolower($2) }')
+          if [ "$actual" != "$expected" ]; then
+            echo '::error::APK signer does not match the established release certificate.'
+            exit 1
+          fi
+          echo 'Release certificate matches the established signer.'
+
       - name: Prepare APK with tag
         if: env.HAS_GOOGLE_SERVICES == 'true' && startsWith(github.ref, 'refs/tags/')
         run: |

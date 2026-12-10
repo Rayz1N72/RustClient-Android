@@ -2,78 +2,54 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="72dp"
-    android:layout_marginStart="8dp"
-    android:layout_marginTop="5dp"
-    android:layout_marginEnd="8dp"
-    android:layout_marginBottom="5dp"
+    android:minHeight="56dp"
+    android:layout_marginStart="4dp"
+    android:layout_marginTop="4dp"
+    android:layout_marginEnd="4dp"
+    android:layout_marginBottom="4dp"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:paddingStart="14dp"
-    android:paddingEnd="10dp"
-    android:paddingTop="9dp"
-    android:paddingBottom="9dp"
+    android:paddingStart="7dp"
+    android:paddingEnd="4dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp"
     android:clickable="true"
     android:focusable="true">
 
-    <ImageView
-        android:id="@+id/mod_card_icon"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
-        android:layout_marginEnd="12dp"
-        android:scaleType="fitCenter"
-        android:importantForAccessibility="no" />
+    <org.levimc.launcher.core.mods.inbuilt.overlay.ModMenuToggle
+        android:id="@+id/mod_card_toggle"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginEnd="2dp"
+        android:saveEnabled="false" />
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/mod_card_name"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center_vertical">
-
-        <TextView
-            android:id="@+id/mod_card_name"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textSize="14sp"
-            android:fontFamily="sans-serif-medium"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:ellipsize="end" />
-
-        <TextView
-            android:id="@+id/mod_card_description"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:textSize="11sp"
-            android:lineSpacingExtra="1dp"
-            android:includeFontPadding="false"
-            android:maxLines="2"
-            android:ellipsize="end" />
-    </LinearLayout>
+        android:paddingEnd="2dp"
+        android:textSize="13sp"
+        android:fontFamily="sans-serif-medium"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:ellipsize="end" />
 
     <ImageButton
         android:id="@+id/mod_card_favorite"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
-        android:padding="10dp"
+        android:layout_width="34dp"
+        android:layout_height="40dp"
+        android:padding="7dp"
         android:src="@drawable/ic_modmenu_star"
         android:contentDescription="@string/mod_menu_favorite"
         android:importantForAccessibility="yes" />
 
     <ImageButton
         android:id="@+id/mod_card_config"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
-        android:padding="10dp"
-        android:src="@drawable/ic_modmenu_settings"
+        android:layout_width="34dp"
+        android:layout_height="40dp"
+        android:padding="7dp"
+        android:src="@drawable/ic_modmenu_chevron"
         android:contentDescription="@string/settings"
         android:importantForAccessibility="yes" />
-
-    <org.levimc.launcher.core.mods.inbuilt.overlay.ModMenuToggle
-        android:id="@+id/mod_card_toggle"
-        android:layout_width="46dp"
-        android:layout_height="44dp"
-        android:saveEnabled="false" />
 </LinearLayout>

@@ -503,7 +503,7 @@ public class ModMenuOverlay {
         
         adapter = new ModMenuAdapter();
         adapter.setCompactMode(compactMode);
-        modsLayoutManager = new GridLayoutManager(activity, 1);
+        modsLayoutManager = new GridLayoutManager(activity, 2);
         modsLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
@@ -974,7 +974,7 @@ public class ModMenuOverlay {
         saveVisibleScrollPosition();
         compactMode = compact;
         if (modsLayoutManager != null) {
-            modsLayoutManager.setSpanCount(1);
+            modsLayoutManager.setSpanCount(2);
         }
         if (adapter != null) {
             adapter.setCompactMode(compact);
@@ -1560,7 +1560,7 @@ public class ModMenuOverlay {
             setNavigationMode(navSettings, compactNavSettings, R.string.mm_customize, compactMode);
         }
         if (modsLayoutManager != null) {
-            if (modsLayoutManager.getSpanCount() != 1) modsLayoutManager.setSpanCount(1);
+            if (modsLayoutManager.getSpanCount() != 2) modsLayoutManager.setSpanCount(2);
         }
     }
 

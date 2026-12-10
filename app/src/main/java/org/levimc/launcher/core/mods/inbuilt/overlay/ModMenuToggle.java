@@ -10,6 +10,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.CompoundButton;
 
 public final class ModMenuToggle extends CompoundButton {
+    private static final int MODULE_TOGGLE_PURPLE = 0xFF8B5CF6;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF track = new RectF();
     private ModMenuTheme palette;
@@ -63,12 +64,12 @@ public final class ModMenuToggle extends CompoundButton {
         track.set(left, top, left + width, top + height);
         paint.setStyle(Paint.Style.FILL);
         int off = offTrack;
-        paint.setColor(ModMenuTheme.mix(off, palette.primary, position));
+        paint.setColor(ModMenuTheme.mix(off, MODULE_TOGGLE_PURPLE, position));
         paint.setAlpha(isEnabled() ? 255 : 130);
         canvas.drawRoundRect(track, height / 2, height / 2, paint);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(Math.max(1, getResources().getDisplayMetrics().density));
-        paint.setColor(ModMenuTheme.mix(palette.outline, palette.primary, position));
+        paint.setColor(ModMenuTheme.mix(palette.outline, MODULE_TOGGLE_PURPLE, position));
         canvas.drawRoundRect(track, height / 2, height / 2, paint);
         float travel = width - height;
         if (getLayoutDirection() == LAYOUT_DIRECTION_RTL) travel *= -1;
@@ -77,7 +78,7 @@ public final class ModMenuToggle extends CompoundButton {
         float thumbY = top + height / 2;
         if (position > 0f) {
             paint.setStyle(Paint.Style.FILL);
-            paint.setColor(palette.accent);
+            paint.setColor(MODULE_TOGGLE_PURPLE);
             paint.setAlpha(Math.round(46 * position * (isEnabled() ? 1f : 0.5f)));
             canvas.drawCircle(thumbX, thumbY, dp(10.5f), paint);
         }
@@ -88,7 +89,7 @@ public final class ModMenuToggle extends CompoundButton {
         if (isFocused()) {
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(dp(1));
-            paint.setColor(palette.accent);
+            paint.setColor(MODULE_TOGGLE_PURPLE);
             track.inset(-dp(2), -dp(2));
             canvas.drawRoundRect(track, dp(12), dp(12), paint);
         }

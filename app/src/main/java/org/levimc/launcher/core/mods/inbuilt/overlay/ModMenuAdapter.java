@@ -184,18 +184,23 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         }
         ModViewHolder row = (ModViewHolder) holder;
         UnifiedMod mod = item.mod;
-        row.name.setTextSize(14 * ModMenuTheme.textRatio(row.name.getContext()));
-        row.description.setTextSize(11 * ModMenuTheme.textRatio(row.description.getContext()));
+        row.name.setTextSize(13 * ModMenuTheme.textRatio(row.name.getContext()));
         row.name.setText(mod.getName());
         row.name.setTextColor(theme.text);
         String description = mod.getDescription();
-        row.description.setText(description == null ? "" : description);
-        row.description.setTextColor(theme.secondary);
-        row.description.setVisibility(description == null || description.isEmpty() ? View.GONE : View.VISIBLE);
-        row.icon.setImageResource(mod.getSource() == UnifiedMod.Source.INBUILT ? ModIconHelper.getModIcon(mod.getId()) : R.drawable.ic_modmenu_layers);
-        row.icon.setImageTintList(null);
-        row.icon.clearColorFilter();
-        row.icon.setPadding(dp(row.icon, 7), dp(row.icon, 7), dp(row.icon, 7), dp(row.icon, 7));
+        if (row.description != null) {
+            row.description.setTextSize(11 * ModMenuTheme.textRatio(row.description.getContext()));
+            row.description.setText(description == null ? "" : description);
+            row.description.setTextColor(theme.secondary);
+            row.description.setVisibility(description == null || description.isEmpty() ? View.GONE : View.VISIBLE);
+        }
+        if (row.icon != null) {
+            row.icon.setImageResource(mod.getSource() == UnifiedMod.Source.INBUILT ? ModIconHelper.getModIcon(mod.getId()) : R.drawable.ic_modmenu_layers);
+            row.icon.setImageTintList(null);
+            row.icon.clearColorFilter();
+            row.icon.setPadding(dp(row.icon, 7), dp(row.icon, 7), dp(row.icon, 7), dp(row.icon, 7));
+        }
+        row.configBtn.setImageResource(R.drawable.ic_modmenu_chevron);
         row.configBtn.setImageTintList(ColorStateList.valueOf(theme.secondary));
         row.configBtn.setBackground(theme.touch(android.graphics.Color.TRANSPARENT, 5, false));
         row.favoriteBtn.setBackground(theme.touch(android.graphics.Color.TRANSPARENT, 5, false));
@@ -227,7 +232,7 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     mod.hasConfig() ? () -> { if (listener != null) listener.onConfig(mod); } : null);
             return true;
         });
-        row.icon.setOnClickListener(v -> row.toggle.setChecked(!row.toggle.isChecked()));
+        if (row.icon != null) row.icon.setOnClickListener(v -> row.toggle.setChecked(!row.toggle.isChecked()));
         row.favoriteBtn.setOnClickListener(v -> {
             boolean favorite = !favoriteStates.getOrDefault(mod.getStableKey(), false);
             favoriteStates.put(mod.getStableKey(), favorite);
@@ -260,13 +265,14 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (android.os.Build.VERSION.SDK_INT >= 30) holder.toggle.setStateDescription(holder.itemView.getContext().getString(enabled ? R.string.mod_status_enabled : R.string.mod_status_disabled));
         holder.itemView.setAlpha(1f);
         holder.name.setTextColor(theme.text);
-        holder.icon.setBackground(theme.shape(enabled ? theme.accentCard()
-                : ModMenuTheme.mix(theme.raised, theme.text, 0.045f), 12, false));
-        // Keep the original colourful module artwork: tinting it flattened every icon
-        // into a single grey silhouette and made the list look like it lost its images.
-        holder.icon.setImageTintList(null);
-        holder.icon.clearColorFilter();
-        holder.icon.setAlpha(enabled ? 1f : 0.82f);
+        if (holder.icon != null) {
+            holder.icon.setBackground(theme.shape(enabled ? theme.accentCard()
+                    : ModMenuTheme.mix(theme.raised, theme.text, 0.045f), 12, false));
+            // Keep the original colourful module artwork if a future layout displays it.
+            holder.icon.setImageTintList(null);
+            holder.icon.clearColorFilter();
+            holder.icon.setAlpha(enabled ? 1f : 0.82f);
+        }
         holder.itemView.setBackground(theme.moduleCard(enabled,
                 Math.max(14, new ModMenuPreferences(holder.itemView.getContext()).elementRadius())));
         holder.itemView.setStateListAnimator(null);
