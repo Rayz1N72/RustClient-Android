@@ -293,3 +293,21 @@ pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeSave(
 ) -> jboolean {
     bool_value(with_core(|core| core.save()).unwrap_or(false))
 }
+
+#[no_mangle]
+pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeArmorInstall(
+    mut env: JNIEnv,
+    _class: JClass,
+) -> jstring {
+    let status = crate::armor::install();
+    output(&mut env, status)
+}
+
+#[no_mangle]
+pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeArmorSnapshot(
+    mut env: JNIEnv,
+    _class: JClass,
+) -> jstring {
+    let json = crate::armor::snapshot_json();
+    output(&mut env, &json)
+}

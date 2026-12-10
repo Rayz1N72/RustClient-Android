@@ -4,6 +4,7 @@
 //! configuration. Kotlin talks to it exclusively through `jni_bridge`; no
 //! client business logic is duplicated on the Android side.
 
+pub mod armor;
 pub mod clickgui;
 pub mod config;
 pub mod hud;
@@ -84,6 +85,7 @@ impl ClientCore {
                 .is_some_and(|v| matches!(v, "plus" | "cross" | "dot" | "circle")),
             ("crosshair", "outline") | ("keystrokes", "mouse_buttons") => value.is_boolean(),
             ("keystrokes", "size") => value.as_i64().is_some_and(|v| (18..=64).contains(&v)),
+            ("armor_hud", _) => crate::armor::valid_setting(key, &value),
             _ => false,
         };
         if !valid {
@@ -284,6 +286,22 @@ mod tests {
     }
 
     #[test]
+    fn armor_hud_settings_are_validated_and_persisted() {
+        let (mut core, dir) = core("armor-settings");
+        assert!(core.set_module_setting("armor_hud", "layout", "\"horizontal\""));
+        assert!(core.set_module_setting("armor_hud", "durability_mode", "\"percent\""));
+        assert!(core.set_module_setting("armor_hud", "warning_threshold", "25"));
+        assert!(core.set_module_setting("armor_hud", "scale", "150"));
+        assert!(core.set_module_setting("armor_hud", "x", "240"));
+        assert!(!core.set_module_setting("armor_hud", "layout", "\"diagonal\""));
+        assert!(!core.set_module_setting("armor_hud", "scale", "500"));
+        assert!(!core.set_module_setting("armor_hud", "unknown", "1"));
+        let saved = core.config_json();
+        assert!(saved.contains("\"durability_mode\":\"percent\""));
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
     fn hud_element_changes_are_persisted_and_sanitized() {
         let (mut core, dir) = core("hud");
         assert!(core.set_hud_element("fps", 200, 300, 1.4, "outline"));
@@ -345,7 +363,7 @@ mod tests {
         let json = core.set_gui(true, None, "");
         let modules: Vec<model::ModuleDef> = serde_json::from_str(&json).unwrap();
         assert_eq!(modules.len(), registry::module_catalog().len());
-        assert_eq!(modules.len(), 20);
+        assert_eq!(modules.len(), 21);
         assert!(json.contains("\"toggle_hud\""));
         assert!(json.contains("\"chick_pet\""));
         let _ = fs::remove_dir_all(dir);

@@ -81,6 +81,15 @@ pub fn module_catalog() -> Vec<ModuleDef> {
             None,
         ),
         module(
+            "armor_hud",
+            "Armor HUD",
+            "Shows equipped armor with live durability from the game.",
+            Category::Hud,
+            false,
+            None,
+            None,
+        ),
+        module(
             "ping",
             "Ping",
             "Shows server latency when a sample source is available.",
@@ -273,7 +282,7 @@ mod tests {
         {
             assert!(
                 module.hud_element.is_some()
-                    || matches!(module.id.as_str(), "crosshair" | "keystrokes"),
+                    || matches!(module.id.as_str(), "crosshair" | "keystrokes" | "armor_hud"),
                 "{} has no HUD or overlay implementation",
                 module.id
             );
@@ -288,7 +297,7 @@ mod tests {
     }
 
     #[test]
-    fn catalog_contains_all_twenty_modules() {
-        assert_eq!(module_catalog().len(), 20);
+    fn catalog_contains_all_twenty_one_modules() {
+        assert_eq!(module_catalog().len(), 21);
     }
 }
