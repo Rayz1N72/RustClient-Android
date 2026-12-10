@@ -118,12 +118,17 @@ static STATE: Mutex<ArmorState> = Mutex::new(ArmorState {
 });
 
 fn state() -> std::sync::MutexGuard<'static, ArmorState> {
-    STATE.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+    STATE
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
 fn now_ms() -> u64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
-    START.get_or_init(std::time::Instant::now).elapsed().as_millis() as u64
+    START
+        .get_or_init(std::time::Instant::now)
+        .elapsed()
+        .as_millis() as u64
 }
 
 fn snapshot_from(state: &ArmorState, now_ms: u64) -> ArmorSnapshot {
@@ -155,9 +160,8 @@ pub fn snapshot() -> ArmorSnapshot {
 }
 
 pub fn snapshot_json() -> String {
-    serde_json::to_string(&snapshot()).unwrap_or_else(|_| {
-        "{\"status\":\"unavailable\",\"sequence\":0,\"slots\":[]}".to_string()
-    })
+    serde_json::to_string(&snapshot())
+        .unwrap_or_else(|_| "{\"status\":\"unavailable\",\"sequence\":0,\"slots\":[]}".to_string())
 }
 
 /// Records one game-thread read; called only by the native hook.
@@ -190,7 +194,9 @@ pub fn valid_setting(key: &str, value: &serde_json::Value) -> bool {
         "icon_size" => int_in(16..=48),
         "show_icons" | "show_names" | "hide_empty" => value.is_boolean(),
         "show_armor_points" | "warning_blink" | "text_shadow" => value.is_boolean(),
-        "name_mode" => value.as_str().is_some_and(|v| matches!(v, "full" | "short")),
+        "name_mode" => value
+            .as_str()
+            .is_some_and(|v| matches!(v, "full" | "short")),
         "durability_mode" => value
             .as_str()
             .is_some_and(|v| matches!(v, "bar" | "number" | "percent" | "both" | "none")),
@@ -405,7 +411,10 @@ mod native {
             if preloader.is_null() {
                 return "unavailable";
             }
-            let hook_symbol = sym(preloader, b"_ZN2pl6memory4hookEPvS1_PS1_NS0_12HookPriorityE\0");
+            let hook_symbol = sym(
+                preloader,
+                b"_ZN2pl6memory4hookEPvS1_PS1_NS0_12HookPriorityE\0",
+            );
             if hook_symbol.is_null() {
                 set_status(ArmorStatus::Unsupported);
                 return "unsupported";
