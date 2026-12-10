@@ -103,7 +103,7 @@ public final class InbuiltModuleProvider {
 
     private static UnifiedMod createRustBacked(Context stringsContext, InbuiltOverlayManager overlayManager,
                                                String id, int nameRes, int descRes, String groupName) {
-        boolean active = RustCore.isAvailable() && RustCore.isModuleEnabled(id);
+        boolean active = RustCore.INSTANCE.isAvailable() && RustCore.INSTANCE.isModuleEnabled(id);
         return new UnifiedMod(
                 id,
                 stringsContext.getString(nameRes),
@@ -116,7 +116,7 @@ public final class InbuiltModuleProvider {
                 GROUP_ID,
                 groupName,
                 (mod, enabled) -> {
-                    if (RustCore.isAvailable()) RustCore.setModuleEnabled(id, enabled);
+                    if (RustCore.INSTANCE.isAvailable()) RustCore.INSTANCE.setModuleEnabled(id, enabled);
                     if (overlayManager != null) overlayManager.handleModToggle(id, enabled);
                 },
                 (mod, config, value) -> { },
