@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "2026-12-11-armor-hud",
+      "title": "Armor HUD arrives",
+      "summary": "The in-game panel now has a fully configurable Armor HUD with live durability, warning colors and draggable placement.",
+      "publishedAt": "2026-12-11T12:00:00Z",
+      "category": "Update",
+      "important": false,
+      "notify": false
+    },
+    {
       "id": "2026-09-28-levilauncher-mods-curseforge",
       "title": "Help bring LeviLauncher mods to CurseForge",
       "summary": "CurseForge is considering support for LeviLauncher Mods. Vote for the proposal and help bring LeviLauncher mods to CurseForge.",

@@ -177,7 +177,8 @@ fn set_status(status: ArmorStatus) {
 
 /// Validates one `armor_hud` module setting coming from the ClickGUI.
 pub fn valid_setting(key: &str, value: &serde_json::Value) -> bool {
-    let int_in = |range: std::ops::RangeInclusive<i64>| value.as_i64().is_some_and(|v| range.contains(&v));
+    let int_in =
+        |range: std::ops::RangeInclusive<i64>| value.as_i64().is_some_and(|v| range.contains(&v));
     match key {
         "layout" => value
             .as_str()
@@ -187,8 +188,8 @@ pub fn valid_setting(key: &str, value: &serde_json::Value) -> bool {
             .is_some_and(|v| matches!(v, "helmet_first" | "boots_first")),
         "scale" => int_in(60..=200),
         "icon_size" => int_in(16..=48),
-        "show_icons" | "show_names" | "hide_empty" | "show_armor_points" | "warning_blink"
-        | "text_shadow" => value.is_boolean(),
+        "show_icons" | "show_names" | "hide_empty" => value.is_boolean(),
+        "show_armor_points" | "warning_blink" | "text_shadow" => value.is_boolean(),
         "name_mode" => value.as_str().is_some_and(|v| matches!(v, "full" | "short")),
         "durability_mode" => value
             .as_str()
@@ -232,8 +233,7 @@ mod native {
     type IsNullFn = unsafe extern "C" fn(*const c_void) -> bool;
     type ShortFn = unsafe extern "C" fn(*const c_void) -> i16;
     type IntFn = unsafe extern "C" fn(*const c_void) -> c_int;
-    type HookFn =
-        unsafe extern "C" fn(*mut c_void, *mut c_void, *mut *mut c_void, c_int) -> c_int;
+    type HookFn = unsafe extern "C" fn(*mut c_void, *mut c_void, *mut *mut c_void, c_int) -> c_int;
 
     static INSTALL_LOCK: Mutex<()> = Mutex::new(());
     static INSTALLED: AtomicBool = AtomicBool::new(false);
@@ -405,10 +405,7 @@ mod native {
             if preloader.is_null() {
                 return "unavailable";
             }
-            let hook_symbol = sym(
-                preloader,
-                b"_ZN2pl6memory4hookEPvS1_PS1_NS0_12HookPriorityE\0",
-            );
+            let hook_symbol = sym(preloader, b"_ZN2pl6memory4hookEPvS1_PS1_NS0_12HookPriorityE\0");
             if hook_symbol.is_null() {
                 set_status(ArmorStatus::Unsupported);
                 return "unsupported";
@@ -440,9 +437,9 @@ mod native {
                     continue;
                 }
                 let detour: *mut c_void = if world {
-                    hook_tick_world as *mut c_void
+                    hook_tick_world as TickWorldFn as *mut c_void
                 } else {
-                    hook_tick as *mut c_void
+                    hook_tick as TickFn as *mut c_void
                 };
                 let mut original: *mut c_void = std::ptr::null_mut();
                 if hook(target, detour, &mut original, HOOK_PRIORITY_NORMAL) != 0

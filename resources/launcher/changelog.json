@@ -1,19 +1,22 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.42",
-  "summary": "Renders the complete native module catalog directly in the in-game panel.",
+  "headline": "RUST CLIENT v1.8.43",
+  "summary": "New Armor HUD module: equipped armor with live durability, fully configurable in the in-game panel.",
   "sections": [
     {
-      "title": "Complete catalog rendering",
+      "title": "Armor HUD",
       "items": [
         {
-          "text": "The panel now renders directly from the complete native module catalog instead of relying on a filtered GUI response."
+          "text": "Added the Armor HUD module to the HUD category of the in-game RUST CLIENT panel. It shows the four equipped armor pieces with vector icons, item names and real durability read live from the game process."
         },
         {
-          "text": "The All tab displays all 20 modules, including the newly added Toggle HUD, Virtual Cursor, Gyroscope, Pojav Controls, More Buttons, Hotbar Slot, and Chick Pet entries."
+          "text": "Every part is configurable: vertical or horizontal layout, helmet-first or boots-first order, scale, icon size, background style, text color, durability display (bar, number, percent, both or hidden), bar thickness, name mode, low-durability warning threshold, warning color, blink, empty-slot hiding, total armor points, text shadow and opacity."
         },
         {
-          "text": "Existing category tabs, search, toggle states, and module behavior remain unchanged."
+          "text": "The HUD is draggable like the other HUD elements and its position, settings and toggles are saved per profile with instant autosave."
+        },
+        {
+          "text": "Armor data comes from the game's own exported functions through the preloader hook chain. If a Minecraft build does not expose them, the HUD reports that instead of showing fake values."
         }
       ]
     }
