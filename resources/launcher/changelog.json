@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.43",
+  "headline": "RUST CLIENT v1.8.44",
   "summary": "Makes module details consistent and moves HUD positioning into a dedicated in-game editor.",
   "sections": [
     {
