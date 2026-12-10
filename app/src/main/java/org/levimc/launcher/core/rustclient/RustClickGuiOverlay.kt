@@ -234,7 +234,12 @@ class RustClickGuiOverlay(
             else rounded(secondary, dp(20f), border)
         }
 
-        val modules = RustCore.setGui(true, category, "").filter { module ->
+        // Keep the native GUI state in sync, but render from the complete catalog.
+        // This prevents an old native category state from hiding newly cataloged modules.
+        RustCore.setGui(true, category, query)
+        val modules = RustCore.modules().filter { module ->
+            category == "all" || module.category == category
+        }.filter { module ->
             val name = RustClickGuiText.moduleName(uiContext, module.id, module.name)
             val description = RustClickGuiText.moduleDescription(uiContext, module.id, module.description)
             RustClickGuiText.matches(query, module.id, name, description, module.name, module.description)

@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.41",
-  "summary": "Fixes the native All filter so every catalog module appears in the in-game panel.",
+  "headline": "RUST CLIENT v1.8.42",
+  "summary": "Renders the complete native module catalog directly in the in-game panel.",
   "sections": [
     {
-      "title": "Native module filtering",
+      "title": "Complete catalog rendering",
       "items": [
         {
-          "text": "The All tab now clears the native category filter instead of retaining the previous HUD category."
+          "text": "The panel now renders directly from the complete native module catalog instead of relying on a filtered GUI response."
         },
         {
-          "text": "The native GUI test now verifies that the All view returns all 20 catalog modules, including the newly added entries."
+          "text": "The All tab displays all 20 modules, including the newly added Toggle HUD, Virtual Cursor, Gyroscope, Pojav Controls, More Buttons, Hotbar Slot, and Chick Pet entries."
         },
         {
           "text": "Existing category tabs, search, toggle states, and module behavior remain unchanged."
