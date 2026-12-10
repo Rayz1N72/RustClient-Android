@@ -1248,6 +1248,7 @@
     <string name="world_editor_export">Export</string>
 
     <!-- RUST CLIENT in-game ClickGUI -->
+    <string name="rust_gui_category_all">All</string>
     <string name="rust_gui_category_hud">HUD</string>
     <string name="rust_gui_category_movement">Movement</string>
     <string name="rust_gui_category_visuals">Visuals</string>

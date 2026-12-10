@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.39",
-  "summary": "Restores the complete 20-module catalog and connects the missing built-in overlay controls to the in-game panel.",
+  "headline": "RUST CLIENT v1.8.40",
+  "summary": "Makes the complete 20-module catalog visible immediately in the in-game panel.",
   "sections": [
     {
-      "title": "Complete module catalog",
+      "title": "Module panel visibility",
       "items": [
         {
-          "text": "The in-game panel now exposes all 20 modules instead of stopping at the previous 13 entries."
+          "text": "The in-game module panel now opens on an All tab instead of showing only HUD modules."
         },
         {
-          "text": "Toggle HUD, Virtual Cursor, Gyroscope, Pojav Controls, More Buttons, Hotbar Slot, and Chick Pet are connected to their existing Android overlay implementations."
+          "text": "All 20 Rust Client modules are visible immediately, while the existing category tabs remain available for filtering."
         },
         {
-          "text": "Rust catalog tests verify unique IDs, category coverage, JSON serialization, HUD support, and the expected 20-module count."
+          "text": "The fix preserves the existing module catalog, toggle states, search, and category filtering behavior."
         }
       ]
     }

@@ -44,11 +44,12 @@ class RustClickGuiOverlay(
     private var content: FrameLayout? = null
     private var listContainer: LinearLayout? = null
     private var search: EditText? = null
-    private var category = "hud"
+    private var category = "all"
     private var query = ""
     private val chips = HashMap<String, TextView>()
 
     private val categories = linkedMapOf(
+        "all" to R.string.rust_gui_category_all,
         "hud" to R.string.rust_gui_category_hud,
         "movement" to R.string.rust_gui_category_movement,
         "visuals" to R.string.rust_gui_category_visuals,
