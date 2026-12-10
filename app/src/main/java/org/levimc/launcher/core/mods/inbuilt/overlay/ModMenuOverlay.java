@@ -523,10 +523,6 @@ public class ModMenuOverlay {
             public void onToggle(UnifiedMod mod, boolean enabled) {
                 mod.applyEnabled(enabled);
                 enabled = mod.isEnabled();
-                InbuiltModManager modManager = InbuiltModManager.getInstance(activity);
-                if (modManager.isNotificationsEnabled() && (enabled || preferences.notifyDisabled())) {
-                    notificationManager.show(mod.getName(), mod.getId(), enabled);
-                }
                 if (callback != null) {
                     callback.onModToggled(mod.getStableKey(), enabled);
                 }
@@ -1011,8 +1007,7 @@ public class ModMenuOverlay {
     }
 
     private void updateFilterBarVisibility() {
-        boolean modulesVisible = modulesContainer != null && modulesContainer.getVisibility() == View.VISIBLE;
-        if (filterBar != null) filterBar.setVisibility(modulesVisible ? View.VISIBLE : View.GONE);
+        if (filterBar != null) filterBar.setVisibility(View.GONE);
         if (compactFilterBar != null) {
             compactFilterBar.setVisibility(View.GONE);
         }

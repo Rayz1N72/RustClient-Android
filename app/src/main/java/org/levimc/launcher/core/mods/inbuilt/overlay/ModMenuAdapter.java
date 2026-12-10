@@ -75,7 +75,7 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         String lastGroupId = null;
         for (UnifiedMod mod : mods) {
             boolean firstInGroup = !Objects.equals(mod.getGroupId(), lastGroupId);
-            if (!compactMode && firstInGroup) {
+            if (!compactMode && firstInGroup && mod.getSource() != UnifiedMod.Source.INBUILT) {
                 nextItems.add(MenuItem.group(mod.getGroupId(), mod.getGroupName()));
             }
             nextItems.add(MenuItem.mod(mod));
@@ -239,7 +239,7 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private void updateFavoriteView(ModViewHolder holder, boolean favorite) {
         ModMenuTheme theme = theme(holder.itemView.getContext());
         holder.favoriteBtn.setImageResource(favorite ? R.drawable.ic_star : R.drawable.ic_modmenu_star);
-        holder.favoriteBtn.setImageTintList(ColorStateList.valueOf(favorite ? theme.text : theme.secondary));
+        holder.favoriteBtn.setImageTintList(ColorStateList.valueOf(favorite ? 0xFFFFC107 : theme.secondary));
         holder.favoriteBtn.setAlpha(1f);
         holder.favoriteBtn.setSelected(favorite);
         holder.favoriteBtn.setContentDescription(holder.favoriteBtn.getContext().getString(

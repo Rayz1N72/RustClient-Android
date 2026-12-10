@@ -221,12 +221,12 @@ final class ModMenuTheme {
         int requestedAlpha = Math.round(Math.max(0, Math.min(100, opacity)) * 2.55f);
         int alpha = Math.min(228, requestedAlpha);
         GradientDrawable glass = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{
-                Color.argb(alpha, 25, 15, 39),
-                Color.argb(alpha, 13, 14, 23),
-                Color.argb(alpha, 26, 13, 36)
+                Color.argb(alpha, 17, 18, 22),
+                Color.argb(alpha, 27, 28, 33),
+                Color.argb(alpha, 15, 16, 20)
         });
         glass.setCornerRadius(dp(radius));
-        glass.setStroke(dp(1), Color.argb(108, 190, 158, 255));
+        glass.setStroke(dp(1), Color.argb(72, Color.red(HIGHLIGHT), Color.green(HIGHLIGHT), Color.blue(HIGHLIGHT)));
         return glass;
     }
 
@@ -300,15 +300,16 @@ final class ModMenuTheme {
         int level = Math.max(0, Math.min(3, glassLevel));
         int alpha = 188 + level * 13;
         int base = enabled
-                ? mix(0xFF100D19, HIGHLIGHT, 0.15f + level * 0.015f)
-                : mix(0xFF111018, HIGHLIGHT, 0.045f + level * 0.012f);
-        int end = mix(base, enabled ? HIGHLIGHT : 0xFF504263, 0.10f + level * 0.025f);
+                ? mix(0xFF141519, HIGHLIGHT, 0.065f + level * 0.01f)
+                : mix(0xFF111216, HIGHLIGHT, 0.012f + level * 0.004f);
+        int end = mix(base, enabled ? 0xFF75668F : 0xFF53545B,
+                enabled ? 0.065f + level * 0.012f : 0.05f + level * 0.012f);
         GradientDrawable background = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                 new int[]{(base & 0x00FFFFFF) | (alpha << 24), (end & 0x00FFFFFF) | (alpha << 24)});
         background.setCornerRadius(dp(radiusDp));
         int edge = enabled
-                ? Color.argb(128 + level * 18, Color.red(HIGHLIGHT), Color.green(HIGHLIGHT), Color.blue(HIGHLIGHT))
-                : Color.argb(70 + level * 12, 187, 163, 222);
+                ? Color.argb(92 + level * 9, Color.red(HIGHLIGHT), Color.green(HIGHLIGHT), Color.blue(HIGHLIGHT))
+                : Color.argb(54 + level * 8, 151, 153, 164);
         background.setStroke(dp(1), edge);
         return new RippleDrawable(ColorStateList.valueOf(dark ? 0x14FFFFFF : 0x0E000000), background,
                 shape(Color.WHITE, radiusDp, false));

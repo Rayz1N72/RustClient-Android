@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.35",
-  "summary": "A wider violet-tinted glass module panel brings stronger background blur, clearer navigation, and labels that wrap instead of truncating.",
+  "headline": "RUST CLIENT v1.8.36",
+  "summary": "A calmer graphite glass panel brings left-aligned navigation, a cleaner header, quieter interactions, and clearer favorite states.",
   "sections": [
     {
-      "title": "Module panel redesign",
+      "title": "Module panel refinements",
       "items": [
         {
-          "text": "Android 12+ devices with cross-window blur enabled blur the scene behind a translucent plum-and-violet glass panel; unsupported devices keep the layered tint fallback."
+          "text": "The panel uses layered black and graphite glass with restrained violet accents for selected and important controls."
         },
         {
-          "text": "The panel opens wider, keeps two modules per row, and wraps long names onto additional lines instead of clipping them."
+          "text": "The logo, Modules, HUD Editor, and Settings stay grouped at the upper left; the close button moves to the upper right."
         },
         {
-          "text": "The Favorites filter tab is removed; individual favorite controls remain available on module cards."
+          "text": "The All filter row and the Inbuilt Features heading are removed, leaving more room for module cards."
         },
         {
-          "text": "The logo, Modules, HUD Editor, and Settings move into a horizontal upper navigation; labels switch to icons on narrow panels."
+          "text": "Changing modules in the panel no longer triggers overlay notifications, and favorited modules use a yellow star."
         },
         {
-          "text": "Each module tile keeps its own glass density and soft elevation, with violet accents for enabled modules."
+          "text": "Two-column module cards remain, with subtle graphite surfaces and violet accents reserved for active states."
         }
       ]
     }
