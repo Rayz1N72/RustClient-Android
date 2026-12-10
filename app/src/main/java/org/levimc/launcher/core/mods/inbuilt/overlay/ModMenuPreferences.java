@@ -55,6 +55,7 @@ final class ModMenuPreferences {
     int positionX() { return number("position_x", 500, 0, 1000); }
     int positionY() { return number("position_y", 500, 0, 1000); }
     int dim() { return number("dim", 10, 0, 60); }
+    int blurStrength() { return number("blur_strength", 50, 0, 100); }
     int buttonSize() { return number("button_size", 53, 32, 76); }
     int buttonShape() { return number("button_shape", 1, 0, 2); }
     int notificationPosition() { return number("notification_position", 5, 0, 5); }

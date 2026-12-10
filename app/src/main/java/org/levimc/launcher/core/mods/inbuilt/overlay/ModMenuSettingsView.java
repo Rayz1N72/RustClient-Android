@@ -5,16 +5,14 @@ import android.graphics.Color;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.CompoundButton;
-import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
 import org.levimc.launcher.R;
 import org.levimc.launcher.core.mods.inbuilt.manager.InbuiltModManager;
+import org.levimc.launcher.core.mods.inbuilt.model.ModIds;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
 
@@ -24,9 +22,7 @@ final class ModMenuSettingsView {
     private final ModMenuPreferences prefs;
     private final Runnable changed;
     private final Consumer<String> live;
-    private final List<LinearLayout> pages = new ArrayList<>();
-    private final List<TextView> tabs = new ArrayList<>();
-    private LinearLayout page;
+    private final LinearLayout page;
 
     ModMenuSettingsView(Context context, LinearLayout host, Runnable changed,
                         Consumer<String> live) {
@@ -35,70 +31,45 @@ final class ModMenuSettingsView {
         this.prefs = new ModMenuPreferences(context);
         this.changed = changed;
         this.live = live;
-
-        HorizontalScrollView scroll = new HorizontalScrollView(context);
-        scroll.setHorizontalScrollBarEnabled(false);
-        scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        LinearLayout strip = new LinearLayout(context);
-        strip.setGravity(Gravity.CENTER_VERTICAL);
-        scroll.addView(strip);
-        host.addView(scroll, new LinearLayout.LayoutParams(-1, theme.dp(40)));
-
-        int[] titles = {R.string.mm_floating_button, R.string.mm_controls};
-        for (int i = 0; i < titles.length; i++) {
-            final int index = i;
-            TextView tab = theme.label(context.getString(titles[i]), 11, false);
-            tab.setGravity(Gravity.CENTER);
-            tab.setPadding(theme.dp(10), 0, theme.dp(10), 0);
-            LinearLayout.LayoutParams tabParams = new LinearLayout.LayoutParams(-2, theme.dp(36));
-            tabParams.setMarginEnd(theme.dp(3));
-            strip.addView(tab, tabParams);
-            tabs.add(tab);
-            tab.setOnClickListener(v -> {
-                select(index);
-                if (host.getParent() instanceof android.widget.ScrollView) {
-                    ((android.widget.ScrollView) host.getParent()).scrollTo(0, 0);
-                }
-            });
-            LinearLayout content = new LinearLayout(context);
-            content.setOrientation(LinearLayout.VERTICAL);
-            host.addView(content, new LinearLayout.LayoutParams(-1, -2));
-            pages.add(content);
-        }
+        this.page = new LinearLayout(context);
+        this.page.setOrientation(LinearLayout.VERTICAL);
+        host.addView(page, new LinearLayout.LayoutParams(-1, -2));
 
         floatingButton();
+        unlimitedFps();
+        panelBlur();
         controls();
-        // Old page indices were Appearance, Layout, Floating button, Notifications, Controls.
-        // Map the former Controls page to its new index; removed pages fall back to Floating button.
-        int savedPage = prefs.number("settings_page", 0, 0, 4);
-        select(savedPage == 4 ? 1 : 0);
-        strip.post(() -> scroll.scrollTo(Math.max(0, tabs.get(savedPage == 4 ? 1 : 0).getLeft()
-                - theme.dp(8)), 0));
-    }
-
-    private void select(int index) {
-        prefs.put("settings_page", index);
-        for (int i = 0; i < pages.size(); i++) {
-            pages.get(i).setVisibility(i == index ? View.VISIBLE : View.GONE);
-            tabs.get(i).setTextColor(i == index ? theme.accentText() : theme.secondary);
-            tabs.get(i).setTypeface(android.graphics.Typeface.create(
-                    i == index ? "sans-serif-medium" : "sans-serif", android.graphics.Typeface.NORMAL));
-            tabs.get(i).setBackground(i == index ? theme.navItem(true)
-                    : theme.touch(Color.TRANSPARENT, 12, false));
-            tabs.get(i).setSelected(i == index);
-        }
     }
 
     private void floatingButton() {
-        page = pages.get(0);
         slider(R.string.mm_button_size, "button_size", prefs.buttonSize(), 32, 76, " dp");
         boundSlider(R.string.mod_menu_button_opacity, R.id.seekbar_mod_menu_button_opacity,
                 R.id.text_mod_menu_button_opacity, 0, 100);
         toggle(R.string.mm_pause_only, R.string.mm_pause_only_hint, R.id.switch_pause_menu_only);
     }
 
+    private void unlimitedFps() {
+        CompoundButton control = toggle(R.string.mm_unlimited_fps,
+                R.string.mm_unlimited_fps_hint, R.id.switch_fps_unlocker);
+        InbuiltModManager manager = InbuiltModManager.getInstance(context);
+        control.setChecked(manager.resolveInbuiltModEnabled(ModIds.FPS_UNLOCKER, false));
+        control.setOnCheckedChangeListener((button, enabled) -> {
+            if (enabled) manager.setFpsUnlockerTarget(0);
+            manager.setInbuiltModEnabled(ModIds.FPS_UNLOCKER, enabled);
+            InbuiltOverlayManager overlayManager = InbuiltOverlayManager.getInstance();
+            if (overlayManager != null) {
+                overlayManager.handleModToggle(ModIds.FPS_UNLOCKER, enabled);
+                boolean applied = overlayManager.isModActive(ModIds.FPS_UNLOCKER);
+                if (applied != enabled) button.setChecked(applied);
+            }
+        });
+    }
+
+    private void panelBlur() {
+        slider(R.string.mm_panel_blur, "blur_strength", prefs.blurStrength(), 0, 100, "%");
+    }
+
     private void controls() {
-        page = pages.get(1);
         LinearLayout keybind = row(R.string.mod_menu_keybind, R.string.mm_keybind_hint);
         keybind.setId(R.id.setting_mod_menu_keybind);
         TextView value = control(keybind, context.getString(R.string.mod_menu_keybind_unbound));

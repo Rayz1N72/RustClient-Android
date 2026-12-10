@@ -263,10 +263,7 @@ public class ModMenuOverlay {
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
                 wmParams.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && windowManager.isCrossWindowBlurEnabled()) {
-                wmParams.flags |= WindowManager.LayoutParams.FLAG_BLUR_BEHIND;
-                wmParams.setBlurBehindRadius(dp(48));
-            }
+            configureWindowBlur();
             wmParams.gravity = Gravity.CENTER;
             wmParams.token = activity.getWindow().getDecorView().getWindowToken();
 
@@ -294,6 +291,29 @@ public class ModMenuOverlay {
         } catch (Exception e) {
             showFallback();
         }
+    }
+
+    private void configureWindowBlur() {
+        if (wmParams == null) return;
+        int strength = preferences.blurStrength();
+        boolean supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                && windowManager != null && windowManager.isCrossWindowBlurEnabled();
+        if (supported && strength > 0) {
+            wmParams.flags |= WindowManager.LayoutParams.FLAG_BLUR_BEHIND;
+            wmParams.setBlurBehindRadius(dp(Math.round(strength * 0.96f)));
+        } else {
+            wmParams.flags &= ~WindowManager.LayoutParams.FLAG_BLUR_BEHIND;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) wmParams.setBlurBehindRadius(0);
+        }
+    }
+
+    private void applyWindowBlur() {
+        if (wmParams == null || windowManager == null) return;
+        configureWindowBlur();
+        if (!isShowing || overlayView == null || !overlayView.isAttachedToWindow()) return;
+        try {
+            windowManager.updateViewLayout(overlayView, wmParams);
+        } catch (Exception ignored) {}
     }
     
     private void showFallback() {
@@ -1411,6 +1431,8 @@ public class ModMenuOverlay {
             updateMenuGeometry();
         } else if ("dim".equals(key)) {
             overlayView.setBackgroundColor(Color.argb(Math.round(preferences.dim() * 2.55f), 0, 0, 0));
+        } else if ("blur_strength".equals(key)) {
+            applyWindowBlur();
         } else if ("button_size".equals(key)) {
             if (callback != null) callback.onButtonOpacityChanged(InbuiltModManager.getInstance(activity).getModMenuButtonOpacity());
         } else if (key.startsWith("notification_")) {
@@ -1461,6 +1483,7 @@ public class ModMenuOverlay {
             restoreModsScrollPosition();
             restoreLastSection();
             updateMenuGeometry();
+            applyWindowBlur();
             if (callback != null) callback.onButtonOpacityChanged(InbuiltModManager.getInstance(activity).getModMenuButtonOpacity());
         });
     }

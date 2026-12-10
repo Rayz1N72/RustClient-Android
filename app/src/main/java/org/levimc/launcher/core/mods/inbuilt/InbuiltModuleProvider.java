@@ -77,9 +77,6 @@ public final class InbuiltModuleProvider {
         mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.FPS_DISPLAY,
                 R.string.inbuilt_mod_fps_display, R.string.inbuilt_mod_fps_display_desc,
                 groupName));
-        mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.FPS_UNLOCKER,
-                R.string.inbuilt_mod_fps_unlocker, R.string.inbuilt_mod_fps_unlocker_desc,
-                groupName));
         mods.add(create(activity, stringsContext, manager, overlayManager, ModIds.CPS_DISPLAY,
                 R.string.inbuilt_mod_cps_display, R.string.inbuilt_mod_cps_display_desc,
                 groupName));

@@ -288,6 +288,10 @@
     <string name="mm_floating_button">Yüzen düğme</string>
     <string name="mm_notifications">Bildirimler</string>
     <string name="mm_controls">Kontroller</string>
+    <string name="mm_unlimited_fps">Sınırsız FPS</string>
+    <string name="mm_unlimited_fps_hint">FPS sınırını kaldırır. Gerçek FPS cihaz ve oyun performansına bağlıdır.</string>
+    <string name="mm_panel_blur">Panel arka plan bulanıklığı</string>
+    <string name="mm_panel_blur_hint">Panelin arkasındaki oyunun bulanıklığını ayarlayın. Android 12+.</string>
     <string name="mm_theme">Menü teması</string>
     <string name="mm_theme_hint">Oyun içi menü için bir tema seçin.</string>
     <string name="mm_accent_source">Renk kaynağı</string>

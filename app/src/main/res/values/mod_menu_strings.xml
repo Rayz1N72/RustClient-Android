@@ -40,6 +40,10 @@
     <string name="mm_reset_window">Reset size and position</string>
     <string name="mm_button_size">Button size</string>
     <string name="mm_button_size_hint">Resize the floating button without changing other HUD controls.</string>
+    <string name="mm_unlimited_fps">Unlimited FPS</string>
+    <string name="mm_unlimited_fps_hint">Remove the frame-rate cap. Actual FPS still depends on the device and game.</string>
+    <string name="mm_panel_blur">Panel background blur</string>
+    <string name="mm_panel_blur_hint">Adjust how strongly the game behind the panel is blurred. Android 12+.</string>
     <string name="mm_button_shape">Button style</string>
     <string name="mm_rounded">Rounded</string>
     <string name="mm_circle">Circle</string>

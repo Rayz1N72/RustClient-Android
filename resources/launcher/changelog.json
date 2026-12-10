@@ -1,25 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.36",
-  "summary": "A calmer graphite glass panel brings left-aligned navigation, a cleaner header, quieter interactions, and clearer favorite states.",
+  "headline": "RUST CLIENT v1.8.37",
+  "summary": "Floating-button controls, unlimited FPS, and panel blur now live together in one Settings page.",
   "sections": [
     {
-      "title": "Module panel refinements",
+      "title": "Unified panel settings",
       "items": [
         {
-          "text": "The panel uses layered black and graphite glass with restrained violet accents for selected and important controls."
+          "text": "Floating-button options and menu controls are now combined in one scrollable Settings page instead of separate tabs."
         },
         {
-          "text": "The logo, Modules, HUD Editor, and Settings stay grouped at the upper left; the close button moves to the upper right."
+          "text": "Unlimited FPS has moved out of the module list and can now be enabled or disabled from Settings."
         },
         {
-          "text": "The All filter row and the Inbuilt Features heading are removed, leaving more room for module cards."
-        },
-        {
-          "text": "Changing modules in the panel no longer triggers overlay notifications, and favorited modules use a yellow star."
-        },
-        {
-          "text": "Two-column module cards remain, with subtle graphite surfaces and violet accents reserved for active states."
+          "text": "A 0–100% slider adjusts the panel's background blur strength on Android 12 and newer."
         }
       ]
     }
