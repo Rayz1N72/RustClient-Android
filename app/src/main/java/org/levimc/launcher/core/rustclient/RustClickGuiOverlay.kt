@@ -242,7 +242,12 @@ class RustClickGuiOverlay(
         // Keep the native GUI state in sync, but render from the complete catalog.
         // This prevents an old native category state from hiding newly cataloged modules.
         RustCore.setGui(true, category, query)
-        val modules = RustCore.modules().filter { module ->
+        // The panel must remain complete even if an older native library returns
+        // a partial catalog. Merge the mandatory HUD entries locally by id; this
+        // is deliberately a fallback only and never duplicates the native entry.
+        val modules = (RustCore.modules() + fallbackHudModules())
+            .distinctBy { it.id }
+            .filter { module ->
             category == "all" || module.category == category
         }.filter { module ->
             val name = RustClickGuiText.moduleName(uiContext, module.id, module.name)
@@ -310,6 +315,33 @@ class RustClickGuiOverlay(
             renderProfiles(list)
         }
     }
+
+    private fun fallbackHudModules(): List<RustCore.ModuleDef> = listOf(
+        RustCore.ModuleDef(
+            "fps", "FPS Counter", "Shows the real frame rate reported by the game process.",
+            "hud", true, "fps", null
+        ),
+        RustCore.ModuleDef(
+            "cps", "CPS Counter", "Counts real touch clicks per second while in game.",
+            "hud", false, "cps", null
+        ),
+        RustCore.ModuleDef(
+            "crosshair", "Crosshair", "Shows a configurable reticle at the center of the game screen.",
+            "hud", false, null, null
+        ),
+        RustCore.ModuleDef(
+            "keystrokes", "Keystrokes", "Displays physical WASD, space, and mouse button input states.",
+            "hud", false, null, null
+        ),
+        RustCore.ModuleDef(
+            "ping", "Ping", "Shows server latency when a sample source is available.",
+            "hud", false, "ping", null
+        ),
+        RustCore.ModuleDef(
+            "coords", "Coordinates", "Shows player position when the game exposes it.",
+            "hud", false, "coords", null
+        )
+    )
 
     private fun renderProfiles(list: LinearLayout) {
         val header = label(uiContext.getString(R.string.rust_gui_profiles), 10f, textSecondary, bold = true)

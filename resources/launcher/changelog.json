@@ -1,19 +1,16 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.45",
-  "summary": "Makes every HUD item visible and selectable in the in-game HUD Editor.",
+  "headline": "RUST CLIENT v1.8.46",
+  "summary": "Ensures mandatory HUD modules always appear directly in the ClickGUI panel.",
   "sections": [
     {
-      "title": "Complete HUD Editor visibility",
+      "title": "Complete ClickGUI module panel",
       "items": [
         {
-          "text": "Disabled FPS, CPS, Ping, and Coordinates entries now remain visible in the HUD Editor as explicit OFF previews instead of disappearing."
+          "text": "The panel now merges a mandatory HUD fallback catalog with the native catalog, so FPS, CPS, Crosshair, Keystrokes, Ping, and Coordinates cannot disappear when an older native library returns incomplete data."
         },
         {
-          "text": "Crosshair and Keystrokes now have dedicated visual editor markers, so they are always visible and can be enabled directly from the HUD Editor."
-        },
-        {
-          "text": "Normal gameplay still renders only enabled HUD elements; edit-mode previews are isolated to the HUD Editor."
+          "text": "Native module entries remain authoritative and are deduplicated by module ID, preserving their live enabled state and behavior."
         }
       ]
     }
