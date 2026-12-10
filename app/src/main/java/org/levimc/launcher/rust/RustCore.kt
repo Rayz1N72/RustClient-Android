@@ -93,6 +93,18 @@ object RustCore {
         return nativeSetModuleEnabled(id, enabled)
     }
 
+    fun moduleSetting(id: String, key: String, fallback: Any): Any {
+        val settings = config()?.optJSONObject("modules")?.optJSONObject(id)?.optJSONObject("settings")
+        return settings?.opt(key)?.takeUnless { it == JSONObject.NULL } ?: fallback
+    }
+
+    fun setModuleSetting(id: String, key: String, value: Any): Boolean {
+        if (!available) return false
+        val encoded = runCatching { JSONObject().put("value", value).get("value").toString() }
+            .getOrElse { return false }
+        return nativeSetModuleSetting(id, key, encoded)
+    }
+
     fun isModuleEnabled(id: String): Boolean = available && nativeIsModuleEnabled(id)
 
     /** [scalePercent] is 60..200 to keep the JNI surface integer-only. */
@@ -211,6 +223,7 @@ object RustCore {
     private external fun nativeModuleCatalog(): String
     private external fun nativeGetConfig(): String
     private external fun nativeSetModuleEnabled(id: String, enabled: Boolean): Boolean
+    private external fun nativeSetModuleSetting(id: String, key: String, valueJson: String): Boolean
     private external fun nativeIsModuleEnabled(id: String): Boolean
     private external fun nativeSetHudElement(id: String, x: Int, y: Int, scalePercent: Int, style: String): Boolean
     private external fun nativeSetHudOpacity(opacity: Int)

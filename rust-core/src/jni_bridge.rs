@@ -69,6 +69,20 @@ pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeSetModuleEna
 }
 
 #[no_mangle]
+pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeSetModuleSetting(
+    mut env: JNIEnv,
+    _class: JClass,
+    id: JString,
+    key: JString,
+    value: JString,
+) -> jboolean {
+    let id = read(&mut env, &id);
+    let key = read(&mut env, &key);
+    let value = read(&mut env, &value);
+    bool_value(with_core(|core| core.set_module_setting(&id, &key, &value)).unwrap_or(false))
+}
+
+#[no_mangle]
 pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeIsModuleEnabled(
     mut env: JNIEnv,
     _class: JClass,

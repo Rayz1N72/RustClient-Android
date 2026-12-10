@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.37",
-  "summary": "Floating-button controls, unlimited FPS, and panel blur now live together in one Settings page.",
+  "headline": "RUST CLIENT v1.8.38",
+  "summary": "Adds configurable Crosshair and hardware-input Keystrokes overlays. Bedrock-world features remain unavailable without version-specific native hooks.",
   "sections": [
     {
-      "title": "Unified panel settings",
+      "title": "New in-game overlays",
       "items": [
         {
-          "text": "Floating-button options and menu controls are now combined in one scrollable Settings page instead of separate tabs."
+          "text": "Crosshair offers plus, diagonal cross, dot, and circle shapes with saved size, thickness, gap, color, and outline controls."
         },
         {
-          "text": "Unlimited FPS has moved out of the module list and can now be enabled or disabled from Settings."
+          "text": "Keystrokes displays physical WASD, space, and mouse-button input with adjustable key size and accent color."
         },
         {
-          "text": "A 0–100% slider adjusts the panel's background blur strength on Android 12 and newer."
+          "text": "Entity, world-render, camera, lighting, and network features are not enabled as empty toggles; they require Bedrock-version-specific game hooks."
         }
       ]
     }

@@ -67,6 +67,36 @@ impl ClientCore {
         self.store.config().module_enabled(id)
     }
 
+    /// Updates one validated setting for a module implemented by the Android overlay.
+    pub fn set_module_setting(&mut self, id: &str, key: &str, raw_value: &str) -> bool {
+        let Ok(value) = serde_json::from_str::<serde_json::Value>(raw_value) else {
+            return false;
+        };
+        let valid = match (id, key) {
+            ("crosshair", "size") => value.as_i64().is_some_and(|v| (8..=120).contains(&v)),
+            ("crosshair", "thickness") => value.as_i64().is_some_and(|v| (1..=12).contains(&v)),
+            ("crosshair", "gap") => value.as_i64().is_some_and(|v| (0..=30).contains(&v)),
+            ("crosshair", "color") | ("keystrokes", "color") => value
+                .as_i64()
+                .is_some_and(|v| (i32::MIN as i64..=u32::MAX as i64).contains(&v)),
+            ("crosshair", "shape") => value
+                .as_str()
+                .is_some_and(|v| matches!(v, "plus" | "cross" | "dot" | "circle")),
+            ("crosshair", "outline") | ("keystrokes", "mouse_buttons") => value.is_boolean(),
+            ("keystrokes", "size") => value.as_i64().is_some_and(|v| (18..=64).contains(&v)),
+            _ => false,
+        };
+        if !valid {
+            return false;
+        }
+        let Some(state) = self.store.config_mut().modules.get_mut(id) else {
+            return false;
+        };
+        state.settings.insert(key.to_string(), value);
+        self.autosave();
+        true
+    }
+
     pub fn set_hud_element(&mut self, id: &str, x: i32, y: i32, scale: f32, style: &str) -> bool {
         let Some(element) = HudElement::from_id(id) else {
             return false;
@@ -239,6 +269,19 @@ mod tests {
         assert!(core.is_module_enabled("cps"));
         assert!(core.config().hud.element(HudElement::Cps).enabled);
         assert!(!core.set_module_enabled("does-not-exist", true));
+        let _ = fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn overlay_module_settings_are_validated_and_persisted() {
+        let (mut core, dir) = core("overlay-settings");
+        assert!(core.set_module_setting("crosshair", "size", "48"));
+        assert!(core.set_module_setting("crosshair", "shape", "\"circle\""));
+        assert!(!core.set_module_setting("crosshair", "size", "500"));
+        assert!(!core.set_module_setting("keystrokes", "unknown", "true"));
+        let saved = core.config_json();
+        assert!(saved.contains("\"size\":48"));
+        assert!(saved.contains("\"shape\":\"circle\""));
         let _ = fs::remove_dir_all(dir);
     }
 

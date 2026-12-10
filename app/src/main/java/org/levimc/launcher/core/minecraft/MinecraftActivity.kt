@@ -327,6 +327,7 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val textInputActive = isTextWidgetActive() || preloaderTextInput?.hasFocus() == true
+        rustClientOverlay?.onPhysicalKeyEvent(event, allowPress = !textInputActive)
         if (textInputActive) {
             overlayManager?.releaseKeybinds()
         }
@@ -380,6 +381,7 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (isMouseSource(event.source)) rustClientOverlay?.onPointerButtonState(event.buttonState)
         if (shouldConsumeMouseMotion(event)) {
             return true
         }
@@ -431,6 +433,7 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
     }
 
     override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
+        if (isMouseSource(event.source)) rustClientOverlay?.onPointerButtonState(event.buttonState)
         if (shouldConsumeMouseMotion(event)) {
             return true
         }

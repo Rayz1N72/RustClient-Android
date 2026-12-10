@@ -56,6 +56,24 @@ pub fn module_catalog() -> Vec<ModuleDef> {
             None,
         ),
         module(
+            "crosshair",
+            "Crosshair",
+            "Shows a configurable reticle at the center of the game screen.",
+            Category::Hud,
+            false,
+            None,
+            None,
+        ),
+        module(
+            "keystrokes",
+            "Keystrokes",
+            "Displays physical WASD, space, and mouse button input states.",
+            Category::Hud,
+            false,
+            None,
+            None,
+        ),
+        module(
             "ping",
             "Ping",
             "Shows server latency when a sample source is available.",
@@ -178,14 +196,15 @@ mod tests {
     }
 
     #[test]
-    fn hud_modules_expose_an_element() {
+    fn hud_modules_have_a_runtime_or_overlay_implementation() {
         for module in module_catalog()
             .iter()
             .filter(|m| m.category == Category::Hud)
         {
             assert!(
-                module.hud_element.is_some(),
-                "{} has no HUD element",
+                module.hud_element.is_some()
+                    || matches!(module.id.as_str(), "crosshair" | "keystrokes"),
+                "{} has no HUD or overlay implementation",
                 module.id
             );
         }

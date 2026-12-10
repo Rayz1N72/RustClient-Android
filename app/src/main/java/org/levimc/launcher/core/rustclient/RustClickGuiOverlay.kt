@@ -258,7 +258,7 @@ class RustClickGuiOverlay(
             texts.addView(label(description, 10f, textSecondary))
             row.addView(texts, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
 
-            if (module.hudElement != null) {
+            if (module.hudElement != null || module.id == "crosshair" || module.id == "keystrokes") {
                 val settings = label("⚙", 16f, purpleLight, bold = true).apply {
                     gravity = Gravity.CENTER
                     setPadding(dp(6f), dp(4f), dp(6f), dp(4f))
@@ -281,6 +281,7 @@ class RustClickGuiOverlay(
                     RustCore.setModuleEnabled(module.id, checked)
                     if (module.hudElement != null) client.onHudConfigChanged()
                     module.nativeMod?.let { overlayManager?.handleModToggle(it, checked) }
+                    client.onModuleToggle(module.id, checked)
                 }
             }
             row.addView(toggle, LinearLayout.LayoutParams(
@@ -361,6 +362,10 @@ class RustClickGuiOverlay(
     }
 
     private fun showSettings(module: RustCore.ModuleDef) {
+        if (module.id == "crosshair" || module.id == "keystrokes") {
+            showOverlaySettings(module)
+            return
+        }
         val body = content ?: return
         val element = module.hudElement ?: return
         val snapshot = RustCore.hudSnapshot().firstOrNull { it.id == element }
@@ -468,6 +473,157 @@ class RustClickGuiOverlay(
         body.addView(panel, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
         ))
+    }
+
+    private fun showOverlaySettings(module: RustCore.ModuleDef) {
+        val body = content ?: return
+        val panel = LinearLayout(uiContext).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(8f), 0, 0)
+        }
+        panel.addView(label(uiContext.getString(R.string.rust_gui_back_modules), 12f, purpleLight, bold = true).apply {
+            setOnClickListener {
+                body.removeAllViews()
+                val list = listContainer ?: return@setOnClickListener
+                (list.parent as? android.view.ViewGroup)?.removeView(list)
+                val scroll = ScrollView(uiContext).apply {
+                    isFillViewport = true
+                    addView(list)
+                }
+                body.addView(scroll, FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+                ))
+                renderModules()
+            }
+        })
+        panel.addView(label(
+            RustClickGuiText.moduleName(uiContext, module.id, module.name), 18f, textPrimary, bold = true
+        ).apply { setPadding(0, dp(12f), 0, 0) })
+        panel.addView(label(
+            RustClickGuiText.moduleDescription(uiContext, module.id, module.description), 11f, textSecondary
+        ))
+
+        if (module.id == "crosshair") {
+            val shape = RustCore.moduleSetting("crosshair", "shape", "plus") as? String ?: "plus"
+            val shapes = LinearLayout(uiContext).apply { orientation = LinearLayout.HORIZONTAL }
+            panel.addView(label(uiContext.getString(R.string.rust_gui_setting_shape), 10f, textSecondary, true)
+                .apply { setPadding(0, dp(16f), 0, dp(6f)) })
+            listOf(
+                "plus" to R.string.rust_gui_shape_plus,
+                "cross" to R.string.rust_gui_shape_cross,
+                "dot" to R.string.rust_gui_shape_dot,
+                "circle" to R.string.rust_gui_shape_circle
+            ).forEach { (id, title) ->
+                shapes.addView(label(uiContext.getString(title), 11f,
+                    if (shape == id) purpleLight else textSecondary, true).apply {
+                    gravity = Gravity.CENTER
+                    setPadding(dp(9f), dp(7f), dp(9f), dp(7f))
+                    background = rounded(if (shape == id) selectedSurface else secondary, dp(18f),
+                        if (shape == id) purple else border)
+                    setOnClickListener { saveSetting(module.id, "shape", id); showOverlaySettings(module) }
+                }, LinearLayout.LayoutParams(0, dp(34f), 1f).apply { marginEnd = dp(5f) })
+            }
+            panel.addView(shapes)
+            addColorOptions(panel, module.id, 0xFFFFFFFF.toInt())
+            addSettingSlider(panel, module.id, "size", R.string.rust_gui_setting_size, 8, 120, 32)
+            addSettingSlider(panel, module.id, "thickness", R.string.rust_gui_setting_thickness, 1, 12, 3)
+            addSettingSlider(panel, module.id, "gap", R.string.rust_gui_setting_gap, 0, 30, 6)
+            val outline = RustCore.moduleSetting("crosshair", "outline", true) as? Boolean ?: true
+            panel.addView(Switch(uiContext).apply {
+                text = uiContext.getString(R.string.rust_gui_setting_outline)
+                setTextColor(textPrimary)
+                isChecked = outline
+                thumbTintList = android.content.res.ColorStateList(
+                    arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(purple, textSecondary)
+                )
+                setOnCheckedChangeListener { _, checked -> saveSetting(module.id, "outline", checked) }
+            })
+        } else {
+            addColorOptions(panel, module.id, 0xFFB6A2E3.toInt())
+            addSettingSlider(panel, module.id, "size", R.string.rust_gui_setting_size, 18, 64, 32)
+            val mouseButtons = RustCore.moduleSetting("keystrokes", "mouse_buttons", true) as? Boolean ?: true
+            panel.addView(Switch(uiContext).apply {
+                text = uiContext.getString(R.string.rust_gui_setting_mouse_buttons)
+                setTextColor(textPrimary)
+                isChecked = mouseButtons
+                thumbTintList = android.content.res.ColorStateList(
+                    arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(purple, textSecondary)
+                )
+                setOnCheckedChangeListener { _, checked -> saveSetting(module.id, "mouse_buttons", checked) }
+            })
+            panel.addView(label(uiContext.getString(R.string.rust_gui_keystrokes_note), 10f, textSecondary)
+                .apply { setPadding(0, dp(8f), 0, 0) })
+        }
+
+        body.removeAllViews()
+        val scroll = ScrollView(uiContext).apply {
+            isFillViewport = true
+            addView(panel)
+        }
+        body.addView(scroll, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
+        ))
+    }
+
+    private fun addSettingSlider(
+        panel: LinearLayout, moduleId: String, key: String, title: Int,
+        minimum: Int, maximum: Int, fallback: Int
+    ) {
+        val current = (RustCore.moduleSetting(moduleId, key, fallback) as? Number)?.toInt()
+            ?.coerceIn(minimum, maximum) ?: fallback
+        val caption = label(uiContext.getString(title, current), 10f, textSecondary, true)
+        caption.setPadding(0, dp(12f), 0, 0)
+        panel.addView(caption)
+        panel.addView(SeekBar(uiContext).apply {
+            this.max = maximum - minimum
+            progress = current - minimum
+            progressTintList = android.content.res.ColorStateList.valueOf(purple)
+            thumbTintList = android.content.res.ColorStateList.valueOf(purpleLight)
+            setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(bar: SeekBar?, value: Int, fromUser: Boolean) {
+                    caption.text = uiContext.getString(title, value + minimum)
+                }
+                override fun onStartTrackingTouch(bar: SeekBar?) {}
+                override fun onStopTrackingTouch(bar: SeekBar?) {
+                    saveSetting(moduleId, key, (bar?.progress ?: 0) + minimum)
+                }
+            })
+        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(40f)))
+    }
+
+    private fun addColorOptions(panel: LinearLayout, moduleId: String, fallback: Int) {
+        val colors = listOf(
+            0xFFFFFFFF.toInt(), 0xFFB6A2E3.toInt(), 0xFF50E3C2.toInt(),
+            0xFFFF6B6B.toInt(), 0xFFFFD166.toInt()
+        )
+        val selected = (RustCore.moduleSetting(moduleId, "color", fallback) as? Number)?.toInt() ?: fallback
+        panel.addView(label(uiContext.getString(R.string.rust_gui_setting_color), 10f, textSecondary, true)
+            .apply { setPadding(0, dp(14f), 0, dp(6f)) })
+        val row = LinearLayout(uiContext).apply { orientation = LinearLayout.HORIZONTAL }
+        colors.forEach { color ->
+            row.addView(TextView(uiContext).apply {
+                text = if (selected == color) "✓" else ""
+                gravity = Gravity.CENTER
+                setTextColor(if (color == Color.WHITE || color == 0xFFFFD166.toInt()) Color.BLACK else Color.WHITE)
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(color)
+                    setStroke(dp(if (selected == color) 2f else 1f), if (selected == color) Color.WHITE else border)
+                }
+                setOnClickListener { saveSetting(moduleId, "color", color); showOverlaySettingsFor(moduleId) }
+            }, LinearLayout.LayoutParams(dp(34f), dp(34f)).apply { marginEnd = dp(9f) })
+        }
+        panel.addView(row)
+    }
+
+    private fun showOverlaySettingsFor(moduleId: String) {
+        val module = RustCore.modules().firstOrNull { it.id == moduleId } ?: return
+        showOverlaySettings(module)
+    }
+
+    private fun saveSetting(moduleId: String, key: String, value: Any) {
+        RustCore.setModuleSetting(moduleId, key, value)
+        client.onModuleSettingChanged(moduleId)
     }
 
     private fun actionButton(text: String, onClick: () -> Unit): TextView {
