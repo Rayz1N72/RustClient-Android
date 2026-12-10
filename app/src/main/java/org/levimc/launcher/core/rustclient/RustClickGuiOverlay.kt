@@ -242,10 +242,11 @@ class RustClickGuiOverlay(
         // Keep the native GUI state in sync, but render from the complete catalog.
         // This prevents an old native category state from hiding newly cataloged modules.
         RustCore.setGui(true, category, query)
-        // The panel must remain complete even if an older native library returns
-        // a partial catalog. Merge the mandatory HUD entries locally by id; this
-        // is deliberately a fallback only and never duplicates the native entry.
-        val modules = (RustCore.modules() + fallbackHudModules())
+        // The panel must remain complete even if the native catalog is empty,
+        // malformed, or comes from an older library. Merge the complete local
+        // catalog by id; native entries win so live implementation metadata is
+        // preserved, while every known module still has a visible row.
+        val modules = (RustCore.modules() + fallbackModuleCatalog())
             .distinctBy { it.id }
             .filter { module ->
             category == "all" || module.category == category
@@ -316,7 +317,7 @@ class RustClickGuiOverlay(
         }
     }
 
-    private fun fallbackHudModules(): List<RustCore.ModuleDef> = listOf(
+    private fun fallbackModuleCatalog(): List<RustCore.ModuleDef> = listOf(
         RustCore.ModuleDef(
             "fps", "FPS Counter", "Shows the real frame rate reported by the game process.",
             "hud", true, "fps", null
@@ -340,7 +341,21 @@ class RustClickGuiOverlay(
         RustCore.ModuleDef(
             "coords", "Coordinates", "Shows player position when the game exposes it.",
             "hud", false, "coords", null
-        )
+        ),
+        RustCore.ModuleDef("auto_sprint", "Auto Sprint", "Sprints automatically while moving forward.", "movement", false, null, "auto_sprint"),
+        RustCore.ModuleDef("zoom", "Zoom", "Hold-to-zoom camera with configurable level.", "movement", false, null, "zoom"),
+        RustCore.ModuleDef("snaplook", "Snap Look", "Hold a key to look behind without turning.", "movement", false, null, "snaplook"),
+        RustCore.ModuleDef("gyro", "Gyroscope", "Uses the device gyroscope for camera movement.", "movement", false, null, "gyro"),
+        RustCore.ModuleDef("camera_perspective", "Camera Perspective", "Cycles first/third person camera quickly.", "visuals", false, null, "camera_perspective"),
+        RustCore.ModuleDef("quick_drop", "Quick Drop", "Drops the held item with one tap.", "visuals", false, null, "quick_drop"),
+        RustCore.ModuleDef("chick_pet", "Chick Pet", "Shows the optional chick companion overlay.", "visuals", false, null, "chick_pet"),
+        RustCore.ModuleDef("fps_unlocker", "FPS Unlocker", "Raises the frame rate cap through the native layer.", "performance", false, null, "fps_unlocker"),
+        RustCore.ModuleDef("config_autosave", "Config Autosave", "Persists every module and HUD change immediately.", "client", true, null, null),
+        RustCore.ModuleDef("toggle_hud", "Toggle HUD", "Shows or hides the in-game overlay controls.", "client", false, null, "toggle_hud"),
+        RustCore.ModuleDef("virtual_cursor", "Virtual Cursor", "Adds a touch-friendly cursor overlay for pointer input.", "client", false, null, "virtual_cursor"),
+        RustCore.ModuleDef("pojav_controls", "Pojav Controls", "Enables the touch controls overlay for gameplay.", "client", false, null, "pojav_controls"),
+        RustCore.ModuleDef("more_buttons", "More Buttons", "Adds configurable touch buttons for supported keybinds.", "client", false, null, "more_buttons"),
+        RustCore.ModuleDef("hotbar_slot", "Hotbar Slot", "Adds a quick hotbar slot control to the overlay.", "client", false, null, "hotbar_slot")
     )
 
     private fun renderProfiles(list: LinearLayout) {
@@ -655,7 +670,9 @@ class RustClickGuiOverlay(
     }
 
     private fun showOverlaySettingsFor(moduleId: String) {
-        val module = RustCore.modules().firstOrNull { it.id == moduleId } ?: return
+        val module = (RustCore.modules() + fallbackModuleCatalog())
+            .distinctBy { it.id }
+            .firstOrNull { it.id == moduleId } ?: return
         showOverlaySettings(module)
     }
 
