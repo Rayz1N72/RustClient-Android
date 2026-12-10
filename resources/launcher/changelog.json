@@ -1,27 +1,19 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.44",
-  "summary": "Makes module details consistent and moves HUD positioning into a dedicated in-game editor.",
+  "headline": "RUST CLIENT v1.8.45",
+  "summary": "Makes every HUD item visible and selectable in the in-game HUD Editor.",
   "sections": [
     {
-      "title": "Consistent module details",
+      "title": "Complete HUD Editor visibility",
       "items": [
         {
-          "text": "Every module now has the same visual details action and stays bound to its own module identity, preventing settings from opening another module's screen."
+          "text": "Disabled FPS, CPS, Ping, and Coordinates entries now remain visible in the HUD Editor as explicit OFF previews instead of disappearing."
         },
         {
-          "text": "Modules backed by the native game layer now show a dedicated details view with their current enabled state instead of an empty or misleading settings panel."
-        }
-      ]
-    },
-    {
-      "title": "HUD editor",
-      "items": [
-        {
-          "text": "HUD elements are no longer draggable during normal gameplay; their positions can only be changed from the in-game HUD Editor."
+          "text": "Crosshair and Keystrokes now have dedicated visual editor markers, so they are always visible and can be enabled directly from the HUD Editor."
         },
         {
-          "text": "The HUD Editor includes a visible editor bar and keeps each HUD element's scale and style attached to its own module."
+          "text": "Normal gameplay still renders only enabled HUD elements; edit-mode previews are isolated to the HUD Editor."
         }
       ]
     }

@@ -350,14 +350,18 @@ class RustClientOverlay(
         hudViews.values.forEach { safeRemove(it) }
         hudViews.clear()
         RustCore.hudSnapshot().forEach { value ->
-            if (!value.enabled) return@forEach
+            // The editor must expose every HUD item, including disabled items.
+            // During gameplay only enabled values are rendered.
+            if (!value.enabled && !hudEditMode) return@forEach
             val text = TextView(activity).apply {
-                text = value.value
+                text = if (value.enabled) value.value
+                else "✦ ${value.label}  •  OFF  •  tap to enable"
                 setTextColor(Color.parseColor("#F5F3FF"))
                 setTypeface(Typeface.create("monospace", Typeface.NORMAL))
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f * value.scale)
                 setPadding(dp(10f), dp(5f), dp(10f), dp(5f))
                 background = hudBackground(value.style)
+                alpha = if (value.enabled) 1f else 0.72f
             }
             val params = WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
@@ -394,10 +398,15 @@ class RustClientOverlay(
                         true
                     }
                     MotionEvent.ACTION_UP -> {
-                        RustCore.setHudElement(
-                            value.id, params.x, params.y,
-                            (value.scale * 100).toInt(), value.style
-                        )
+                        if (!value.enabled && hudEditMode) {
+                            RustCore.setModuleEnabled(value.id, true)
+                        } else {
+                            RustCore.setHudElement(
+                                value.id, params.x, params.y,
+                                (value.scale * 100).toInt(), value.style
+                            )
+                        }
+                        if (hudEditMode) onHudConfigChanged()
                         true
                     }
                     else -> false
@@ -406,6 +415,74 @@ class RustClientOverlay(
             safeAdd(text, params)
             hudViews[value.id] = text
         }
+        if (hudEditMode) {
+            // Crosshair and Keystrokes are custom overlays rather than HudValue
+            // entries. Give them explicit, draggable editor markers so they can
+            // never disappear from the HUD editor.
+            addHudEditorMarker("crosshair", "Crosshair", dp(24f), dp(260f))
+            addHudEditorMarker("keystrokes", "Keystrokes", dp(24f), dp(318f))
+        }
+    }
+
+    private fun addHudEditorMarker(id: String, label: String, x: Int, y: Int) {
+        val marker = TextView(activity).apply {
+            text = "✦ $label  •  ${if (RustCore.isModuleEnabled(id)) "ON" else "OFF"}"
+            setTextColor(Color.WHITE)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            gravity = Gravity.CENTER
+            setPadding(dp(12f), dp(8f), dp(12f), dp(8f))
+            background = roundedHudEditorMarker()
+        }
+        val markerParams = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            PixelFormat.TRANSLUCENT
+        ).apply {
+            gravity = Gravity.TOP or Gravity.START
+            this.x = x
+            this.y = y
+            token = activity.window.decorView.windowToken
+        }
+        var downX = 0f
+        var downY = 0f
+        var startX = x
+        var startY = y
+        marker.setOnTouchListener { _, event ->
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    downX = event.rawX
+                    downY = event.rawY
+                    startX = markerParams.x
+                    startY = markerParams.y
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    markerParams.x = (startX + event.rawX - downX).toInt().coerceAtLeast(0)
+                    markerParams.y = (startY + event.rawY - downY).toInt().coerceAtLeast(0)
+                    safeUpdate(marker, markerParams)
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    RustCore.setModuleEnabled(id, true)
+                    refreshModuleOverlays()
+                    onHudConfigChanged()
+                    true
+                }
+                else -> false
+            }
+        }
+        safeAdd(marker, markerParams)
+        hudViews["editor:$id"] = marker
+    }
+
+    private fun roundedHudEditorMarker(): GradientDrawable = GradientDrawable().apply {
+        cornerRadius = dp(18f).toFloat()
+        setColor(Color.parseColor("#E615141F"))
+        setStroke(dp(1f), Color.parseColor("#A78BFA"))
     }
 
     private fun startHudLoop() {
