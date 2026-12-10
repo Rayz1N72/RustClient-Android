@@ -29,6 +29,7 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private static final int VIEW_TYPE_GROUP = 0;
     private static final int VIEW_TYPE_MOD = 1;
     private static final int VIEW_TYPE_MOD_COMPACT = 2;
+    private static final float[] GLASS_ELEVATION_DP = {1.5f, 2.5f, 3.5f, 2f};
 
     private final List<MenuItem> items = new ArrayList<>();
     private final Map<String, Boolean> toggleStates = new HashMap<>();
@@ -251,8 +252,11 @@ public class ModMenuAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (android.os.Build.VERSION.SDK_INT >= 30) holder.toggle.setStateDescription(holder.itemView.getContext().getString(enabled ? R.string.mod_status_enabled : R.string.mod_status_disabled));
         holder.itemView.setAlpha(1f);
         holder.name.setTextColor(theme.text);
+        int position = holder.getBindingAdapterPosition();
+        int glassLevel = position == RecyclerView.NO_POSITION ? 0 : Math.floorMod(position, GLASS_ELEVATION_DP.length);
         holder.itemView.setBackground(theme.moduleCard(enabled,
-                Math.max(14, new ModMenuPreferences(holder.itemView.getContext()).elementRadius())));
+                Math.max(14, new ModMenuPreferences(holder.itemView.getContext()).elementRadius()), glassLevel));
+        holder.itemView.setElevation(theme.dp(GLASS_ELEVATION_DP[glassLevel]));
         holder.itemView.setStateListAnimator(null);
         holder.itemView.setSelected(enabled);
     }

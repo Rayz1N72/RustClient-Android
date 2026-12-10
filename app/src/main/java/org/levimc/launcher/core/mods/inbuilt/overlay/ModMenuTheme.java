@@ -218,8 +218,16 @@ final class ModMenuTheme {
     }
 
     GradientDrawable panel(int opacity) {
-        int alpha = Math.round(Math.max(0, Math.min(100, opacity)) * 2.55f);
-        return shape((surface & 0xFFFFFF) | alpha << 24, radius, true);
+        int requestedAlpha = Math.round(Math.max(0, Math.min(100, opacity)) * 2.55f);
+        int alpha = Math.min(228, requestedAlpha);
+        GradientDrawable glass = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{
+                Color.argb(alpha, 25, 15, 39),
+                Color.argb(alpha, 13, 14, 23),
+                Color.argb(alpha, 26, 13, 36)
+        });
+        glass.setCornerRadius(dp(radius));
+        glass.setStroke(dp(1), Color.argb(108, 190, 158, 255));
+        return glass;
     }
 
     static int[] colors(int index, boolean dark) {
@@ -283,11 +291,25 @@ final class ModMenuTheme {
         return field;
     }
 
-    /** Flat card with a hairline border; enabled cards get the faintest violet tint. */
-    RippleDrawable moduleCard(boolean enabled, float radiusDp) {
-        int fill = enabled ? accentCard() : raised;
-        GradientDrawable background = shape(fill, radiusDp, false);
-        background.setStroke(dp(1), enabled ? mix(hairline(), accent, 0.35f) : hairline());
+    /**
+     * Black glass module tile. Each level uses a separate tint density; the panel's
+     * window blur shows through the translucent fill while elevation adds a soft,
+     * independent depth cue without blurring the label or controls.
+     */
+    RippleDrawable moduleCard(boolean enabled, float radiusDp, int glassLevel) {
+        int level = Math.max(0, Math.min(3, glassLevel));
+        int alpha = 188 + level * 13;
+        int base = enabled
+                ? mix(0xFF100D19, HIGHLIGHT, 0.15f + level * 0.015f)
+                : mix(0xFF111018, HIGHLIGHT, 0.045f + level * 0.012f);
+        int end = mix(base, enabled ? HIGHLIGHT : 0xFF504263, 0.10f + level * 0.025f);
+        GradientDrawable background = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{(base & 0x00FFFFFF) | (alpha << 24), (end & 0x00FFFFFF) | (alpha << 24)});
+        background.setCornerRadius(dp(radiusDp));
+        int edge = enabled
+                ? Color.argb(128 + level * 18, Color.red(HIGHLIGHT), Color.green(HIGHLIGHT), Color.blue(HIGHLIGHT))
+                : Color.argb(70 + level * 12, 187, 163, 222);
+        background.setStroke(dp(1), edge);
         return new RippleDrawable(ColorStateList.valueOf(dark ? 0x14FFFFFF : 0x0E000000), background,
                 shape(Color.WHITE, radiusDp, false));
     }

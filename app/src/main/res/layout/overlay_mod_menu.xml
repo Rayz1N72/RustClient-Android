@@ -1,104 +1,586 @@
-<?xml version='1.0' encoding='utf-8'?>
-<org.levimc.launcher.core.mods.inbuilt.overlay.ModMenuKeyRoot xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:clickable="true" android:focusable="true">
-    <androidx.cardview.widget.CardView android:id="@+id/mod_menu_container" android:layout_width="match_parent" android:layout_height="match_parent" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="14dp" app:cardElevation="12dp" app:cardPreventCornerOverlap="false">
-        <org.levimc.launcher.core.mods.inbuilt.overlay.ModMenuSurface android:id="@+id/mod_menu_surface" android:layout_width="match_parent" android:layout_height="match_parent">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal">
-                <LinearLayout android:id="@+id/mod_menu_sidebar" android:layout_width="144dp" android:layout_height="match_parent" android:orientation="vertical" android:paddingStart="8dp" android:paddingEnd="8dp">
-                    <LinearLayout android:id="@+id/menu_brand" android:layout_width="match_parent" android:layout_height="56dp" android:orientation="horizontal" android:gravity="center_vertical">
-                        <ImageView android:id="@+id/mod_menu_logo" android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/rust_client_logo" android:contentDescription="@string/mm_move_menu" android:padding="5dp" />
-                        <LinearLayout android:id="@+id/menu_brand_labels" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="7dp" android:orientation="vertical">
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/app_name" android:textSize="16sp" android:fontFamily="sans-serif-medium" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end" />
+<?xml version="1.0" encoding="utf-8"?>
+<org.levimc.launcher.core.mods.inbuilt.overlay.ModMenuKeyRoot xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clickable="true"
+    android:focusable="true">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/mod_menu_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:cardBackgroundColor="@android:color/transparent"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="12dp"
+        app:cardPreventCornerOverlap="false">
+
+        <org.levimc.launcher.core.mods.inbuilt.overlay.ModMenuSurface
+            android:id="@+id/mod_menu_surface"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/menu_top_navigation"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="10dp">
+
+                    <Space
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <LinearLayout
+                        android:id="@+id/menu_brand"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/mod_menu_logo"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:contentDescription="@string/mm_move_menu"
+                            android:padding="2dp"
+                            android:src="@drawable/rust_client_logo" />
+
+                        <LinearLayout
+                            android:id="@+id/menu_brand_labels"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:includeFontPadding="false"
+                                android:maxLines="1"
+                                android:text="@string/app_name"
+                                android:textSize="13sp" />
                         </LinearLayout>
                     </LinearLayout>
-                    <TextView android:id="@+id/menu_navigation_label" android:layout_width="match_parent" android:layout_height="0dp" android:visibility="gone" android:text="@string/mw_navigation" android:textSize="14sp" />
-                    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scrollbars="none" android:overScrollMode="never">
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-                            <TextView android:id="@+id/nav_modules" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="2dp" android:gravity="center_vertical" android:text="@string/mod_menu_modules" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" android:paddingStart="8dp" android:paddingEnd="6dp" android:includeFontPadding="false" android:drawablePadding="8dp" android:drawableStart="@drawable/ic_modmenu_layers" android:clickable="true" android:focusable="true" />
-                            <ImageButton android:id="@+id/nav_modules_compact" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="3dp" android:padding="9dp" android:visibility="gone" android:src="@drawable/ic_modmenu_layers" android:contentDescription="@string/mod_menu_modules" />
-                            <TextView android:id="@+id/nav_hud_editor" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="2dp" android:gravity="center_vertical" android:text="@string/mod_menu_hud_editor" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" android:paddingStart="8dp" android:paddingEnd="6dp" android:includeFontPadding="false" android:drawablePadding="8dp" android:drawableStart="@drawable/ic_modmenu_edit" android:clickable="true" android:focusable="true" />
-                            <ImageButton android:id="@+id/nav_hud_editor_compact" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="3dp" android:padding="9dp" android:visibility="gone" android:src="@drawable/ic_modmenu_edit" android:contentDescription="@string/mod_menu_hud_editor" />
-                            <TextView android:id="@+id/nav_settings" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="2dp" android:gravity="center_vertical" android:text="@string/mm_customize" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" android:paddingStart="8dp" android:paddingEnd="6dp" android:includeFontPadding="false" android:drawablePadding="8dp" android:drawableStart="@drawable/ic_modmenu_settings" android:clickable="true" android:focusable="true" />
-                            <ImageButton android:id="@+id/nav_settings_compact" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginBottom="3dp" android:padding="9dp" android:visibility="gone" android:src="@drawable/ic_modmenu_settings" android:contentDescription="@string/mm_customize" />
-                        </LinearLayout>
-                    </ScrollView>
-                    <TextView android:id="@+id/menu_sidebar_footer" android:layout_width="match_parent" android:layout_height="32dp" android:gravity="center_vertical" android:paddingStart="5dp" android:textSize="14sp" android:includeFontPadding="false" android:singleLine="true" android:ellipsize="end" android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/nav_modules"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="8dp"
+                        android:clickable="true"
+                        android:drawablePadding="6dp"
+                        android:drawableStart="@drawable/ic_modmenu_layers"
+                        android:ellipsize="end"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:text="@string/mod_menu_modules"
+                        android:textSize="13sp" />
+
+                    <ImageButton
+                        android:id="@+id/nav_modules_compact"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:contentDescription="@string/mod_menu_modules"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_modmenu_layers"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/nav_hud_editor"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="3dp"
+                        android:clickable="true"
+                        android:drawablePadding="6dp"
+                        android:drawableStart="@drawable/ic_modmenu_edit"
+                        android:ellipsize="end"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:text="@string/mod_menu_hud_editor"
+                        android:textSize="13sp" />
+
+                    <ImageButton
+                        android:id="@+id/nav_hud_editor_compact"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:contentDescription="@string/mod_menu_hud_editor"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_modmenu_edit"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/nav_settings"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="3dp"
+                        android:clickable="true"
+                        android:drawablePadding="6dp"
+                        android:drawableStart="@drawable/ic_modmenu_settings"
+                        android:ellipsize="end"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:text="@string/settings"
+                        android:textSize="13sp" />
+
+                    <ImageButton
+                        android:id="@+id/nav_settings_compact"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:contentDescription="@string/settings"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_modmenu_settings"
+                        android:visibility="gone" />
                 </LinearLayout>
-                <View android:id="@+id/menu_sidebar_border" android:layout_width="1dp" android:layout_height="match_parent" />
-                <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
-                    <LinearLayout android:id="@+id/menu_header" android:layout_width="match_parent" android:layout_height="56dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="14dp" android:paddingEnd="5dp">
-                        <TextView android:id="@+id/menu_page_title" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_vertical" android:text="@string/mod_menu_modules" android:textSize="18sp" android:fontFamily="sans-serif-medium" android:includeFontPadding="false" android:contentDescription="@string/mm_move_menu" android:singleLine="true" android:ellipsize="end" />
-                        <LinearLayout android:id="@+id/config_header" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone">
-                            <ImageButton android:id="@+id/btn_back_to_modules" android:layout_width="48dp" android:layout_height="48dp" android:padding="7dp" android:src="@drawable/ic_modmenu_back" android:contentDescription="@string/mod_menu_modules" />
-                            <TextView android:id="@+id/config_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="14sp" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" android:includeFontPadding="false" />
+
+                <View
+                    android:id="@+id/menu_header_border"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp" />
+
+                <LinearLayout
+                    android:id="@+id/menu_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="6dp">
+
+                    <TextView
+                        android:id="@+id/menu_page_title"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:contentDescription="@string/mm_move_menu"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:singleLine="true"
+                        android:text="@string/mod_menu_modules"
+                        android:textSize="18sp" />
+
+                    <LinearLayout
+                        android:id="@+id/config_header"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <ImageButton
+                            android:id="@+id/btn_back_to_modules"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:contentDescription="@string/mod_menu_modules"
+                            android:padding="7dp"
+                            android:src="@drawable/ic_modmenu_back" />
+
+                        <TextView
+                            android:id="@+id/config_title"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:fontFamily="sans-serif-medium"
+                            android:includeFontPadding="false"
+                            android:singleLine="true"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <Space
+                        android:id="@+id/menu_header_space"
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1"
+                        android:visibility="gone" />
+
+                    <ImageButton
+                        android:id="@+id/btn_menu_search"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@string/mod_menu_search_hint"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_modmenu_search"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/search_container"
+                        android:layout_width="0dp"
+                        android:layout_height="38dp"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="10dp">
+
+                        <ImageView
+                            android:layout_width="15dp"
+                            android:layout_height="15dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_modmenu_search" />
+
+                        <EditText
+                            android:id="@+id/search_input"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@null"
+                            android:hint="@string/mod_menu_search_hint"
+                            android:imeOptions="actionDone"
+                            android:includeFontPadding="false"
+                            android:inputType="text"
+                            android:paddingStart="7dp"
+                            android:paddingEnd="2dp"
+                            android:singleLine="true"
+                            android:textSize="14sp" />
+
+                        <ImageButton
+                            android:id="@+id/btn_clear_search"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:contentDescription="@string/mm_clear_search"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_modmenu_close"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <ImageButton
+                        android:id="@+id/btn_close_menu"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:contentDescription="@string/close"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_modmenu_close" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/filter_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp">
+
+                    <TextView
+                        android:id="@+id/filter_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="32dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:text="@string/filter_all"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/module_count_text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="8dp"
+                        android:textSize="12sp"
+                        android:includeFontPadding="false"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/compact_filter_bar"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/compact_filter_selector"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_weight="1"
+                        android:drawableEnd="@drawable/ic_modmenu_chevron"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
+                        android:paddingStart="9dp"
+                        android:paddingEnd="8dp"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/compact_module_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="6dp"
+                        android:textSize="12sp"
+                        android:includeFontPadding="false"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1">
+
+                    <FrameLayout
+                        android:id="@+id/modules_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/mods_grid_recycler"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:clipToPadding="false"
+                            android:overScrollMode="never"
+                            android:paddingBottom="10dp"
+                            android:scrollbars="vertical" />
+
+                        <LinearLayout
+                            android:id="@+id/empty_state"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_modmenu_search" />
+
+                            <TextView
+                                android:id="@+id/empty_state_text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="9dp"
+                                android:gravity="center"
+                                android:text="@string/mod_menu_no_mods"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:id="@+id/menu_clear_filters"
+                                android:layout_width="wrap_content"
+                                android:layout_height="48dp"
+                                android:layout_marginTop="9dp"
+                                android:gravity="center"
+                                android:text="@string/mm_reset_filters"
+                                android:textSize="13sp" />
                         </LinearLayout>
-                        <Space android:id="@+id/menu_header_space" android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" android:visibility="gone" />
-                        <ImageButton android:id="@+id/btn_menu_search" android:layout_width="48dp" android:layout_height="48dp" android:padding="8dp" android:src="@drawable/ic_modmenu_search" android:contentDescription="@string/mod_menu_search_hint" android:visibility="gone" />
-                        <LinearLayout android:id="@+id/search_container" android:layout_width="0dp" android:layout_height="38dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="9dp" android:layout_weight="1" android:layout_marginStart="10dp" android:layout_marginEnd="6dp">
-                        <ImageView android:layout_width="13dp" android:layout_height="13dp" android:src="@drawable/ic_modmenu_search" android:importantForAccessibility="no" />
-                        <EditText android:id="@+id/search_input" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@null" android:hint="@string/mod_menu_search_hint" android:singleLine="true" android:imeOptions="actionDone" android:inputType="text" android:paddingStart="5dp" android:paddingEnd="2dp" android:textSize="13sp" android:includeFontPadding="false" />
-                        <ImageButton android:id="@+id/btn_clear_search" android:layout_width="40dp" android:layout_height="40dp" android:padding="8dp" android:src="@drawable/ic_modmenu_close" android:contentDescription="@string/mm_clear_search" android:visibility="gone" />
-                    </LinearLayout>
-                    <ImageButton android:id="@+id/btn_close_menu" android:layout_width="48dp" android:layout_height="48dp" android:padding="8dp" android:src="@drawable/ic_modmenu_close" android:contentDescription="@string/close" />
-                    </LinearLayout>
-                    <View android:id="@+id/menu_header_border" android:layout_width="match_parent" android:layout_height="1dp" />
-                    <LinearLayout android:id="@+id/filter_bar" android:layout_width="match_parent" android:layout_height="46dp" android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="10dp">
-                        <HorizontalScrollView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:scrollbars="none" android:overScrollMode="never">
-                            <LinearLayout android:layout_width="wrap_content" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="horizontal">
-                                <TextView android:id="@+id/filter_all" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginEnd="6dp" android:paddingStart="13dp" android:paddingEnd="13dp" android:gravity="center" android:text="@string/filter_all" android:textSize="13sp" android:clickable="true" android:focusable="true" android:includeFontPadding="false" />
-                                <TextView android:id="@+id/filter_favorites" android:layout_width="wrap_content" android:layout_height="34dp" android:layout_marginEnd="6dp" android:paddingStart="13dp" android:paddingEnd="13dp" android:gravity="center" android:text="@string/mod_menu_favorites" android:textSize="13sp" android:clickable="true" android:focusable="true" android:includeFontPadding="false" />
-                            </LinearLayout>
-                        </HorizontalScrollView>
-                        <TextView android:id="@+id/module_count_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="6dp" android:textSize="12sp" android:includeFontPadding="false" android:visibility="gone" />
-                    </LinearLayout>
-                    <LinearLayout android:id="@+id/compact_filter_bar" android:layout_width="match_parent" android:layout_height="46dp" android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone" android:paddingStart="10dp" android:paddingEnd="10dp">
-                        <TextView android:id="@+id/compact_filter_selector" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:gravity="center_vertical" android:paddingStart="9dp" android:paddingEnd="8dp" android:drawableEnd="@drawable/ic_modmenu_chevron" android:textSize="13sp" android:includeFontPadding="false" />
-                        <TextView android:id="@+id/compact_module_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="6dp" android:textSize="12sp" android:includeFontPadding="false" android:visibility="gone" />
-                    </LinearLayout>
-                    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-                        <FrameLayout android:id="@+id/modules_container" android:layout_width="match_parent" android:layout_height="match_parent">
-                            <androidx.recyclerview.widget.RecyclerView android:id="@+id/mods_grid_recycler" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingBottom="8dp" android:clipToPadding="false" android:scrollbars="vertical" android:overScrollMode="never" />
-                            <LinearLayout android:id="@+id/empty_state" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:padding="16dp" android:visibility="gone">
-                                <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_modmenu_search" android:importantForAccessibility="no" />
-                                <TextView android:id="@+id/empty_state_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:textSize="14sp" android:gravity="center" android:text="@string/mod_menu_no_mods" />
-                                <TextView android:id="@+id/menu_clear_filters" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginTop="9dp" android:gravity="center" android:text="@string/mm_reset_filters" android:textSize="13sp" />
-                            </LinearLayout>
-                        </FrameLayout>
-                        <ScrollView android:id="@+id/settings_container" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true" android:overScrollMode="never" android:visibility="gone">
-                            <LinearLayout android:id="@+id/menu_settings_content" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingBottom="18dp" />
-                        </ScrollView>
-                        <FrameLayout android:id="@+id/mod_config_container" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
-                            <FrameLayout android:id="@+id/mod_config_content" android:layout_width="match_parent" android:layout_height="match_parent" />
-                        </FrameLayout>
                     </FrameLayout>
-                </LinearLayout>
+
+                    <ScrollView
+                        android:id="@+id/settings_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fillViewport="true"
+                        android:overScrollMode="never"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:id="@+id/menu_settings_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="18dp" />
+                    </ScrollView>
+
+                    <FrameLayout
+                        android:id="@+id/mod_config_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:visibility="gone">
+
+                        <FrameLayout
+                            android:id="@+id/mod_config_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+                    </FrameLayout>
+                </FrameLayout>
             </LinearLayout>
         </org.levimc.launcher.core.mods.inbuilt.overlay.ModMenuSurface>
     </androidx.cardview.widget.CardView>
-    <androidx.cardview.widget.CardView android:id="@+id/hud_editor_tools" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|center_horizontal" android:layout_marginTop="10dp" android:visibility="gone" app:cardCornerRadius="18dp" app:cardElevation="12dp" app:cardUseCompatPadding="false">
-        <LinearLayout android:layout_width="304dp" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="14dp" android:paddingBottom="14dp">
 
-            <LinearLayout android:id="@+id/hud_editor_drag_handle" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="46dp" android:orientation="horizontal" android:gravity="center_vertical" android:contentDescription="@string/hud_editor_drag_description" android:clickable="true" android:focusable="true">
-                <View android:id="@+id/hud_editor_accent" android:layout_width="3dp" android:layout_height="32dp" />
-                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:orientation="vertical">
-                    <TextView android:id="@+id/hud_editor_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/mod_menu_hud_editor" android:textSize="15sp" android:includeFontPadding="false" />
-                    <TextView android:id="@+id/hud_editor_subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="@string/hud_editor_subtitle" android:textSize="11sp" android:maxLines="2" android:includeFontPadding="false" />
+    <androidx.cardview.widget.CardView
+        android:id="@+id/hud_editor_tools"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="10dp"
+        android:visibility="gone"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="12dp"
+        app:cardUseCompatPadding="false">
+
+        <LinearLayout
+            android:layout_width="304dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp">
+
+            <LinearLayout
+                android:id="@+id/hud_editor_drag_handle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="46dp"
+                android:clickable="true"
+                android:contentDescription="@string/hud_editor_drag_description"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/hud_editor_accent"
+                    android:layout_width="3dp"
+                    android:layout_height="32dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/hud_editor_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="@string/mod_menu_hud_editor"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/hud_editor_subtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:includeFontPadding="false"
+                        android:maxLines="2"
+                        android:text="@string/hud_editor_subtitle"
+                        android:textSize="11sp" />
                 </LinearLayout>
-                <ImageView android:id="@+id/hud_editor_grip" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginStart="8dp" android:src="@drawable/ic_drag_handle" android:importantForAccessibility="no" />
+
+                <ImageView
+                    android:id="@+id/hud_editor_grip"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="8dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_drag_handle" />
             </LinearLayout>
 
-            <View android:id="@+id/hud_editor_divider" android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="12dp" />
+            <View
+                android:id="@+id/hud_editor_divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp" />
 
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal" android:gravity="center_vertical">
-                <TextView android:id="@+id/text_hud_button_size" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/overlay_button_size" android:textSize="12sp" android:includeFontPadding="false" />
-                <TextView android:id="@+id/text_hud_button_size_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:includeFontPadding="false" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/text_hud_button_size"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:includeFontPadding="false"
+                    android:text="@string/overlay_button_size"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/text_hud_button_size_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:textSize="12sp" />
             </LinearLayout>
 
-            <SeekBar android:id="@+id/seekbar_hud_button_size" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="2dp" android:min="20" android:max="100" android:progress="56" />
+            <SeekBar
+                android:id="@+id/seekbar_hud_button_size"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="2dp"
+                android:max="100"
+                android:min="20"
+                android:progress="56" />
 
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal" android:baselineAligned="false">
-                <TextView android:id="@+id/btn_hud_reset" android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1" android:gravity="center" android:text="@string/hud_editor_reset" android:textSize="12sp" android:clickable="true" android:focusable="true" />
-                <TextView android:id="@+id/btn_hud_cancel" android:layout_width="0dp" android:layout_height="42dp" android:layout_marginStart="8dp" android:layout_weight="1" android:gravity="center" android:text="@string/cancel" android:textSize="12sp" android:clickable="true" android:focusable="true" />
-                <TextView android:id="@+id/btn_hud_save" android:layout_width="0dp" android:layout_height="42dp" android:layout_marginStart="8dp" android:layout_weight="1" android:gravity="center" android:text="@string/save" android:textSize="12sp" android:clickable="true" android:focusable="true" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btn_hud_reset"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/hud_editor_reset"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btn_hud_cancel"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/cancel"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btn_hud_save"
+                    android:layout_width="0dp"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/save"
+                    android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
     </androidx.cardview.widget.CardView>

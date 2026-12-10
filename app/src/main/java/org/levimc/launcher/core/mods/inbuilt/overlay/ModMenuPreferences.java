@@ -8,6 +8,12 @@ final class ModMenuPreferences {
 
     ModMenuPreferences(Context context) {
         prefs = context.getApplicationContext().getSharedPreferences("mod_menu_wind_appearance", Context.MODE_PRIVATE);
+        if (!prefs.getBoolean("wide_glass_layout_migrated", false)) {
+            SharedPreferences.Editor editor = prefs.edit();
+            if (prefs.getInt("width", 55) <= 60) editor.putInt("width", 84);
+            if (prefs.getInt("list_width", 52) <= 60) editor.putInt("list_width", 84);
+            editor.putBoolean("wide_glass_layout_migrated", true).apply();
+        }
     }
 
     int number(String key, int fallback, int min, int max) {
@@ -43,8 +49,8 @@ final class ModMenuPreferences {
     int elementRadius() { return number("element_radius", 12, 4, 18); }
     int radius() { return number("radius", 20, 8, 28); }
     int textScale() { return number("text_scale", 100, 85, 135); }
-    /** Default panel width is ~55% of the usable area so the menu opens compact, not full-screen. */
-    int width(boolean compact) { return number(compact ? "list_width" : "width", compact ? 52 : 55, 35, 100); }
+    /** Wide default keeps two-column module labels readable without filling the display. */
+    int width(boolean compact) { return number(compact ? "list_width" : "width", 84, 35, 100); }
     int height() { return number("height", 100, 55, 100); }
     int positionX() { return number("position_x", 500, 0, 1000); }
     int positionY() { return number("position_y", 500, 0, 1000); }

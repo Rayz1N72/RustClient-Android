@@ -1,16 +1,25 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.34",
-  "summary": "The mod menu now shows two modules per row, with a purple active switch and the existing panel background preserved.",
+  "headline": "RUST CLIENT v1.8.35",
+  "summary": "A wider violet-tinted glass module panel brings stronger background blur, clearer navigation, and labels that wrap instead of truncating.",
   "sections": [
     {
-      "title": "Mod menu updates",
+      "title": "Module panel redesign",
       "items": [
         {
-          "text": "Module tiles now use a compact two-column layout, with the toggle on the left."
+          "text": "Android 12+ devices with cross-window blur enabled blur the scene behind a translucent plum-and-violet glass panel; unsupported devices keep the layered tint fallback."
         },
         {
-          "text": "The active module switch is purple; existing panel and tile backgrounds remain unchanged."
+          "text": "The panel opens wider, keeps two modules per row, and wraps long names onto additional lines instead of clipping them."
+        },
+        {
+          "text": "The Favorites filter tab is removed; individual favorite controls remain available on module cards."
+        },
+        {
+          "text": "The logo, Modules, HUD Editor, and Settings move into a horizontal upper navigation; labels switch to icons on narrow panels."
+        },
+        {
+          "text": "Each module tile keeps its own glass density and soft elevation, with violet accents for enabled modules."
         }
       ]
     }
