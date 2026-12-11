@@ -21,6 +21,7 @@ import android.widget.TextView
 import org.levimc.launcher.R
 import org.levimc.launcher.core.mods.inbuilt.overlay.InbuiltOverlayManager
 import org.levimc.launcher.core.mods.inbuilt.nativemod.FpsMod
+import org.levimc.launcher.preloader.PreloaderInput
 import org.levimc.launcher.rust.RustCore
 
 /**
@@ -51,6 +52,7 @@ class RustClientOverlay(
         override fun run() {
             if (!hudRunning) return
             refreshHudValues()
+            applyRuntimeVisibility()
             handler.postDelayed(this, 250L)
         }
     }
@@ -126,6 +128,7 @@ class RustClientOverlay(
         if (!RustCore.isAvailable()) return
         updateReticle(RustCore.isModuleEnabled("crosshair"))
         updateKeystrokes(RustCore.isModuleEnabled("keystrokes"))
+        applyRuntimeVisibility()
     }
 
     private fun updateReticle(enabled: Boolean) {
@@ -280,6 +283,7 @@ class RustClientOverlay(
             addHudEditorMarker("crosshair", "Crosshair", dp(24f), dp(260f))
             addHudEditorMarker("keystrokes", "Keystrokes", dp(24f), dp(318f))
         }
+        applyRuntimeVisibility()
     }
 
     private fun addHudEditorMarker(id: String, label: String, x: Int, y: Int) {
@@ -341,6 +345,22 @@ class RustClientOverlay(
         cornerRadius = dp(18f).toFloat()
         setColor(Color.parseColor("#E615141F"))
         setStroke(dp(1f), Color.parseColor("#A78BFA"))
+    }
+
+    /** True only while the in-game HUD is active (no menu, no pause) - the same
+     *  signal InbuiltOverlayManager uses for the Java overlays. Keeps the Rust HUD
+     *  hidden on waiting/login screens and in the lobby. */
+    private fun isInGame(): Boolean = runCatching {
+        PreloaderInput.isHudScreenOpen() &&
+            !PreloaderInput.isShowingMenu() &&
+            !PreloaderInput.isPauseMenuOpen()
+    }.getOrDefault(false)
+
+    private fun applyRuntimeVisibility() {
+        val visibility = if (hudEditMode || isInGame()) View.VISIBLE else View.GONE
+        hudViews.values.forEach { if (it.visibility != visibility) it.visibility = visibility }
+        reticleView?.let { if (it.visibility != visibility) it.visibility = visibility }
+        keystrokesView?.let { if (it.visibility != visibility) it.visibility = visibility }
     }
 
     private fun startHudLoop() {
