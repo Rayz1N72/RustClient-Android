@@ -104,6 +104,10 @@ public final class InbuiltModuleProvider {
                 groupName));
 
         mods.addAll(loadRustCatalogMods(activity, stringsContext, manager, overlayManager, groupName, mods));
+        for (UnifiedMod m : mods) {
+            String r = rustHudAlias(m.getId());
+            if (r != null) RustCore.INSTANCE.setModuleEnabled(r, m.isEnabled());
+        }
         return mods;
     }
 
@@ -129,6 +133,12 @@ public final class InbuiltModuleProvider {
                 (mod, enabled) -> {
                     setEnabled(manager, mod, enabled);
                     RustCore.INSTANCE.setModuleEnabled(mod.getId(), enabled);
+                    String rustId = rustHudAlias(mod.getId());
+                    if (rustId != null) {
+                        RustCore.INSTANCE.setModuleEnabled(rustId, enabled);
+                        RustClientOverlay o = RustClientOverlay.getCurrent();
+                        if (o != null) o.onHudConfigChanged();
+                    }
                 },
                 (mod, config, value) -> setConfig(manager, mod, config, value),
                 ModIds.MORE_BUTTONS.equals(id) ? mod -> MoreButtonsEditor.show(activity, stringsContext) : null
@@ -549,6 +559,11 @@ public final class InbuiltModuleProvider {
             else extra.add(createRustBacked(stringsContext, def, groupName, nameRes, descRes));
         }
         return extra;
+    }
+    private static String rustHudAlias(String id) {
+        if (ModIds.FPS_DISPLAY.equals(id)) return "fps";
+        if (ModIds.CPS_DISPLAY.equals(id)) return "cps";
+        return null;
     }
     private static UnifiedMod createRustBacked(Context ctx, RustCore.ModuleDef def,
             String groupName, int nameRes, int descRes) {

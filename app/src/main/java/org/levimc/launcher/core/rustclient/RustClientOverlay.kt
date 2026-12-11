@@ -213,7 +213,7 @@ class RustClientOverlay(
         RustCore.hudSnapshot().forEach { value ->
             // The editor must expose every HUD item, including disabled items.
             // During gameplay only enabled values are rendered.
-            if (!value.enabled && !hudEditMode) return@forEach
+            if (!hudEditMode && (!value.enabled || !value.available)) return@forEach
             val text = TextView(activity).apply {
                 text = if (value.enabled) value.value
                 else "✦ ${value.label}  •  OFF  •  tap to enable"
@@ -380,7 +380,9 @@ class RustClientOverlay(
         }
         RustCore.sampleCps(SystemClock.elapsedRealtime())
         RustCore.hudSnapshot().forEach { value ->
-            hudViews[value.id]?.text = value.value
+            val v = hudViews[value.id] ?: return@forEach
+            if (value.available) { v.text = value.value; v.visibility = View.VISIBLE }
+            else if (!hudEditMode) v.visibility = View.GONE
         }
     }
 
