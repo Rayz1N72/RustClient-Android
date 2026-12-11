@@ -286,20 +286,27 @@ class RustClientOverlay(
         RustCore.hudSnapshot().forEach { value ->
             hudOpacityCache[value.id] =
                 (RustCore.moduleSetting(value.id, "opacity", 100) as? Number)?.toInt()?.coerceIn(10, 100) ?: 100
-            // The editor must expose every HUD item, including disabled items.
-            // During gameplay only enabled values are rendered.
-            if (!hudEditMode && (!value.enabled || !value.available)) return@forEach
-            // BUG 5: an active Java FPS/CPS card fully replaces the Rust element.
+            // v1.8.63: the MODULE toggle is authoritative. The native HUD-config
+            // `enabled` flag defaults to fps-only and is never synced to modules,
+            // so relying on it hid ping/reach/coords even when enabled.
+            val enabled = RustCore.isModuleEnabled(value.id)
+            // Editor exposes every HUD item; gameplay renders every enabled module
+            // even before live data arrives (native supplies a "--" placeholder).
+            if (!hudEditMode && !enabled) return@forEach
             if (!hudEditMode && isJavaCardActive(value.id)) return@forEach
+            val live = value.available
             val text = TextView(activity).apply {
-                text = if (value.enabled) formatHudText(value.id, value.value)
-                else "✦ ${value.label}  •  OFF  •  tap to enable"
+                text = when {
+                    !enabled -> "✦ ${value.label}  •  OFF  •  tap to enable"
+                    live -> formatHudText(value.id, value.value)
+                    else -> "${value.label}  ·  ${value.value}"
+                }
                 setTextColor(Color.parseColor("#F5F3FF"))
                 setTypeface(Typeface.create("monospace", Typeface.NORMAL))
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f * value.scale)
                 setPadding(dp(10f), dp(5f), dp(10f), dp(5f))
                 background = hudBackground(value.style, value.id)
-                alpha = moduleOpacity(value.id, value.enabled)
+                alpha = moduleOpacity(value.id, enabled) * (if (enabled && !live) 0.6f else 1f)
             }
             val params = WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
@@ -336,7 +343,9 @@ class RustClientOverlay(
                         true
                     }
                     MotionEvent.ACTION_UP -> {
-                        if (!value.enabled && hudEditMode) {
+                        val moved = Math.abs(params.x - startX) > dp(6f) ||
+                            Math.abs(params.y - startY) > dp(6f)
+                        if (!moved && !enabled) {
                             RustCore.setModuleEnabled(value.id, true)
                         } else {
                             RustCore.setHudElement(
@@ -356,13 +365,8 @@ class RustClientOverlay(
             hudViews[value.id] = text
         }
         if (hudEditMode) {
-            // Crosshair and Keystrokes are custom overlays rather than HudValue
-            // entries. Give them explicit, draggable editor markers so they can
-            // never disappear from the HUD editor.
             addHudEditorMarker("crosshair", "Crosshair", dp(24f), dp(260f))
             addHudEditorMarker("keystrokes", "Keystrokes", dp(24f), dp(318f))
-            // BUG 2: every other catalog module without a HUD view also gets a
-            // draggable "editor:$id" marker so the editor lists the full catalog.
             var markerY = dp(376f)
             RustCore.modules().forEach { def ->
                 val id = def.id
@@ -492,23 +496,27 @@ class RustClientOverlay(
         RustCore.sampleCps(SystemClock.elapsedRealtime())
         var needsRebuild = false
         RustCore.hudSnapshot().forEach { value ->
-            // BUG 5: suppress the Rust element while the Java card is active.
+            val enabled = RustCore.isModuleEnabled(value.id)
             val javaActive = isJavaCardActive(value.id)
-            val suppress = javaActive || !value.enabled || !value.available
+            // v1.8.63: only disabled modules / active Java cards are suppressed.
+            // An enabled module stays visible even without live data (placeholder).
+            val suppress = !enabled || javaActive
             if (suppress) hiddenHudIds.add(value.id) else hiddenHudIds.remove(value.id)
             val v = hudViews[value.id]
             if (v == null) {
-                // BUG 1: data may arrive after the module was enabled (ping,
-                // coords, reach); create the missing view once it can show.
-                if (!hudEditMode && value.enabled && value.available && !javaActive) needsRebuild = true
+                if (!hudEditMode && enabled && !javaActive) needsRebuild = true
                 return@forEach
             }
-            if (value.enabled) {
-                v.text = formatHudText(value.id, value.value)
-                v.alpha = moduleOpacity(value.id, true)
-            } else if (hudEditMode) {
-                v.text = "✦ ${value.label}  •  OFF  •  tap to enable"
-                v.alpha = moduleOpacity(value.id, false)
+            when {
+                !enabled && hudEditMode -> {
+                    v.text = "✦ ${value.label}  •  OFF  •  tap to enable"
+                    v.alpha = moduleOpacity(value.id, false)
+                }
+                enabled -> {
+                    v.text = if (value.available) formatHudText(value.id, value.value)
+                        else "${value.label}  ·  ${value.value}"
+                    v.alpha = moduleOpacity(value.id, true) * (if (value.available) 1f else 0.6f)
+                }
             }
         }
         if (needsRebuild) rebuildHud()

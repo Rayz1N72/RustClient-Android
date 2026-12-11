@@ -1,38 +1,27 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.62",
-  "summary": "6 hata düzeltmesi ve tüm modüller için detaylı, kalıcı ayarlar.",
+  "headline": "RUST CLIENT v1.8.63",
+  "summary": "HUD görünürlük düzeltmesi: ping/reach/coords ve tüm modüller artık aktif edilince hem oyunda hem HUD düzenleyicide görünüyor.",
   "sections": [
     {
-      "title": "Görünürlük Düzeltmeleri",
+      "title": "HUD Görünürlük Düzeltmesi",
       "items": [
         {
-          "text": "Modül açıldığında HUD öğeleri artık anında görünüyor; verisi sonradan gelen ping/coords/reach öğeleri de veri gelir gelmez ekleniyor."
+          "text": "Kök neden: modül açma/kapama, native HUD-config 'enabled' bayrağıyla eşitlenmiyordu (varsayılan sadece FPS). Artık modül anahtarı esas alınıyor."
         },
         {
-          "text": "HUD düzenleyici artık tüm modülleri sürüklenebilir marker olarak gösteriyor; marker konumları kalıcı olarak kaydediliyor."
+          "text": "Ping/Reach/Coords aktif edilince veri gelmese bile görünüyor: native '--' placeholder'ı gösteriliyor, gerçek veri gelince otomatik güncelleniyor."
         },
         {
-          "text": "Java FPS/CPS kartı açıkken Rust HUD öğesi gizleniyor — çift görünüm giderildi."
+          "text": "HUD düzenleyicide tüm modüller koşulsuz görünür ve sürüklenebilir; dokunarak etkinleştirme artık oyun içine de yansıyor."
         }
       ]
     },
     {
-      "title": "Keystrokes Dokunmatik Desteği",
+      "title": "Önceki Sürümden Korunanlar",
       "items": [
         {
-          "text": "Yeni 'Dokunmatik girişi göster' ayarı ile ekrandaki dokunmatik kontroller Keystrokes üzerinde yaklaşık olarak vurgulanıyor (yön, zıplama, eğilme)."
-        }
-      ]
-    },
-    {
-      "title": "Kalıcı ve Detaylı Ayarlar",
-      "items": [
-        {
-          "text": "Ayarlar artık açılışta Rust çekirdeğinden okunuyor, değişimde doğru tipte kaydediliyor ve panel kapanışında diske yazılıyor — sıfırlanma sorunu çözüldü."
-        },
-        {
-          "text": "Crosshair, keystrokes, reach, ping, coords ve config_autosave için boyut, renk, opaklık, ölçek, konum ve davranış ayarları eklendi; 16 dile çevrildi."
+          "text": "v1.8.62'deki 6 hata düzeltmesi ve detaylı modül ayarları (16 dil) aynen korundu."
         }
       ]
     }
