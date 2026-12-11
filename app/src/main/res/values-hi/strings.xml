@@ -1257,6 +1257,8 @@
     <string name="rust_gui_module_coords_description">गेम डेटा उपलब्ध होने पर आपकी स्थिति दिखाता है।</string>
     <string name="rust_gui_module_coords_name">निर्देशांक</string>
     <string name="rust_gui_module_cps_description">खेलते समय प्रति सेकंड टच टैप गिनता है।</string>
+    <string name="rust_gui_module_reach_name">रीच डिस्प्ले</string>
+    <string name="rust_gui_module_reach_description">ब्लॉकों में वर्तमान रीच दूरी दिखाता है।</string>
     <string name="rust_gui_module_cps_name">CPS काउंटर</string>
     <string name="rust_gui_profile_delete">हटाएँ</string>
     <string name="rust_gui_no_match">इस खोज से कोई मॉड्यूल नहीं मिला।</string>

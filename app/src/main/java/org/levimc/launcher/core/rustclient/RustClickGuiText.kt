@@ -8,6 +8,7 @@ internal object RustClickGuiText {
     private val moduleNameResources = mapOf(
         "fps" to R.string.rust_gui_module_fps_name,
         "cps" to R.string.rust_gui_module_cps_name,
+        "reach" to R.string.rust_gui_module_reach_name,
         "crosshair" to R.string.rust_gui_module_crosshair_name,
         "keystrokes" to R.string.rust_gui_module_keystrokes_name,
         "ping" to R.string.rust_gui_module_ping_name,
@@ -31,6 +32,7 @@ internal object RustClickGuiText {
     private val moduleDescriptionResources = mapOf(
         "fps" to R.string.rust_gui_module_fps_description,
         "cps" to R.string.rust_gui_module_cps_description,
+        "reach" to R.string.rust_gui_module_reach_description,
         "crosshair" to R.string.rust_gui_module_crosshair_description,
         "keystrokes" to R.string.rust_gui_module_keystrokes_description,
         "ping" to R.string.rust_gui_module_ping_description,

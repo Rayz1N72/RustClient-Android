@@ -1270,6 +1270,8 @@
     <string name="rust_gui_module_coords_description">يعرض موقعك عند توفر بيانات اللعبة.</string>
     <string name="rust_gui_module_coords_name">الإحداثيات</string>
     <string name="rust_gui_module_cps_description">يحسب نقرات اللمس في الثانية أثناء اللعب.</string>
+    <string name="rust_gui_module_reach_name">عرض المدى</string>
+    <string name="rust_gui_module_reach_description">يعرض مسافة المدى الحالية بالكتل.</string>
     <string name="rust_gui_module_cps_name">عداد CPS</string>
     <string name="rust_gui_profile_delete">حذف</string>
     <string name="rust_gui_no_match">لا توجد وحدات تطابق هذا البحث.</string>

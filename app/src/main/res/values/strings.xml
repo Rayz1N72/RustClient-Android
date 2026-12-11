@@ -1273,6 +1273,8 @@
     <string name="rust_gui_module_fps_description">Shows the actual frame rate reported by the game.</string>
     <string name="rust_gui_module_cps_name">CPS Counter</string>
     <string name="rust_gui_module_cps_description">Counts touch taps per second while you play.</string>
+    <string name="rust_gui_module_reach_name">Reach Display</string>
+    <string name="rust_gui_module_reach_description">Shows the current reach distance in blocks.</string>
     <string name="rust_gui_module_crosshair_name">Crosshair</string>
     <string name="rust_gui_module_crosshair_description">Shows a configurable reticle at screen center.</string>
     <string name="rust_gui_module_keystrokes_name">Keystrokes</string>

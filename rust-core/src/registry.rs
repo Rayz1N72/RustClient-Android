@@ -63,6 +63,15 @@ pub fn module_catalog() -> Vec<ModuleDef> {
             None,
         ),
         module(
+            "reach",
+            "Reach Display",
+            "Shows the current reach distance in blocks.",
+            Category::Hud,
+            false,
+            Some(HudElement::Reach),
+            None,
+        ),
+        module(
             "crosshair",
             "Crosshair",
             "Shows a configurable reticle at the center of the game screen.",
@@ -288,7 +297,7 @@ mod tests {
     }
 
     #[test]
-    fn catalog_contains_all_twenty_modules() {
-        assert_eq!(module_catalog().len(), 20);
+    fn catalog_contains_all_twentyone_modules() {
+        assert_eq!(module_catalog().len(), 21);
     }
 }

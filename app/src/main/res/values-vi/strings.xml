@@ -1255,6 +1255,8 @@
     <string name="rust_gui_module_coords_description">Hiển thị vị trí của bạn khi có dữ liệu trò chơi.</string>
     <string name="rust_gui_module_coords_name">Tọa độ</string>
     <string name="rust_gui_module_cps_description">Đếm số lần chạm mỗi giây khi chơi.</string>
+    <string name="rust_gui_module_reach_name">Hiển thị tầm với</string>
+    <string name="rust_gui_module_reach_description">Hiển thị khoảng cách tầm với hiện tại theo khối.</string>
     <string name="rust_gui_module_cps_name">Bộ đếm CPS</string>
     <string name="rust_gui_profile_delete">Xóa</string>
     <string name="rust_gui_no_match">Không có mô-đun nào khớp với tìm kiếm.</string>

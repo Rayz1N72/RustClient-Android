@@ -1,7 +1,7 @@
 //! Runtime HUD values.
 //!
 //! FPS is derived from real frame timestamps, CPS from real touch timestamps.
-//! Ping and coordinates are only reported when the caller supplies a sample;
+//! Ping, coordinates and reach are only reported when the caller supplies a sample;
 //! otherwise the element reports `available: false` instead of inventing data.
 
 use crate::model::{HudConfig, HudElement};
@@ -168,6 +168,7 @@ pub struct HudRuntime {
     pub cps: CpsMeter,
     pub ping: PingMeter,
     pub coords: Option<Coordinates>,
+    pub reach: Option<f32>,
 }
 
 impl HudRuntime {
@@ -185,6 +186,10 @@ impl HudRuntime {
                 HudElement::Coords => match &self.coords {
                     Some(coords) => (coords.format(), true),
                     None => ("X --  Y --  Z --".to_string(), false),
+                },
+                HudElement::Reach => match self.reach {
+                    Some(blocks) => (format!("{blocks:.1} blocks"), true),
+                    None => ("-- blocks".to_string(), false),
                 },
             };
             values.push(HudValue {
@@ -292,6 +297,20 @@ mod tests {
             z: -8.26,
         };
         assert_eq!(coords.format(), "X 12.3  Y 64.0  Z -8.3");
+    }
+
+    #[test]
+    fn reach_reports_only_real_samples() {
+        let config = HudConfig::default();
+        let mut runtime = HudRuntime::default();
+        let snapshot = runtime.snapshot(&config);
+        let reach = snapshot.iter().find(|v| v.id == "reach").unwrap();
+        assert!(!reach.available);
+        runtime.reach = Some(3.0);
+        let snapshot = runtime.snapshot(&config);
+        let reach = snapshot.iter().find(|v| v.id == "reach").unwrap();
+        assert_eq!(reach.value, "3.0 blocks");
+        assert!(reach.available);
     }
 
     #[test]

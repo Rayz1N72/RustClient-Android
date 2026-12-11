@@ -327,6 +327,10 @@ class RustClickGuiOverlay(
             "hud", false, "cps", null
         ),
         RustCore.ModuleDef(
+            "reach", "Reach Display", "Shows the current reach distance in blocks.",
+            "hud", false, "reach", null
+        ),
+        RustCore.ModuleDef(
             "crosshair", "Crosshair", "Shows a configurable reticle at the center of the game screen.",
             "hud", false, null, null
         ),

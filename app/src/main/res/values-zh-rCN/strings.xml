@@ -1256,6 +1256,8 @@
     <string name="rust_gui_module_coords_description">有游戏数据时显示你的位置。</string>
     <string name="rust_gui_module_coords_name">坐标</string>
     <string name="rust_gui_module_cps_description">统计游戏中每秒的触屏点击次数。</string>
+    <string name="rust_gui_module_reach_name">触及距离显示</string>
+    <string name="rust_gui_module_reach_description">以方块为单位显示当前触及距离。</string>
     <string name="rust_gui_module_cps_name">CPS 计数器</string>
     <string name="rust_gui_profile_delete">删除</string>
     <string name="rust_gui_no_match">没有匹配的模块。</string>

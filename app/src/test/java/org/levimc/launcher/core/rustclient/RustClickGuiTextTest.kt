@@ -10,7 +10,7 @@ class RustClickGuiTextTest {
     @Test
     fun everyCoreModuleHasLocalizedNameAndDescriptionResources() {
         val moduleIds = listOf(
-            "fps", "cps", "ping", "coords", "auto_sprint", "zoom", "snaplook",
+            "fps", "cps", "reach", "ping", "coords", "auto_sprint", "zoom", "snaplook",
             "camera_perspective", "quick_drop", "fps_unlocker", "config_autosave"
         )
 

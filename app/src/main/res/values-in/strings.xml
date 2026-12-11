@@ -1255,6 +1255,8 @@
     <string name="rust_gui_module_coords_description">Menampilkan posisi Anda jika data game tersedia.</string>
     <string name="rust_gui_module_coords_name">Koordinat</string>
     <string name="rust_gui_module_cps_description">Menghitung ketukan layar per detik saat bermain.</string>
+    <string name="rust_gui_module_reach_name">Tampilan Jangkauan</string>
+    <string name="rust_gui_module_reach_description">Menampilkan jarak jangkauan saat ini dalam blok.</string>
     <string name="rust_gui_module_cps_name">Penghitung CPS</string>
     <string name="rust_gui_profile_delete">Hapus</string>
     <string name="rust_gui_no_match">Tidak ada modul yang cocok dengan pencarian ini.</string>

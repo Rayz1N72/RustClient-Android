@@ -1256,6 +1256,8 @@
     <string name="rust_gui_module_coords_description">ゲームデータが利用可能な場合、現在位置を表示します。</string>
     <string name="rust_gui_module_coords_name">座標</string>
     <string name="rust_gui_module_cps_description">プレイ中の1秒あたりのタップ数を数えます。</string>
+    <string name="rust_gui_module_reach_name">リーチ表示</string>
+    <string name="rust_gui_module_reach_description">現在のリーチ距離をブロック数で表示します。</string>
     <string name="rust_gui_module_cps_name">CPSカウンター</string>
     <string name="rust_gui_profile_delete">削除</string>
     <string name="rust_gui_no_match">該当するモジュールはありません。</string>

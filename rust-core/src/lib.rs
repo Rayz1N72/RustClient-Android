@@ -168,6 +168,17 @@ impl ClientCore {
         self.hud.coords = None;
     }
 
+    /// Accepts the real reach distance (in blocks) reported by the game process.
+    pub fn set_reach(&mut self, blocks: f32) {
+        if blocks.is_finite() {
+            self.hud.reach = Some(blocks.clamp(0.0, 64.0));
+        }
+    }
+
+    pub fn clear_reach(&mut self) {
+        self.hud.reach = None;
+    }
+
     pub fn hud_json(&self) -> String {
         serde_json::to_string(&self.hud.snapshot(&self.store.config().hud))
             .unwrap_or_else(|_| "[]".to_string())
@@ -266,6 +277,8 @@ mod tests {
         assert!(core.set_module_enabled("cps", true));
         assert!(core.is_module_enabled("cps"));
         assert!(core.config().hud.element(HudElement::Cps).enabled);
+        assert!(core.set_module_enabled("reach", true));
+        assert!(core.config().hud.element(HudElement::Reach).enabled);
         assert!(!core.set_module_enabled("does-not-exist", true));
         let _ = fs::remove_dir_all(dir);
     }
@@ -345,7 +358,7 @@ mod tests {
         let json = core.set_gui(true, None, "");
         let modules: Vec<model::ModuleDef> = serde_json::from_str(&json).unwrap();
         assert_eq!(modules.len(), registry::module_catalog().len());
-        assert_eq!(modules.len(), 20);
+        assert_eq!(modules.len(), 21);
         assert!(json.contains("\"toggle_hud\""));
         assert!(json.contains("\"chick_pet\""));
         let _ = fs::remove_dir_all(dir);

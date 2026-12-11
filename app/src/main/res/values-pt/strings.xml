@@ -1256,6 +1256,8 @@
     <string name="rust_gui_module_coords_description">Mostra sua posição quando os dados do jogo estão disponíveis.</string>
     <string name="rust_gui_module_coords_name">Coordenadas</string>
     <string name="rust_gui_module_cps_description">Conta os toques por segundo durante o jogo.</string>
+    <string name="rust_gui_module_reach_name">Indicador de alcance</string>
+    <string name="rust_gui_module_reach_description">Mostra a distância de alcance atual em blocos.</string>
     <string name="rust_gui_module_cps_name">Contador de CPS</string>
     <string name="rust_gui_profile_delete">Excluir</string>
     <string name="rust_gui_no_match">Nenhum módulo corresponde à pesquisa.</string>

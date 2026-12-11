@@ -1265,6 +1265,8 @@
     <string name="rust_gui_module_coords_description">Показывает ваше местоположение, если данные игры доступны.</string>
     <string name="rust_gui_module_coords_name">Координаты</string>
     <string name="rust_gui_module_cps_description">Подсчитывает касания в секунду во время игры.</string>
+    <string name="rust_gui_module_reach_name">Индикатор дистанции</string>
+    <string name="rust_gui_module_reach_description">Показывает текущую дистанцию взаимодействия в блоках.</string>
     <string name="rust_gui_module_cps_name">Счётчик CPS</string>
     <string name="rust_gui_profile_delete">Удалить</string>
     <string name="rust_gui_no_match">Модули не найдены.</string>

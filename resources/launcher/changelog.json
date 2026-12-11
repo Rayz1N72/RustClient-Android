@@ -1,16 +1,24 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.46",
-  "summary": "Ensures mandatory HUD modules always appear directly in the ClickGUI panel.",
+  "headline": "RUST CLIENT v1.8.58",
+  "summary": "Adds the Reach Display HUD module on top of the stable v1.8.53 base.",
   "sections": [
     {
-      "title": "Complete ClickGUI module panel",
+      "title": "New module: Reach Display",
       "items": [
         {
-          "text": "The panel now merges a mandatory HUD fallback catalog with the native catalog, so FPS, CPS, Crosshair, Keystrokes, Ping, and Coordinates cannot disappear when an older native library returns incomplete data."
+          "text": "Reach Display joins the HUD category (21 modules total) and reports the reach distance in blocks, showing \"-- blocks\" until the game supplies a real sample."
         },
         {
-          "text": "Native module entries remain authoritative and are deduplicated by module ID, preserving their live enabled state and behavior."
+          "text": "The HUD editor, ClickGUI settings and all 16 supported languages include the new module."
+        }
+      ]
+    },
+    {
+      "title": "Stable base",
+      "items": [
+        {
+          "text": "This release is built directly on the verified v1.8.53 codebase; the experimental v1.8.54-v1.8.57 changes are not included."
         }
       ]
     }

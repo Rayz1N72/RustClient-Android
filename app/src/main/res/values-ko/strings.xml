@@ -1256,6 +1256,8 @@
     <string name="rust_gui_module_coords_description">게임 데이터를 사용할 수 있을 때 현재 위치를 표시합니다.</string>
     <string name="rust_gui_module_coords_name">좌표</string>
     <string name="rust_gui_module_cps_description">플레이 중 초당 터치 횟수를 셉니다.</string>
+    <string name="rust_gui_module_reach_name">리치 표시</string>
+    <string name="rust_gui_module_reach_description">현재 리치 거리를 블록 단위로 표시합니다.</string>
     <string name="rust_gui_module_cps_name">CPS 표시기</string>
     <string name="rust_gui_profile_delete">삭제</string>
     <string name="rust_gui_no_match">검색 결과와 일치하는 모듈이 없습니다.</string>

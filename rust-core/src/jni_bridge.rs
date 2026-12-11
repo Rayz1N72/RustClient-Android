@@ -205,6 +205,23 @@ pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeClearCoordin
 }
 
 #[no_mangle]
+pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeSetReach(
+    _env: JNIEnv,
+    _class: JClass,
+    reach_cm: jint,
+) {
+    with_core(|core| core.set_reach(reach_cm.max(0) as f32 / 100.0));
+}
+
+#[no_mangle]
+pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeClearReach(
+    _env: JNIEnv,
+    _class: JClass,
+) {
+    with_core(|core| core.clear_reach());
+}
+
+#[no_mangle]
 pub extern "system" fn Java_org_levimc_launcher_rust_RustCore_nativeHudSnapshot(
     mut env: JNIEnv,
     _class: JClass,

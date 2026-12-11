@@ -1256,6 +1256,8 @@
     <string name="rust_gui_module_coords_description">แสดงตำแหน่งของคุณเมื่อมีข้อมูลจากเกม</string>
     <string name="rust_gui_module_coords_name">พิกัด</string>
     <string name="rust_gui_module_cps_description">นับจำนวนครั้งที่แตะต่อวินาทีขณะเล่น</string>
+    <string name="rust_gui_module_reach_name">แสดงระยะเอื้อม</string>
+    <string name="rust_gui_module_reach_description">แสดงระยะเอื้อมปัจจุบันเป็นจำนวนบล็อก</string>
     <string name="rust_gui_module_cps_name">ตัวนับ CPS</string>
     <string name="rust_gui_profile_delete">ลบ</string>
     <string name="rust_gui_no_match">ไม่มีโมดูลที่ตรงกับการค้นหานี้</string>

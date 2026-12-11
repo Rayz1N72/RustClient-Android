@@ -1262,6 +1262,8 @@
     <string name="rust_gui_module_coords_description">Oyun verileri mevcut olduğunda konumunu gösterir.</string>
     <string name="rust_gui_module_coords_name">Koordinatlar</string>
     <string name="rust_gui_module_cps_description">Oynarken saniyedeki dokunma tıklamalarını sayar.</string>
+    <string name="rust_gui_module_reach_name">Menzil Göstergesi</string>
+    <string name="rust_gui_module_reach_description">Mevcut menzil mesafesini blok cinsinden gösterir.</string>
     <string name="rust_gui_module_cps_name">CPS Sayacı</string>
     <string name="rust_gui_module_crosshair_name">Nişangâh</string>
     <string name="rust_gui_module_crosshair_description">Ekranın ortasında özelleştirilebilir nişangâh gösterir.</string>

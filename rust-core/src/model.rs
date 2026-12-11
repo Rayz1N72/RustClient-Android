@@ -47,14 +47,16 @@ pub enum HudElement {
     Cps,
     Ping,
     Coords,
+    Reach,
 }
 
 impl HudElement {
-    pub const ALL: [HudElement; 4] = [
+    pub const ALL: [HudElement; 5] = [
         HudElement::Fps,
         HudElement::Cps,
         HudElement::Ping,
         HudElement::Coords,
+        HudElement::Reach,
     ];
 
     pub fn id(self) -> &'static str {
@@ -63,6 +65,7 @@ impl HudElement {
             HudElement::Cps => "cps",
             HudElement::Ping => "ping",
             HudElement::Coords => "coords",
+            HudElement::Reach => "reach",
         }
     }
 
@@ -79,6 +82,7 @@ impl HudElement {
             HudElement::Cps => "CPS",
             HudElement::Ping => "Ping",
             HudElement::Coords => "Coordinates",
+            HudElement::Reach => "Reach",
         }
     }
 }

@@ -148,6 +148,15 @@ object RustCore {
         if (available) nativeClearCoordinates()
     }
 
+    /** Real reach distance in blocks, reported by the game process. */
+    fun setReach(blocks: Double) {
+        if (available) nativeSetReach((blocks * 100).toInt().coerceIn(0, 6400))
+    }
+
+    fun clearReach() {
+        if (available) nativeClearReach()
+    }
+
     fun hudSnapshot(): List<HudValue> {
         if (!available) return emptyList()
         return runCatching {
@@ -236,6 +245,8 @@ object RustCore {
     private external fun nativePushPing(millis: Int)
     private external fun nativeSetCoordinates(x: Double, y: Double, z: Double)
     private external fun nativeClearCoordinates()
+    private external fun nativeSetReach(reachCm: Int)
+    private external fun nativeClearReach()
     private external fun nativeHudSnapshot(): String
     private external fun nativeSetGui(open: Boolean, category: String, query: String): String
     private external fun nativeSaveProfile(name: String): String
