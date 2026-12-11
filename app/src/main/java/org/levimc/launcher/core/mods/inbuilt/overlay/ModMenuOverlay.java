@@ -905,6 +905,8 @@ public class ModMenuOverlay {
             overlayManager.setHudEditorSelectionListener(this::updateHudEditorSizeControls);
             overlayManager.setHudEditorMode(true);
         }
+        RustClientOverlay rust = RustClientOverlay.getCurrent();
+        if (rust != null) rust.setHudEditorMode(true);
     }
 
     private void exitHudEditorMode(View modMenuContainer, View hudEditorTools) {
@@ -939,6 +941,8 @@ public class ModMenuOverlay {
             overlayManager.setHudEditorMode(false);
             overlayManager.setHudEditorSelectionListener(null);
         }
+        RustClientOverlay rust = RustClientOverlay.getCurrent();
+        if (rust != null) rust.setHudEditorMode(false);
         showModulesSection();
         applyAppearance();
         overlayView.post(this::updateMenuGeometry);

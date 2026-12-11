@@ -13,12 +13,25 @@ import org.levimc.launcher.core.mods.inbuilt.model.ModIds;
 import org.levimc.launcher.core.mods.inbuilt.overlay.InbuiltOverlayManager;
 import org.levimc.launcher.core.mods.inbuilt.overlay.MoreButtonsEditor;
 
+import org.levimc.launcher.core.rustclient.RustClientOverlay;
+import org.levimc.launcher.rust.RustCore;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public final class InbuiltModuleProvider {
     private static final String GROUP_ID = "inbuilt";
     private static final String MOD_ID = "inbuilt";
+
+    private static final Set<String> RUST_NATIVE_BACKED = new HashSet<>(Arrays.asList(
+            ModIds.FPS_UNLOCKER, ModIds.VIRTUAL_CURSOR, ModIds.POJAV_CONTROLS,
+            ModIds.CHICK_PET, ModIds.MORE_BUTTONS));
+    private static final Set<String> RUST_COVERED_BY_NATIVE = new HashSet<>(Arrays.asList(
+            "fps", "cps", ModIds.AUTO_SPRINT, ModIds.ZOOM, ModIds.SNAPLOOK, ModIds.GYRO,
+            ModIds.CAMERA_PERSPECTIVE, ModIds.QUICK_DROP, ModIds.TOGGLE_HUD, ModIds.HOTBAR_SLOT));
 
     private static final String CFG_OVERLAY_SIZE = "overlay_size";
     private static final String CFG_OVERLAY_OPACITY = "overlay_opacity";
@@ -90,6 +103,7 @@ public final class InbuiltModuleProvider {
                 R.string.inbuilt_mod_hotbar_slot, R.string.inbuilt_mod_hotbar_slot_desc,
                 groupName));
 
+        mods.addAll(loadRustCatalogMods(activity, stringsContext, manager, overlayManager, groupName, mods));
         return mods;
     }
 
@@ -112,7 +126,10 @@ public final class InbuiltModuleProvider {
                 customConfig,
                 GROUP_ID,
                 groupName,
-                (mod, enabled) -> setEnabled(manager, mod, enabled),
+                (mod, enabled) -> {
+                    setEnabled(manager, mod, enabled);
+                    RustCore.INSTANCE.setModuleEnabled(mod.getId(), enabled);
+                },
                 (mod, config, value) -> setConfig(manager, mod, config, value),
                 ModIds.MORE_BUTTONS.equals(id) ? mod -> MoreButtonsEditor.show(activity, stringsContext) : null
         );
@@ -511,5 +528,79 @@ public final class InbuiltModuleProvider {
 
     private static boolean parseBoolean(String value) {
         return "true".equalsIgnoreCase(value) || "1".equals(value);
+    }
+
+    private static List<UnifiedMod> loadRustCatalogMods(Activity activity, Context stringsContext,
+            InbuiltModManager manager, InbuiltOverlayManager overlayManager,
+            String groupName, List<UnifiedMod> existing) {
+        Set<String> present = new HashSet<>();
+        for (UnifiedMod mod : existing) present.add(mod.getId());
+        List<RustCore.ModuleDef> catalog = RustCore.INSTANCE.modules();
+        if (catalog.isEmpty()) catalog = fallbackRustCatalog();
+        List<UnifiedMod> extra = new ArrayList<>();
+        for (RustCore.ModuleDef def : catalog) {
+            String id = def.getId();
+            if (present.contains(id) || RUST_COVERED_BY_NATIVE.contains(id)) continue;
+            present.add(id);
+            int nameRes = rustNameRes(id), descRes = rustDescriptionRes(id);
+            if (nameRes == 0 || descRes == 0) continue;
+            if (RUST_NATIVE_BACKED.contains(id))
+                extra.add(create(activity, stringsContext, manager, overlayManager, id, nameRes, descRes, groupName));
+            else extra.add(createRustBacked(stringsContext, def, groupName, nameRes, descRes));
+        }
+        return extra;
+    }
+    private static UnifiedMod createRustBacked(Context ctx, RustCore.ModuleDef def,
+            String groupName, int nameRes, int descRes) {
+        String id = def.getId();
+        return new UnifiedMod(id, ctx.getString(nameRes), ctx.getString(descRes), MOD_ID,
+                UnifiedMod.Source.INBUILT, RustCore.INSTANCE.isModuleEnabled(id),
+                new ArrayList<>(), false, GROUP_ID, groupName,
+                (mod, enabled) -> {
+                    RustCore.INSTANCE.setModuleEnabled(mod.getId(), enabled);
+                    RustClientOverlay o = RustClientOverlay.getCurrent();
+                    if (o != null) { o.onModuleToggle(mod.getId(), enabled); o.onHudConfigChanged(); }
+                },
+                (mod, config, value) -> { });
+    }
+    private static List<RustCore.ModuleDef> fallbackRustCatalog() {
+        List<RustCore.ModuleDef> c = new ArrayList<>();
+        for (String id : new String[]{"reach","crosshair","keystrokes","ping","coords","config_autosave",
+                ModIds.FPS_UNLOCKER, ModIds.VIRTUAL_CURSOR, ModIds.POJAV_CONTROLS,
+                ModIds.CHICK_PET, ModIds.MORE_BUTTONS})
+            c.add(new RustCore.ModuleDef(id, id, "", "client", false, null, null));
+        return c;
+    }
+    private static int rustNameRes(String id) {
+        switch (id) {
+            case "reach": return R.string.rust_gui_module_reach_name;
+            case "crosshair": return R.string.rust_gui_module_crosshair_name;
+            case "keystrokes": return R.string.rust_gui_module_keystrokes_name;
+            case "ping": return R.string.rust_gui_module_ping_name;
+            case "coords": return R.string.rust_gui_module_coords_name;
+            case "config_autosave": return R.string.rust_gui_module_config_autosave_name;
+            case ModIds.FPS_UNLOCKER: return R.string.rust_gui_module_fps_unlocker_name;
+            case ModIds.VIRTUAL_CURSOR: return R.string.rust_gui_module_virtual_cursor_name;
+            case ModIds.POJAV_CONTROLS: return R.string.rust_gui_module_pojav_controls_name;
+            case ModIds.CHICK_PET: return R.string.rust_gui_module_chick_pet_name;
+            case ModIds.MORE_BUTTONS: return R.string.rust_gui_module_more_buttons_name;
+            default: return 0;
+        }
+    }
+    private static int rustDescriptionRes(String id) {
+        switch (id) {
+            case "reach": return R.string.rust_gui_module_reach_description;
+            case "crosshair": return R.string.rust_gui_module_crosshair_description;
+            case "keystrokes": return R.string.rust_gui_module_keystrokes_description;
+            case "ping": return R.string.rust_gui_module_ping_description;
+            case "coords": return R.string.rust_gui_module_coords_description;
+            case "config_autosave": return R.string.rust_gui_module_config_autosave_description;
+            case ModIds.FPS_UNLOCKER: return R.string.rust_gui_module_fps_unlocker_description;
+            case ModIds.VIRTUAL_CURSOR: return R.string.rust_gui_module_virtual_cursor_description;
+            case ModIds.POJAV_CONTROLS: return R.string.rust_gui_module_pojav_controls_description;
+            case ModIds.CHICK_PET: return R.string.rust_gui_module_chick_pet_description;
+            case ModIds.MORE_BUTTONS: return R.string.rust_gui_module_more_buttons_description;
+            default: return 0;
+        }
     }
 }

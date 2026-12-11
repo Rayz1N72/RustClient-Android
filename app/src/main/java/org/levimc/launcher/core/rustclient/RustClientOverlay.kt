@@ -2,7 +2,6 @@ package org.levimc.launcher.core.rustclient
 
 import android.app.Activity
 import android.graphics.Canvas
-import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.PixelFormat
@@ -18,7 +17,6 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
-import android.widget.FrameLayout
 import android.widget.TextView
 import org.levimc.launcher.R
 import org.levimc.launcher.core.mods.inbuilt.overlay.InbuiltOverlayManager
@@ -41,13 +39,9 @@ class RustClientOverlay(
     private val handler = Handler(Looper.getMainLooper())
     private val density = activity.resources.displayMetrics.density
 
-    private var buttonView: View? = null
-    private var buttonParams: WindowManager.LayoutParams? = null
-    private var gui: RustClickGuiOverlay? = null
     private val hudViews = HashMap<String, TextView>()
     private var hudRunning = false
     private var hudEditMode = false
-    private var hudEditorBar: TextView? = null
     private var fpsReady = false
     private var reticleView: ReticleView? = null
     private var keystrokesView: KeystrokesView? = null
@@ -62,24 +56,18 @@ class RustClientOverlay(
     }
 
     fun attach() {
+        current = this
         if (!RustCore.isAvailable()) return
-        showButton()
         rebuildHud()
         refreshModuleOverlays()
         startHudLoop()
     }
 
     fun detach() {
+        if (current === this) current = null
         hudRunning = false
         handler.removeCallbacks(hudTick)
-        gui?.hide()
-        gui = null
-        hudEditorBar?.let { safeRemove(it) }
-        hudEditorBar = null
         hudEditMode = false
-        buttonView?.let { safeRemove(it) }
-        buttonView = null
-        buttonParams = null
         hudViews.values.forEach { safeRemove(it) }
         hudViews.clear()
         reticleView?.let { safeRemove(it) }
@@ -96,138 +84,8 @@ class RustClientOverlay(
         }
     }
 
-    private fun showButton() {
-        if (buttonView != null) return
-        val size = dp(52)
-        val view = FrameLayout(activity).apply {
-            background = GradientDrawable().apply {
-                shape = GradientDrawable.OVAL
-                colors = intArrayOf(Color.parseColor("#A78BFA"), Color.parseColor("#5B21B6"))
-                setStroke(dp(1.5f), Color.parseColor("#A78BFA"))
-            }
-            elevation = dp(6f).toFloat()
-        }
-        val label = TextView(activity).apply {
-            text = "R"
-            setTextColor(Color.WHITE)
-            setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD))
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
-            gravity = Gravity.CENTER
-        }
-        view.addView(label, FrameLayout.LayoutParams(dp(52), dp(52), Gravity.CENTER))
-
-        val metrics = activity.resources.displayMetrics
-        val config = RustCore.config()
-        val savedX = config?.optInt("button_x", -1) ?: -1
-        val savedY = config?.optInt("button_y", -1) ?: -1
-        val x = if (savedX >= 0) savedX else metrics.widthPixels - dp(72)
-        val y = if (savedY >= 0) savedY else metrics.heightPixels / 3
-
-        val params = WindowManager.LayoutParams(
-            size, size,
-            WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-            PixelFormat.TRANSLUCENT
-        ).apply {
-            gravity = Gravity.TOP or Gravity.START
-            this.x = x
-            this.y = y
-            token = activity.window.decorView.windowToken
-        }
-
-        var downX = 0f
-        var downY = 0f
-        var startX = 0
-        var startY = 0
-        var dragged = false
-        view.setOnTouchListener { _, event ->
-            when (event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> {
-                    downX = event.rawX
-                    downY = event.rawY
-                    startX = params.x
-                    startY = params.y
-                    dragged = false
-                    true
-                }
-                MotionEvent.ACTION_MOVE -> {
-                    val dx = event.rawX - downX
-                    val dy = event.rawY - downY
-                    if (Math.abs(dx) > dp(8f) || Math.abs(dy) > dp(8f)) dragged = true
-                    if (dragged) {
-                        params.x = (startX + dx.toInt()).coerceAtLeast(0)
-                        params.y = (startY + dy.toInt()).coerceAtLeast(0)
-                        safeUpdate(view, params)
-                    }
-                    true
-                }
-                MotionEvent.ACTION_UP -> {
-                    if (dragged) {
-                        RustCore.setIngameButton(true, params.x, params.y, dp(52) / density.toInt())
-                    } else {
-                        openGui()
-                    }
-                    true
-                }
-                else -> false
-            }
-        }
-        safeAdd(view, params)
-        buttonView = view
-        buttonParams = params
-    }
-
-    private fun openGui() {
-        val overlay = gui ?: RustClickGuiOverlay(activity, overlayManager, this).also { gui = it }
-        overlay.show()
-    }
-
     fun onHudConfigChanged() {
         rebuildHud()
-    }
-
-    fun openHudEditor() {
-        gui?.hide()
-        hudEditMode = true
-        showHudEditorBar()
-        rebuildHud()
-    }
-
-    private fun closeHudEditor() {
-        hudEditMode = false
-        hudEditorBar?.let { safeRemove(it) }
-        hudEditorBar = null
-        rebuildHud()
-    }
-
-    private fun showHudEditorBar() {
-        if (hudEditorBar != null) return
-        val bar = TextView(activity).apply {
-            text = "HUD EDITOR  •  Tap DONE when finished"
-            setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-            gravity = Gravity.CENTER
-            background = GradientDrawable().apply {
-                cornerRadius = dp(18f).toFloat()
-                setColor(Color.parseColor("#E615141F"))
-                setStroke(dp(1f), Color.parseColor("#8B5CF6"))
-            }
-            setOnClickListener { closeHudEditor() }
-        }
-        val metrics = activity.resources.displayMetrics
-        val barParams = WindowManager.LayoutParams(
-            dp(250f), dp(42f), WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
-            PixelFormat.TRANSLUCENT
-        ).apply {
-            gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            y = dp(18f)
-            token = activity.window.decorView.windowToken
-        }
-        safeAdd(bar, barParams)
-        hudEditorBar = bar
     }
 
     fun onModuleToggle(moduleId: String, enabled: Boolean) {
@@ -654,8 +512,12 @@ class RustClientOverlay(
 
     private fun dp(value: Float): Int = (value * density).toInt().coerceAtLeast(1)
 
-    private companion object {
-        val KEYSTROKE_KEYS = setOf(
+    fun setHudEditorMode(active: Boolean) { hudEditMode = active; rebuildHud() }
+
+    companion object {
+        @JvmStatic var current: RustClientOverlay? = null
+            private set
+        private val KEYSTROKE_KEYS = setOf(
             KeyEvent.KEYCODE_W, KeyEvent.KEYCODE_A, KeyEvent.KEYCODE_S, KeyEvent.KEYCODE_D,
             KeyEvent.KEYCODE_SPACE, KeyEvent.KEYCODE_BUTTON_1, KeyEvent.KEYCODE_BUTTON_2
         )

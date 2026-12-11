@@ -1,24 +1,32 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.58",
-  "summary": "Adds the Reach Display HUD module on top of the stable v1.8.53 base.",
+  "headline": "RUST CLIENT v1.8.59",
+  "summary": "Tek panel, 21 modül, temizlenmiş fazlalıklar ve Rust HUD entegrasyonu.",
   "sections": [
     {
-      "title": "New module: Reach Display",
+      "title": "Tüm 21 Modül Menüde",
       "items": [
         {
-          "text": "Reach Display joins the HUD category (21 modules total) and reports the reach distance in blocks, showing \"-- blocks\" until the game supplies a real sample."
-        },
-        {
-          "text": "The HUD editor, ClickGUI settings and all 16 supported languages include the new module."
+          "text": "Eksik 11 modül (reach, crosshair, keystrokes, ping, coords, config_autosave, fps_unlocker, virtual_cursor, pojav_controls, chick_pet, more_buttons) menüye eklendi."
         }
       ]
     },
     {
-      "title": "Stable base",
+      "title": "Tek Panel ve Temiz Arayüz",
       "items": [
         {
-          "text": "This release is built directly on the verified v1.8.53 codebase; the experimental v1.8.54-v1.8.57 changes are not included."
+          "text": "Yinelenen ClickGUI paneli ve yuvarlak 'R' butonu tamamen kaldırıldı. Sadece gerçek ModMenuOverlay paneli kaldı."
+        },
+        {
+          "text": "More Buttons modülü artık kilitli değil ve kalıcı olarak çalışır."
+        }
+      ]
+    },
+    {
+      "title": "Rust HUD Entegrasyonu",
+      "items": [
+        {
+          "text": "Rust HUD öğeleri artık tek panelin HUD Düzenleyici sekmesinden sürüklenebilir ve yönetilebilir."
         }
       ]
     }

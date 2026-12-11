@@ -29,16 +29,4 @@ class RustClickGuiTextTest {
         assertFalse(RustClickGuiText.matches("not found", "fps", "FPS Sayacı", "Gerçek kare hızını gösterir", "FPS Counter", "Shows frame rate"))
     }
 
-    @Test
-    fun landscapePanelUsesReferenceProportionsAndPortraitRemainsUsable() {
-        val landscape = RustClickGuiGeometry.fit(1280, 720, 1f)
-        assertEquals(742, landscape.width)
-        assertEquals(691, landscape.height)
-
-        val portrait = RustClickGuiGeometry.fit(400, 900, 1f)
-        assertEquals(352, portrait.width)
-        assertEquals(864, portrait.height)
-        assertTrue(portrait.width < 400)
-        assertTrue(portrait.height < 900)
-    }
 }

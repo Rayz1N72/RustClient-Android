@@ -236,9 +236,7 @@ public class InbuiltOverlayManager {
         restorePersistedInbuiltModState(manager, ModIds.VIRTUAL_CURSOR);
         restorePersistedInbuiltModState(manager, ModIds.GYRO);
         restorePersistedInbuiltModState(manager, ModIds.POJAV_CONTROLS);
-        // The feature has been removed; clear its persisted opt-in so older
-        // installations do not recreate custom buttons after upgrading.
-        manager.setInbuiltModEnabled(ModIds.MORE_BUTTONS, false);
+        restorePersistedInbuiltModState(manager, ModIds.MORE_BUTTONS);
         restorePersistedInbuiltModState(manager, ModIds.HOTBAR_SLOT);
 
         modMenuButton = new ModMenuButton(activity);
@@ -260,12 +258,6 @@ public class InbuiltOverlayManager {
     }
 
     public void handleModToggle(String modId, boolean enabled) {
-        if (ModIds.MORE_BUTTONS.equals(modId)) {
-            InbuiltModManager.getInstance(activity).setInbuiltModEnabled(modId, false);
-            modActiveStates.put(modId, false);
-            hideMoreButtons();
-            return;
-        }
         if (ModIds.FPS_UNLOCKER.equals(modId)) {
             InbuiltModManager manager = InbuiltModManager.getInstance(activity);
             boolean applied = FpsUnlockerMod.configure(enabled, manager.getFpsUnlockerTarget());
