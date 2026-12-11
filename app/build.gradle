@@ -28,7 +28,7 @@ def discordLargeImage = providers.gradleProperty('discord.large_image')
 
 def curseForgeApiKey = localProperties.getProperty('curseforge.api_key', '').trim()
 
-// Fallback for local debug builds only: the same obfuscated key LeviLauncher
+// Fallback for local debug builds only: the same obfuscated key RustClient
 // for Windows embeds (base64, then XOR 0xAF). Release and beta builds, and
 // every CI build, keep using the key from local.properties (CI fills it from
 // a secret).
@@ -66,10 +66,10 @@ static def getVersionCodeByTimestamp() {
 }
 
 android {
-    namespace 'org.levimc.launcher'
+    namespace 'org.rustclient.launcher'
     compileSdkVersion 36
     defaultConfig {
-        applicationId "org.levimc.launcher"
+        applicationId "org.rustclient.launcher"
         minSdkVersion 28
         targetSdkVersion 35
         versionCode getVersionCodeByTimestamp()
@@ -146,7 +146,7 @@ android {
                 mappingFileUploadEnabled true
                 nativeSymbolUploadEnabled true
             }
-            resValue "string", "app_name", "LeviLauncher Beta"
+            resValue "string", "app_name", "RustClient Beta"
             buildConfigField "boolean", "IS_BETA", "true"
             matchingFallbacks = ["release"]
             ndk {
@@ -229,7 +229,6 @@ dependencies {
     implementation libs.material
     implementation libs.gson
     implementation libs.androidx.preference.ktx
-    implementation libs.conscrypt.android
     implementation libs.androidx.games.activity
     implementation libs.okhttp
     implementation libs.androidx.dynamicanimation

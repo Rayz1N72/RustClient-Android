@@ -176,7 +176,7 @@
                     android:orientation="horizontal"
                     android:gravity="center_vertical">
 
-                    <org.levimc.launcher.ui.widget.SegmentedControl
+                    <org.rustclient.launcher.ui.widget.SegmentedControl
                         android:id="@+id/game_download_sources"
                         android:layout_width="wrap_content"
                         android:layout_height="32dp" />

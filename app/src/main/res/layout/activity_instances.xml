@@ -30,7 +30,7 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <org.levimc.launcher.ui.widget.SegmentedControl
+                <org.rustclient.launcher.ui.widget.SegmentedControl
                     android:id="@+id/filter_segmented"
                     android:layout_width="180dp"
                     android:layout_height="wrap_content" />

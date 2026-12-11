@@ -445,7 +445,7 @@
     <string name="pkg_settings_catalog_refresh">Kataloğu şimdi yenile</string>
     <string name="pkg_settings_catalog_refreshing">Yenileniyor…</string>
     <string name="pkg_settings_catalog_refreshed">Paket listesi yenilendi: %1$d paket</string>
-    <!-- Modpack export and import (LiteLDev/LeviLauncher#311) -->
+    <!-- Modpack export and import (LiteLDev/RustClient#311) -->
     <string name="pkg_modpack_export_title">Mod paketi olarak dışa aktar</string>
     <string name="pkg_modpack_export_desc">Bu örneği tek bir ZIP dosyası olarak paylaşın: mod sürümleri, yapılandırma, paketler ve dünyalar, oyun dosyaları olmadan.</string>
     <string name="pkg_modpack_export_button">Dışa aktar</string>

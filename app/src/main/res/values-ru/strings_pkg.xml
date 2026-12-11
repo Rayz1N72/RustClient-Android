@@ -463,7 +463,7 @@
     <string name="pkg_settings_catalog_refresh">Обновить каталог сейчас</string>
     <string name="pkg_settings_catalog_refreshing">Обновление…</string>
     <string name="pkg_settings_catalog_refreshed">Список пакетов обновлён, пакетов: %1$d</string>
-    <!-- Modpack export and import (LiteLDev/LeviLauncher#311) -->
+    <!-- Modpack export and import (LiteLDev/RustClient#311) -->
     <string name="pkg_modpack_export_title">Экспорт модпака</string>
     <string name="pkg_modpack_export_desc">Поделиться этим экземпляром как одним ZIP-файлом: версии модов, настройки, наборы и миры, без файлов игры.</string>
     <string name="pkg_modpack_export_button">Экспорт</string>

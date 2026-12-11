@@ -32,7 +32,7 @@
     <string name="about_title">☕ 关于</string>
     <string name="copyright">©2024–2026 LeviMC. 保留所有权利</string>
     <string name="font_license">本软件使用 Misans 字体</string>
-    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
+    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/RustClient-Android</string>
     <string name="quick_actions_title">快捷操作</string>
     <string name="content_mgmt_section_title">内容管理</string>
     <string name="misc_section_title">其他</string>
@@ -923,7 +923,7 @@
 
     <string-array name="launcher_tips">
         <item>在设置中可以调整主题、颜色、背景和其他外观选项，让启动器更符合你的使用习惯。</item>
-        <item>LeviLauncher 是开源项目。你可以通过 GitHub Issues 反馈启动器问题或提出改进建议。</item>
+        <item>RustClient 是开源项目。你可以通过 GitHub Issues 反馈启动器问题或提出改进建议。</item>
         <item>使用版本下拉菜单可以快速切换当前实例。</item>
         <item>真的有人会读这些提示吗？</item>
         <item>你可以拖动模组来调整加载优先级。</item>

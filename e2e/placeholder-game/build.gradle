@@ -17,7 +17,7 @@ def versionParts = gameVersion.replace('-beta', '').tokenize('.').collect { it a
 def hasMallocRedirect = versionParts[0] == 1 && (versionParts[1] > 26 || (versionParts[1] == 26 && versionParts[2] >= 70))
 
 android {
-    namespace 'org.levimc.e2e.placeholdergame'
+    namespace 'org.rustclient.e2e.placeholdergame'
     compileSdk 36
     ndkVersion '28.2.13676358'
 

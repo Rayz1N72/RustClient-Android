@@ -446,7 +446,7 @@
     <string name="pkg_settings_catalog_refresh">এখন ক্যাটালগ রিফ্রেশ</string>
     <string name="pkg_settings_catalog_refreshing">রিফ্রেশ হচ্ছে…</string>
     <string name="pkg_settings_catalog_refreshed">প্যাকেজ তালিকা রিফ্রেশ হয়েছে: %1$dটি প্যাকেজ</string>
-    <!-- Modpack export and import (LiteLDev/LeviLauncher#311) -->
+    <!-- Modpack export and import (LiteLDev/RustClient#311) -->
     <string name="pkg_modpack_export_title">মডপ্যাক হিসেবে এক্সপোর্ট</string>
     <string name="pkg_modpack_export_desc">এই ইনস্ট্যান্সটি একটি ZIP ফাইল হিসেবে শেয়ার করুন: মড ভার্সন, কনফিগারেশন, প্যাক ও ওয়ার্ল্ড, গেম ফাইল ছাড়া।</string>
     <string name="pkg_modpack_export_button">এক্সপোর্ট</string>

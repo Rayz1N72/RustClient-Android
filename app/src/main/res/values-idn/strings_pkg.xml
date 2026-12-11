@@ -436,7 +436,7 @@
     <string name="pkg_settings_catalog_refresh">Segarkan katalog sekarang</string>
     <string name="pkg_settings_catalog_refreshing">Menyegarkan…</string>
     <string name="pkg_settings_catalog_refreshed">Daftar paket disegarkan: %1$d paket</string>
-    <!-- Modpack export and import (LiteLDev/LeviLauncher#311) -->
+    <!-- Modpack export and import (LiteLDev/RustClient#311) -->
     <string name="pkg_modpack_export_title">Ekspor sebagai modpack</string>
     <string name="pkg_modpack_export_desc">Bagikan instans ini sebagai satu file ZIP: versi mod, konfigurasi, paket, dan dunia, tanpa file game.</string>
     <string name="pkg_modpack_export_button">Ekspor</string>

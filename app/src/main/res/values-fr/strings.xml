@@ -32,7 +32,7 @@
     <string name="about_title">☕ À propos</string>
     <string name="copyright">©2024–2026 LeviMC. Tous droits réservés.</string>
     <string name="font_license">Cette application utilise la police Misans.</string>
-    <string name="about_footer_github">GitHub : https://github.com/LiteLDev/LeviLauncher-Android</string>
+    <string name="about_footer_github">GitHub : https://github.com/LiteLDev/RustClient-Android</string>
     <string name="quick_actions_title">Actions rapides</string>
     <string name="content_mgmt_section_title">Gestion de contenu</string>
     <string name="misc_section_title">Divers</string>
@@ -923,7 +923,7 @@
 
     <string-array name="launcher_tips">
         <item>Les Paramètres vous permettent d\'ajuster le thème, la couleur, le fond et d\'autres options.</item>
-        <item>LeviLauncher est open source. Utilisez GitHub issues pour signaler un problème.</item>
+        <item>RustClient est open source. Utilisez GitHub issues pour signaler un problème.</item>
         <item>Utilisez la liste déroulante des versions pour changer d\'instance rapidement.</item>
         <item>Est-ce que les gens lisent vraiment ça ?</item>
         <item>Vous pouvez faire glisser les mods pour réorganiser leur priorité de chargement.</item>

@@ -78,7 +78,7 @@
             android:overScrollMode="never"
             android:scrollbars="none">
 
-            <org.levimc.launcher.ui.widget.SettingsNavigationView
+            <org.rustclient.launcher.ui.widget.SettingsNavigationView
                 android:id="@+id/settings_tabs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />

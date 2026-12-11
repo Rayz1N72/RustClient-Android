@@ -437,7 +437,7 @@
     <string name="pkg_settings_catalog_refresh">지금 카탈로그 새로 고침</string>
     <string name="pkg_settings_catalog_refreshing">새로 고치는 중…</string>
     <string name="pkg_settings_catalog_refreshed">패키지 목록 갱신 완료: %1$d개</string>
-    <!-- Modpack export and import (LiteLDev/LeviLauncher#311) -->
+    <!-- Modpack export and import (LiteLDev/RustClient#311) -->
     <string name="pkg_modpack_export_title">모드팩으로 내보내기</string>
     <string name="pkg_modpack_export_desc">이 인스턴스를 ZIP 파일 하나로 공유합니다: 모드 버전, 설정, 팩, 월드(게임 파일 제외).</string>
     <string name="pkg_modpack_export_button">내보내기</string>

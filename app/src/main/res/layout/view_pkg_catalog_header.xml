@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
-    <org.levimc.launcher.ui.widget.CatalogToolbarLayout
+    <org.rustclient.launcher.ui.widget.CatalogToolbarLayout
         android:id="@+id/pkg_page_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
         <include layout="@layout/catalog_pkg_header_lead" />
-        <org.levimc.launcher.ui.widget.SegmentedControl
+        <org.rustclient.launcher.ui.widget.SegmentedControl
             android:id="@+id/pkg_header_tabs"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
@@ -22,8 +22,8 @@
             android:text=""
             android:contentDescription="@string/pkg_guide_open"
             app:icon="@drawable/ic_ui_code_slash" />
-    </org.levimc.launcher.ui.widget.CatalogToolbarLayout>
-    <org.levimc.launcher.ui.widget.CatalogToolbarLayout
+    </org.rustclient.launcher.ui.widget.CatalogToolbarLayout>
+    <org.rustclient.launcher.ui.widget.CatalogToolbarLayout
         android:id="@+id/pkg_search_toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -64,5 +64,5 @@
             android:text="@string/pkg_installed_install_id"
             android:contentDescription="@string/pkg_installed_install_id"
             app:icon="@drawable/ic_ui_add" />
-    </org.levimc.launcher.ui.widget.CatalogToolbarLayout>
+    </org.rustclient.launcher.ui.widget.CatalogToolbarLayout>
 </merge>

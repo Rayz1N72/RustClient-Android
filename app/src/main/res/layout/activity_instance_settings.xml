@@ -8,7 +8,7 @@
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Levi.Body" android:id="@+id/instance_version_tag" style="@style/Widget.Levi.Tag" android:textSize="12sp" android:maxWidth="160dp" android:singleLine="true" android:ellipsize="end" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="4dp" android:paddingBottom="4dp" />
     </LinearLayout>
     <HorizontalScrollView android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="12dp" android:fillViewport="true" android:scrollbars="none" android:overScrollMode="never">
-        <org.levimc.launcher.ui.widget.SegmentedControl android:id="@+id/instance_tabs" android:layout_width="wrap_content" android:layout_height="40dp" />
+        <org.rustclient.launcher.ui.widget.SegmentedControl android:id="@+id/instance_tabs" android:layout_width="wrap_content" android:layout_height="40dp" />
     </HorizontalScrollView>
     <ScrollView android:id="@+id/instance_settings_scroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="16dp" android:fillViewport="true" android:scrollbars="none" android:overScrollMode="ifContentScrolls">
         <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">

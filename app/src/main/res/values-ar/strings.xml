@@ -32,7 +32,7 @@
     <string name="about_title">☕ حول</string>
     <string name="copyright">©2024–2026 LeviMC. جميع الحقوق محفوظة.</string>
     <string name="font_license">يستخدم هذا التطبيق خط Misans.</string>
-    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
+    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/RustClient-Android</string>
     <string name="quick_actions_title">إجراءات سريعة</string>
     <string name="content_mgmt_section_title">إدارة المحتوى</string>
     <string name="misc_section_title">متفرقات</string>
@@ -935,7 +935,7 @@
 
     <string-array name="launcher_tips">
         <item>تتيح لك الإعدادات ضبط السمة والألوان والخلفية وخيارات المظهر الأخرى بما يناسب إعداداتك.</item>
-        <item>LeviLauncher مفتوح المصدر. استخدم GitHub Issues للإبلاغ عن المشكلات أو اقتراح التحسينات.</item>
+        <item>RustClient مفتوح المصدر. استخدم GitHub Issues للإبلاغ عن المشكلات أو اقتراح التحسينات.</item>
         <item>استخدم قائمة الإصدارات المنسدلة للتبديل السريع بين النسخ المثبتة.</item>
         <item>هل يقرأ أحد هذه التلميحات فعلًا؟</item>
         <item>يمكنك سحب التعديلات لإعادة ترتيب أولوية تحميلها.</item>

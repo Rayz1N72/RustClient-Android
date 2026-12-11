@@ -1,4 +1,4 @@
-//! JNI surface for `org.levimc.launcher.rust.RustCore`.
+//! JNI surface for `org.rustclient.launcher.rust.RustCore`.
 //!
 //! Every function is a thin, panic-safe adapter: business logic lives in the
 //! modules above and is covered by host-side `cargo test`.

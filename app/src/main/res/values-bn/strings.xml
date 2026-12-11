@@ -32,7 +32,7 @@
     <string name="about_title">☕ পরিচিতি</string>
     <string name="copyright">©2024–2026 LeviMC. সর্বস্বত্ব সংরক্ষিত।</string>
     <string name="font_license">এই অ্যাপে Misans ফন্ট ব্যবহৃত হয়।</string>
-    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/LeviLauncher-Android</string>
+    <string name="about_footer_github">GitHub: https://github.com/LiteLDev/RustClient-Android</string>
     <string name="quick_actions_title">দ্রুত কাজ</string>
     <string name="content_mgmt_section_title">কনটেন্ট পরিচালনা</string>
     <string name="misc_section_title">বিবিধ</string>
@@ -923,7 +923,7 @@
 
     <string-array name="launcher_tips">
         <item>সেটিংস থেকে আপনার পছন্দ অনুযায়ী থিম, রং, ব্যাকগ্রাউন্ড ও অন্যান্য চেহারার বিকল্প পরিবর্তন করুন।</item>
-        <item>LeviLauncher ওপেন সোর্স। সমস্যা জানাতে বা উন্নতির পরামর্শ দিতে GitHub Issues ব্যবহার করুন।</item>
+        <item>RustClient ওপেন সোর্স। সমস্যা জানাতে বা উন্নতির পরামর্শ দিতে GitHub Issues ব্যবহার করুন।</item>
         <item>বর্তমান ইনস্ট্যান্স দ্রুত বদলাতে সংস্করণের ড্রপডাউন ব্যবহার করুন।</item>
         <item>কেউ কি সত্যিই এই টিপসগুলো পড়ে?</item>
         <item>লোডের অগ্রাধিকার বদলাতে মডগুলো টেনে সাজাতে পারেন।</item>

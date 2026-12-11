@@ -1,11 +1,11 @@
 # RUST CLIENT implementation status
 
-This fork keeps the existing Android application ID (`org.levimc.launcher`) and Java package names so installed users can receive updates. The user-visible application name is **RUST CLIENT**; upstream LeviMC/LeviLauncher URLs, copyright notices, licenses and storage compatibility are retained as attribution or migration-sensitive data.
+This fork keeps the existing Android application ID (`org.rustclient.launcher`) and Java package names so installed users can receive updates. The user-visible application name is **RUST CLIENT**; upstream LeviMC/RustClient URLs, copyright notices, licenses and storage compatibility are retained as attribution or migration-sensitive data.
 
 ## Implemented in this slice
 
 - **Rust client core** (`rust-core/`): module registry, HUD runtime, profiles, ClickGUI state, atomic JSON configuration, JNI bridge. Covered by host-side `cargo test` (33 tests).
-- **Kotlin facade** `org.levimc.launcher.rust.RustCore` loading `librust_client_core.so`, built by the `cargoBuildRustCore` Gradle task for `arm64-v8a`.
+- **Kotlin facade** `org.rustclient.launcher.rust.RustCore` loading `librust_client_core.so`, built by the `cargoBuildRustCore` Gradle task for `arm64-v8a`.
 - **Play Store gate removed**: `MinecraftCompatibility` verifies package, version (1.21.80+) and arm64 ABI. Installation source is informational only, so APK and Play Store installs take the same path.
 - **Portrait launcher**: `RustHomeActivity` with automatic detection, account status, single launch button, settings, language and support. Splash and all launcher activities are portrait; settings has a dedicated portrait layout.
 - **Branding**: official artwork used for the legacy icon, adaptive icon (foreground + monochrome), splash and home screen. Original file kept in `branding/`.

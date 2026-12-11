@@ -26,7 +26,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-LAUNCHER_PACKAGE = 'org.levimc.launcher'
+LAUNCHER_PACKAGE = 'org.rustclient.launcher'
 GAME_PACKAGE = 'com.mojang.minecraftpe'
 LAUNCHER_APK = os.path.join(ROOT, 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk')
 GAME_APK = os.path.join(ROOT, 'e2e', 'placeholder-game', 'build', 'outputs', 'apk', 'debug', 'placeholder-game-debug.apk')
@@ -101,8 +101,8 @@ class Device:
         return m.group(1) if m else ''
 
     def ui_nodes(self):
-        self.shell('uiautomator dump /sdcard/levi_e2e_ui.xml', check=False, timeout=60)
-        xml = self.shell('cat /sdcard/levi_e2e_ui.xml', check=False)
+        self.shell('uiautomator dump /sdcard/rustclient_e2e_ui.xml', check=False, timeout=60)
+        xml = self.shell('cat /sdcard/rustclient_e2e_ui.xml', check=False)
         start = xml.find('<?xml')
         if start < 0:
             return []
@@ -212,7 +212,7 @@ class Run:
     def build(self):
         self.step('Build launcher and placeholder game')
         gradlew = os.path.join(ROOT, 'gradlew.bat' if os.name == 'nt' else 'gradlew')
-        cmd = [gradlew, '--console=plain', '-Plevi.e2e=true', f'-Pplaceholder.version={self.args.version}',
+        cmd = [gradlew, '--console=plain', '-Prustclient.e2e=true', f'-Pplaceholder.version={self.args.version}',
                ':app:assembleDebug', ':e2e:placeholder-game:assembleDebug']
         with open(os.path.join(self.out, 'gradle.log'), 'wb') as log:
             if subprocess.run(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT).returncode != 0:

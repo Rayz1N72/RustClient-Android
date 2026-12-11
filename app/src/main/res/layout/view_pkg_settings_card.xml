@@ -22,7 +22,7 @@
                 android:text="@string/pkg_settings_cache_clean" />
         </LinearLayout>
 
-        <org.levimc.launcher.ui.packages.TaskProgressView
+        <org.rustclient.launcher.ui.packages.TaskProgressView
             android:id="@+id/pkg_settings_cache_progress"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

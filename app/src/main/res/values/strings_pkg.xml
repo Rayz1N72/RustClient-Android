@@ -481,7 +481,7 @@
     <string name="pkg_settings_catalog_refresh">Refresh the Marketplace now</string>
     <string name="pkg_settings_catalog_refreshing">Refreshing…</string>
     <string name="pkg_settings_catalog_refreshed">Marketplace refreshed: %1$d resources</string>
-    <!-- Modpack export and import (LiteLDev/LeviLauncher#311) -->
+    <!-- Modpack export and import (LiteLDev/RustClient#311) -->
     <string name="pkg_modpack_export_title">Export as modpack</string>
     <string name="pkg_modpack_export_desc">Share this instance as one ZIP file: mod versions, configuration, packs and worlds, without game files.</string>
     <string name="pkg_modpack_export_button">Export</string>

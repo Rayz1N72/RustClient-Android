@@ -232,7 +232,7 @@
                 android:layout_marginTop="10dp"
                 android:layout_weight="1">
 
-                <view class="org.levimc.launcher.ui.packages.PackageActivity$ReadmeView"
+                <view class="org.rustclient.launcher.ui.packages.PackageActivity$ReadmeView"
                     android:id="@+id/pkg_pkg_readme"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"

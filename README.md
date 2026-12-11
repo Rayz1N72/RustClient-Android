@@ -2,7 +2,7 @@
 
 **A portrait-first Rust/Kotlin client and launcher for Minecraft Bedrock Edition on Android.**
 
-RUST CLIENT is derived from [LeviLauncher-Android](https://github.com/LiteLDev/LeviLauncher-Android) (Apache-2.0). It keeps the proven launcher, native loader and account stack, and adds a Rust client core, a portrait launcher UI and an in-game client layer.
+RUST CLIENT is derived from [RustClient-Android](https://github.com/LiteLDev/RustClient-Android) (Apache-2.0). It keeps the proven launcher, native loader and account stack, and adds a Rust client core, a portrait launcher UI and an in-game client layer.
 
 ## What it does
 
@@ -18,7 +18,7 @@ Technical requirements are verified instead: package `com.mojang.minecraftpe`, M
 | --- | --- |
 | **Rust** (`rust-core/`) | Client core: module registry, HUD runtime (FPS/CPS/ping/coordinates), ClickGUI state and search, profiles, JSON configuration with atomic writes. Unit-tested with `cargo test`. |
 | **Kotlin / Java** (`app/`) | Android UI, lifecycle, package detection, launch flow, Microsoft/Xbox accounts, permissions, in-game overlay views. |
-| **JNI** (`rust-core/src/jni_bridge.rs`) | Thin, panic-safe bridge to `org.levimc.launcher.rust.RustCore`. |
+| **JNI** (`rust-core/src/jni_bridge.rs`) | Thin, panic-safe bridge to `org.rustclient.launcher.rust.RustCore`. |
 
 The Rust library is built with `cargo-ndk` for `arm64-v8a` and packaged into the APK by the `cargoBuildRustCore` Gradle task, which `preBuild` depends on.
 
@@ -71,6 +71,6 @@ branding/                Original RUST CLIENT artwork (source of all icon varian
 
 ## License and attribution
 
-RUST CLIENT is distributed under the Apache License 2.0; see [LICENSE](LICENSE). It is derived from LeviLauncher by LeviMC and keeps the upstream license, notices and storage-compatible application ID `org.levimc.launcher`.
+RUST CLIENT is distributed under the Apache License 2.0; see [LICENSE](LICENSE). It is derived from RustClient by LeviMC and keeps the upstream license, notices and storage-compatible application ID `org.rustclient.launcher`.
 
 RUST CLIENT is an unofficial launcher. A licensed copy of Minecraft Bedrock Edition is required. Not affiliated with Mojang or Microsoft.

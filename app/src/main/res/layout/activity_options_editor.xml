@@ -7,10 +7,10 @@
         </LinearLayout>
         <com.google.android.material.button.MaterialButton android:id="@+id/save_button" style="@style/Widget.Levi.Button.Primary" android:layout_width="wrap_content" android:layout_height="44dp" android:layout_marginStart="12dp" android:text="@string/save" android:textSize="12sp" app:icon="@drawable/ic_save" app:iconSize="17dp" app:iconPadding="6dp" />
     </LinearLayout>
-    <org.levimc.launcher.ui.widget.CatalogToolbarLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+    <org.rustclient.launcher.ui.widget.CatalogToolbarLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
         <EditText android:id="@+id/search_edit_text" style="@style/Widget.Levi.Input" android:layout_width="match_parent" android:layout_height="44dp" android:drawableStart="@drawable/ic_ui_search" android:hint="@string/search_options_hint" android:inputType="text" android:singleLine="true" android:imeOptions="actionSearch" android:importantForAutofill="no" android:textSize="13sp" />
         <com.google.android.material.button.MaterialButton android:id="@+id/options_category_button" style="@style/Widget.Levi.Button.Secondary" android:layout_width="wrap_content" android:layout_height="44dp" android:text="@string/options_category_all" android:textSize="12sp" app:icon="@drawable/ic_ui_filter" app:iconSize="17dp" app:iconPadding="6dp" />
-    </org.levimc.launcher.ui.widget.CatalogToolbarLayout>
+    </org.rustclient.launcher.ui.widget.CatalogToolbarLayout>
     <TextView android:id="@+id/options_editor_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginBottom="4dp" android:textSize="11sp" android:textColor="@color/text_secondary" />
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/options_recycler_view" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:overScrollMode="never" android:descendantFocusability="afterDescendants" android:paddingBottom="4dp" />

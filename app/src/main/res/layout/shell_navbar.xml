@@ -8,7 +8,7 @@
     android:orientation="vertical"
     android:tag="levi_keep_background">
 
-    <org.levimc.launcher.ui.widget.CenteredNavbarLayout
+    <org.rustclient.launcher.ui.widget.CenteredNavbarLayout
         android:id="@+id/nav_bar_root"
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -112,7 +112,7 @@
 
             <include layout="@layout/shell_account_cluster" />
         </LinearLayout>
-    </org.levimc.launcher.ui.widget.CenteredNavbarLayout>
+    </org.rustclient.launcher.ui.widget.CenteredNavbarLayout>
 
     <View
         android:id="@+id/nav_divider"

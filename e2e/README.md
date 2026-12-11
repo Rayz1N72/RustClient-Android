@@ -15,7 +15,7 @@ Each run writes logcat (filtered and full), screenshots and the Gradle log to `e
 
 ## What the placeholder game is
 
-`placeholder-game` is an app module (only included with `-Plevi.e2e=true`) that installs as
+`placeholder-game` is an app module (only included with `-Prustclient.e2e=true`) that installs as
 `com.mojang.minecraftpe` with the chosen `versionName` and implements the game-side contract the
 launcher relies on:
 
@@ -49,7 +49,7 @@ All placeholder output is logged under the `LeviPlaceholder` tag.
   `libdiscord_partner_sdk.so`, so `app/libs/discord_partner_sdk.aar` must contain
   `jni/arm64-v8a/libdiscord_partner_sdk.so`. CI downloads the real AAR with a token; without access,
   take the library from a CI-built debug APK of the same commit
-  (`gh run download <run id> -n LeviLauncher-debug-apk`) and add it to the local AAR.
+  (`gh run download <run id> -n RustClient-debug-apk`) and add it to the local AAR.
 - **Launcher-managed login** must be off (the default), as the placeholder has no account.
 - The runner never replaces a real Minecraft install: if `com.mojang.minecraftpe` on the device is
   not the placeholder, it stops and asks you to uninstall it.
