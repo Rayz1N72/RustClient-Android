@@ -91,10 +91,24 @@ def validate_news(path):
         fail(f"{path}: news items must be ordered newest first")
 
 
+def validate_application_identity(root):
+    build_file = root / "app/build.gradle"
+    try:
+        build_text = build_file.read_text(encoding="utf-8")
+    except OSError as error:
+        fail(f"{build_file}: {error}")
+    expected = 'applicationId "org.rustclient.launcher"'
+    if expected not in build_text:
+        fail(f"{build_file}: applicationId must remain org.rustclient.launcher")
+    if 'applicationId "org.levimc.launcher"' in build_text:
+        fail(f"{build_file}: Minecraft IPC namespace must not replace the launcher applicationId")
+
+
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     validate_changelog(root / "resources/launcher/changelog.json")
     validate_news(root / "resources/launcher/news.json")
+    validate_application_identity(root)
     print("Release content is valid.")
 
 

@@ -69,7 +69,9 @@ android {
     namespace 'org.rustclient.launcher'
     compileSdkVersion 36
     defaultConfig {
-        applicationId "org.levimc.launcher"
+        // Keep the published application identity stable. LeviMC names are
+        // reserved for the Minecraft-side IPC contract, not this app package.
+        applicationId "org.rustclient.launcher"
         minSdkVersion 28
         targetSdkVersion 35
         versionCode getVersionCodeByTimestamp()
