@@ -568,15 +568,48 @@ public final class InbuiltModuleProvider {
     private static UnifiedMod createRustBacked(Context ctx, RustCore.ModuleDef def,
             String groupName, int nameRes, int descRes) {
         String id = def.getId();
+        List<UnifiedMod.ConfigEntry> configs = new ArrayList<>();
+
+        // Modül bazlı config'ler
+        if ("crosshair".equals(id)) {
+            configs.add(config("size", ctx.getString(R.string.rust_gui_setting_size, 6),
+                    UnifiedMod.ConfigType.SLIDER_INT, "6", "1", "20", "6"));
+            configs.add(config("thickness", ctx.getString(R.string.rust_gui_setting_thickness, 2),
+                    UnifiedMod.ConfigType.SLIDER_INT, "2", "1", "8", "2"));
+            configs.add(config("gap", ctx.getString(R.string.rust_gui_setting_gap, 2),
+                    UnifiedMod.ConfigType.SLIDER_INT, "2", "0", "12", "2"));
+            configs.add(config("outline", ctx.getString(R.string.rust_gui_setting_outline),
+                    UnifiedMod.ConfigType.TOGGLE, "true", "", "", "true"));
+        } else if ("keystrokes".equals(id)) {
+            configs.add(config("size", ctx.getString(R.string.rust_gui_setting_size, 24),
+                    UnifiedMod.ConfigType.SLIDER_INT, "24", "12", "48", "24"));
+            configs.add(config("mouse_buttons", ctx.getString(R.string.rust_gui_setting_mouse_buttons),
+                    UnifiedMod.ConfigType.TOGGLE, "false", "", "", "false"));
+        } else if ("reach".equals(id)) {
+            configs.add(config("decimals", "Decimal places",
+                    UnifiedMod.ConfigType.SLIDER_INT, "1", "0", "3", "1"));
+        } else if ("ping".equals(id) || "coords".equals(id)) {
+            configs.add(config("scale_percent", ctx.getString(R.string.rust_gui_hud_scale, 100),
+                    UnifiedMod.ConfigType.SLIDER_INT, "100", "50", "200", "100"));
+        }
+
+        // Tüm modüller için opacity
+        configs.add(config("opacity", "Opacity %",
+                UnifiedMod.ConfigType.SLIDER_INT, "100", "10", "100", "100"));
+
         return new UnifiedMod(id, ctx.getString(nameRes), ctx.getString(descRes), MOD_ID,
                 UnifiedMod.Source.INBUILT, RustCore.INSTANCE.isModuleEnabled(id),
-                new ArrayList<>(), false, GROUP_ID, groupName,
+                configs, true, GROUP_ID, groupName,
                 (mod, enabled) -> {
                     RustCore.INSTANCE.setModuleEnabled(mod.getId(), enabled);
                     RustClientOverlay o = RustClientOverlay.getCurrent();
                     if (o != null) { o.onModuleToggle(mod.getId(), enabled); o.onHudConfigChanged(); }
                 },
-                (mod, config, value) -> { });
+                (mod, config, value) -> {
+                    RustCore.INSTANCE.setModuleSetting(mod.getId(), config.key, value);
+                    RustClientOverlay o = RustClientOverlay.getCurrent();
+                    if (o != null) { o.onModuleSettingChanged(mod.getId()); o.onHudConfigChanged(); }
+                });
     }
     private static List<RustCore.ModuleDef> fallbackRustCatalog() {
         List<RustCore.ModuleDef> c = new ArrayList<>();
