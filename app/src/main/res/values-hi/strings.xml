@@ -1285,4 +1285,16 @@
     <string name="rust_gui_style">शैली</string>
     <string name="rust_gui_module_zoom_description">कैमरा ज़ूम करने के लिए दबाकर रखें।</string>
     <string name="rust_gui_module_zoom_name">ज़ूम</string>
+    <string name="rust_gui_setting_opacity">अपारदर्शिता · %1$d%%</string>
+    <string name="rust_gui_setting_background_opacity">पृष्ठभूमि अपारदर्शिता · %1$d%%</string>
+    <string name="rust_gui_setting_text_opacity">टेक्स्ट अपारदर्शिता · %1$d%%</string>
+    <string name="rust_gui_setting_highlight_color">हाइलाइट रंग</string>
+    <string name="rust_gui_setting_show_touch">टच इनपुट दिखाएँ</string>
+    <string name="rust_gui_setting_show_axis_labels">अक्ष लेबल दिखाएँ</string>
+    <string name="rust_gui_setting_interval">सहेजने का अंतराल · %1$d सेकंड</string>
+    <string name="rust_gui_setting_position">स्थिति</string>
+    <string name="rust_gui_setting_position_x">स्थिति X · %1$d px</string>
+    <string name="rust_gui_setting_position_y">स्थिति Y · %1$d px</string>
+    <string name="rust_gui_setting_decimals">दशमलव स्थान · %1$d</string>
+    <string name="rust_gui_keystrokes_note">भौतिक कुंजियाँ सीधे ट्रैक होती हैं; टच इनपुट दिखाएँ चालू होने पर टच नियंत्रण अनुमानित रूप से ट्रैक होते हैं।</string>
 </resources>

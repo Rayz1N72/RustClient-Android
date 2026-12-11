@@ -1284,4 +1284,16 @@
     <string name="rust_gui_style">STYLE</string>
     <string name="rust_gui_module_zoom_description">Maintenez pour zoomer.</string>
     <string name="rust_gui_module_zoom_name">Zoom</string>
+    <string name="rust_gui_setting_opacity">Opacité · %1$d%%</string>
+    <string name="rust_gui_setting_background_opacity">Opacité du fond · %1$d%%</string>
+    <string name="rust_gui_setting_text_opacity">Opacité du texte · %1$d%%</string>
+    <string name="rust_gui_setting_highlight_color">Couleur de surbrillance</string>
+    <string name="rust_gui_setting_show_touch">Afficher les entrées tactiles</string>
+    <string name="rust_gui_setting_show_axis_labels">Afficher les étiquettes des axes</string>
+    <string name="rust_gui_setting_interval">Intervalle de sauvegarde · %1$d secondes</string>
+    <string name="rust_gui_setting_position">Position</string>
+    <string name="rust_gui_setting_position_x">Position X · %1$d px</string>
+    <string name="rust_gui_setting_position_y">Position Y · %1$d px</string>
+    <string name="rust_gui_setting_decimals">Décimales · %1$d</string>
+    <string name="rust_gui_keystrokes_note">Les touches physiques sont suivies directement ; les commandes tactiles sont approximées lorsque Afficher les entrées tactiles est activé.</string>
 </resources>

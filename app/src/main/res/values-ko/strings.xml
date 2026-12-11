@@ -1284,4 +1284,16 @@
     <string name="rust_gui_style">스타일</string>
     <string name="rust_gui_module_zoom_description">누르고 있는 동안 카메라를 확대합니다.</string>
     <string name="rust_gui_module_zoom_name">확대</string>
+    <string name="rust_gui_setting_opacity">불투명도 · %1$d%%</string>
+    <string name="rust_gui_setting_background_opacity">배경 불투명도 · %1$d%%</string>
+    <string name="rust_gui_setting_text_opacity">텍스트 불투명도 · %1$d%%</string>
+    <string name="rust_gui_setting_highlight_color">강조 색상</string>
+    <string name="rust_gui_setting_show_touch">터치 입력 표시</string>
+    <string name="rust_gui_setting_show_axis_labels">축 레이블 표시</string>
+    <string name="rust_gui_setting_interval">저장 간격 · %1$d초</string>
+    <string name="rust_gui_setting_position">위치</string>
+    <string name="rust_gui_setting_position_x">위치 X · %1$d px</string>
+    <string name="rust_gui_setting_position_y">위치 Y · %1$d px</string>
+    <string name="rust_gui_setting_decimals">소수점 자릿수 · %1$d</string>
+    <string name="rust_gui_keystrokes_note">물리 키는 직접 추적됩니다. 터치 입력 표시가 켜져 있으면 터치 컨트롤이 대략적으로 추적됩니다.</string>
 </resources>

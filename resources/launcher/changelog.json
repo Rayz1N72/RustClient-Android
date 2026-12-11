@@ -1,32 +1,38 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.59",
-  "summary": "Tek panel, 21 modül, temizlenmiş fazlalıklar ve Rust HUD entegrasyonu.",
+  "headline": "RUST CLIENT v1.8.62",
+  "summary": "6 hata düzeltmesi ve tüm modüller için detaylı, kalıcı ayarlar.",
   "sections": [
     {
-      "title": "Tüm 21 Modül Menüde",
+      "title": "Görünürlük Düzeltmeleri",
       "items": [
         {
-          "text": "Eksik 11 modül (reach, crosshair, keystrokes, ping, coords, config_autosave, fps_unlocker, virtual_cursor, pojav_controls, chick_pet, more_buttons) menüye eklendi."
-        }
-      ]
-    },
-    {
-      "title": "Tek Panel ve Temiz Arayüz",
-      "items": [
-        {
-          "text": "Yinelenen ClickGUI paneli ve yuvarlak 'R' butonu tamamen kaldırıldı. Sadece gerçek ModMenuOverlay paneli kaldı."
+          "text": "Modül açıldığında HUD öğeleri artık anında görünüyor; verisi sonradan gelen ping/coords/reach öğeleri de veri gelir gelmez ekleniyor."
         },
         {
-          "text": "More Buttons modülü artık kilitli değil ve kalıcı olarak çalışır."
+          "text": "HUD düzenleyici artık tüm modülleri sürüklenebilir marker olarak gösteriyor; marker konumları kalıcı olarak kaydediliyor."
+        },
+        {
+          "text": "Java FPS/CPS kartı açıkken Rust HUD öğesi gizleniyor — çift görünüm giderildi."
         }
       ]
     },
     {
-      "title": "Rust HUD Entegrasyonu",
+      "title": "Keystrokes Dokunmatik Desteği",
       "items": [
         {
-          "text": "Rust HUD öğeleri artık tek panelin HUD Düzenleyici sekmesinden sürüklenebilir ve yönetilebilir."
+          "text": "Yeni 'Dokunmatik girişi göster' ayarı ile ekrandaki dokunmatik kontroller Keystrokes üzerinde yaklaşık olarak vurgulanıyor (yön, zıplama, eğilme)."
+        }
+      ]
+    },
+    {
+      "title": "Kalıcı ve Detaylı Ayarlar",
+      "items": [
+        {
+          "text": "Ayarlar artık açılışta Rust çekirdeğinden okunuyor, değişimde doğru tipte kaydediliyor ve panel kapanışında diske yazılıyor — sıfırlanma sorunu çözüldü."
+        },
+        {
+          "text": "Crosshair, keystrokes, reach, ping, coords ve config_autosave için boyut, renk, opaklık, ölçek, konum ve davranış ayarları eklendi; 16 dile çevrildi."
         }
       ]
     }

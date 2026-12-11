@@ -1298,4 +1298,16 @@
     <string name="rust_gui_style">النمط</string>
     <string name="rust_gui_module_zoom_description">اضغط مطولًا لتقريب الكاميرا.</string>
     <string name="rust_gui_module_zoom_name">التقريب</string>
+    <string name="rust_gui_setting_opacity">الشفافية · %1$d%%</string>
+    <string name="rust_gui_setting_background_opacity">شفافية الخلفية · %1$d%%</string>
+    <string name="rust_gui_setting_text_opacity">شفافية النص · %1$d%%</string>
+    <string name="rust_gui_setting_highlight_color">لون التمييز</string>
+    <string name="rust_gui_setting_show_touch">إظهار اللمس</string>
+    <string name="rust_gui_setting_show_axis_labels">إظهار تسميات المحاور</string>
+    <string name="rust_gui_setting_interval">فترة الحفظ · %1$d ثانية</string>
+    <string name="rust_gui_setting_position">الموضع</string>
+    <string name="rust_gui_setting_position_x">الموضع X · %1$d px</string>
+    <string name="rust_gui_setting_position_y">الموضع Y · %1$d px</string>
+    <string name="rust_gui_setting_decimals">المنازل العشرية · %1$d</string>
+    <string name="rust_gui_keystrokes_note">يتم تتبع المفاتيح الفعلية مباشرة؛ يتم تقريب عناصر اللمس عند تفعيل إظهار اللمس.</string>
 </resources>

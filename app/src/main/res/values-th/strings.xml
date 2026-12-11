@@ -1284,4 +1284,16 @@
     <string name="rust_gui_style">สไตล์</string>
     <string name="rust_gui_module_zoom_description">กดค้างเพื่อซูมกล้อง</string>
     <string name="rust_gui_module_zoom_name">ซูม</string>
+    <string name="rust_gui_setting_opacity">ความทึบ · %1$d%%</string>
+    <string name="rust_gui_setting_background_opacity">ความทึบพื้นหลัง · %1$d%%</string>
+    <string name="rust_gui_setting_text_opacity">ความทึบข้อความ · %1$d%%</string>
+    <string name="rust_gui_setting_highlight_color">สีไฮไลต์</string>
+    <string name="rust_gui_setting_show_touch">แสดงการสัมผัส</string>
+    <string name="rust_gui_setting_show_axis_labels">แสดงป้ายแกน</string>
+    <string name="rust_gui_setting_interval">ช่วงเวลาบันทึก · %1$d วินาที</string>
+    <string name="rust_gui_setting_position">ตำแหน่ง</string>
+    <string name="rust_gui_setting_position_x">ตำแหน่ง X · %1$d px</string>
+    <string name="rust_gui_setting_position_y">ตำแหน่ง Y · %1$d px</string>
+    <string name="rust_gui_setting_decimals">ตำแหน่งทศนิยม · %1$d</string>
+    <string name="rust_gui_keystrokes_note">ปุ่มจริงจะถูกติดตามโดยตรง การควบคุมแบบสัมผัสจะติดตามโดยประมาณเมื่อเปิดแสดงการสัมผัส</string>
 </resources>

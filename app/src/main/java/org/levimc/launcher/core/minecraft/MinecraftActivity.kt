@@ -390,6 +390,10 @@ class MinecraftActivity : MainActivity(), PojavControlsHost {
             rustClientOverlay?.onTouchDown()
         }
 
+        if (!isMouseSource(event.source)) {
+            rustClientOverlay?.onGameTouchEvent(event)
+        }
+
         if (org.levimc.launcher.core.mods.inbuilt.overlay.VirtualCursorMod.isActive()) {
             org.levimc.launcher.core.mods.inbuilt.overlay.VirtualCursorMod.processTouchEvent(event, this)
             return true

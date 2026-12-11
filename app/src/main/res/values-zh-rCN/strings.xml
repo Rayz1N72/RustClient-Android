@@ -1284,4 +1284,16 @@
     <string name="rust_gui_style">样式</string>
     <string name="rust_gui_module_zoom_description">按住以缩放视角。</string>
     <string name="rust_gui_module_zoom_name">缩放</string>
+    <string name="rust_gui_setting_opacity">不透明度 · %1$d%%</string>
+    <string name="rust_gui_setting_background_opacity">背景不透明度 · %1$d%%</string>
+    <string name="rust_gui_setting_text_opacity">文字不透明度 · %1$d%%</string>
+    <string name="rust_gui_setting_highlight_color">高亮颜色</string>
+    <string name="rust_gui_setting_show_touch">显示触摸输入</string>
+    <string name="rust_gui_setting_show_axis_labels">显示坐标轴标签</string>
+    <string name="rust_gui_setting_interval">保存间隔 · %1$d 秒</string>
+    <string name="rust_gui_setting_position">位置</string>
+    <string name="rust_gui_setting_position_x">位置 X · %1$d px</string>
+    <string name="rust_gui_setting_position_y">位置 Y · %1$d px</string>
+    <string name="rust_gui_setting_decimals">小数位数 · %1$d</string>
+    <string name="rust_gui_keystrokes_note">实体按键会被直接追踪；开启“显示触摸输入”后，触摸控制会被近似追踪。</string>
 </resources>

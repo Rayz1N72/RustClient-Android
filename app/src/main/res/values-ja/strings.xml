@@ -1284,4 +1284,16 @@
     <string name="rust_gui_style">スタイル</string>
     <string name="rust_gui_module_zoom_description">押している間、カメラをズームします。</string>
     <string name="rust_gui_module_zoom_name">ズーム</string>
+    <string name="rust_gui_setting_opacity">不透明度 · %1$d%%</string>
+    <string name="rust_gui_setting_background_opacity">背景の不透明度 · %1$d%%</string>
+    <string name="rust_gui_setting_text_opacity">テキストの不透明度 · %1$d%%</string>
+    <string name="rust_gui_setting_highlight_color">ハイライト色</string>
+    <string name="rust_gui_setting_show_touch">タッチ入力を表示</string>
+    <string name="rust_gui_setting_show_axis_labels">軸ラベルを表示</string>
+    <string name="rust_gui_setting_interval">保存間隔 · %1$d秒</string>
+    <string name="rust_gui_setting_position">位置</string>
+    <string name="rust_gui_setting_position_x">位置 X · %1$d px</string>
+    <string name="rust_gui_setting_position_y">位置 Y · %1$d px</string>
+    <string name="rust_gui_setting_decimals">小数点以下の桁数 · %1$d</string>
+    <string name="rust_gui_keystrokes_note">物理キーは直接追跡されます。タッチ入力を表示がオンのとき、タッチ操作は概算で追跡されます。</string>
 </resources>

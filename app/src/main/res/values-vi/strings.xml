@@ -1283,4 +1283,16 @@
     <string name="rust_gui_style">KIỂU</string>
     <string name="rust_gui_module_zoom_description">Giữ để phóng to camera.</string>
     <string name="rust_gui_module_zoom_name">Thu phóng</string>
+    <string name="rust_gui_setting_opacity">Độ mờ · %1$d%%</string>
+    <string name="rust_gui_setting_background_opacity">Độ mờ nền · %1$d%%</string>
+    <string name="rust_gui_setting_text_opacity">Độ mờ chữ · %1$d%%</string>
+    <string name="rust_gui_setting_highlight_color">Màu nổi bật</string>
+    <string name="rust_gui_setting_show_touch">Hiển thị cảm ứng</string>
+    <string name="rust_gui_setting_show_axis_labels">Hiển thị nhãn trục</string>
+    <string name="rust_gui_setting_interval">Khoảng lưu · %1$d giây</string>
+    <string name="rust_gui_setting_position">Vị trí</string>
+    <string name="rust_gui_setting_position_x">Vị trí X · %1$d px</string>
+    <string name="rust_gui_setting_position_y">Vị trí Y · %1$d px</string>
+    <string name="rust_gui_setting_decimals">Số chữ số thập phân · %1$d</string>
+    <string name="rust_gui_keystrokes_note">Phím vật lý được theo dõi trực tiếp; điều khiển cảm ứng được theo dõi xấp xỉ khi bật Hiển thị cảm ứng.</string>
 </resources>

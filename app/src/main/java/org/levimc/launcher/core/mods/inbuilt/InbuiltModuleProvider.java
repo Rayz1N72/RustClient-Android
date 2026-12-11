@@ -227,6 +227,8 @@ public final class InbuiltModuleProvider {
             case TOGGLE: type = "toggle"; break;
             case KEYBIND: type = "keybind"; break;
             case BUTTON: type = "button"; break;
+            case COLOR: type = "color"; break;
+            case RADIO: type = "radio"; break;
             default: type = "slider_int"; break;
         }
         JSONObject node = new JSONObject().put("id", key).put("key", key)
@@ -569,47 +571,202 @@ public final class InbuiltModuleProvider {
             String groupName, int nameRes, int descRes) {
         String id = def.getId();
         List<UnifiedMod.ConfigEntry> configs = new ArrayList<>();
+        boolean overlayType = "crosshair".equals(id) || "keystrokes".equals(id);
+        boolean hudType = "reach".equals(id) || "ping".equals(id) || "coords".equals(id);
 
-        // Modül bazlı config'ler
+        // BUG 4: every panel open reads the live value from the Rust core so
+        // settings never appear reset; BUG 6: detailed per-module settings.
         if ("crosshair".equals(id)) {
-            configs.add(config("size", ctx.getString(R.string.rust_gui_setting_size, 6),
-                    UnifiedMod.ConfigType.SLIDER_INT, "6", "1", "20", "6"));
-            configs.add(config("thickness", ctx.getString(R.string.rust_gui_setting_thickness, 2),
-                    UnifiedMod.ConfigType.SLIDER_INT, "2", "1", "8", "2"));
-            configs.add(config("gap", ctx.getString(R.string.rust_gui_setting_gap, 2),
-                    UnifiedMod.ConfigType.SLIDER_INT, "2", "0", "12", "2"));
+            configs.add(config("size", ctx.getString(R.string.rust_gui_setting_size, rustInt(id, "size", 6)),
+                    UnifiedMod.ConfigType.SLIDER_INT, "6", "1", "30", rustSettingString(id, "size", 6)));
+            configs.add(config("thickness", ctx.getString(R.string.rust_gui_setting_thickness, rustInt(id, "thickness", 2)),
+                    UnifiedMod.ConfigType.SLIDER_INT, "2", "1", "8", rustSettingString(id, "thickness", 2)));
+            configs.add(config("gap", ctx.getString(R.string.rust_gui_setting_gap, rustInt(id, "gap", 2)),
+                    UnifiedMod.ConfigType.SLIDER_INT, "2", "0", "15", rustSettingString(id, "gap", 2)));
             configs.add(config("outline", ctx.getString(R.string.rust_gui_setting_outline),
-                    UnifiedMod.ConfigType.TOGGLE, "true", "", "", "true"));
+                    UnifiedMod.ConfigType.TOGGLE, "true", "", "", rustSettingString(id, "outline", true)));
+            configs.add(config("color", ctx.getString(R.string.rust_gui_setting_color),
+                    UnifiedMod.ConfigType.COLOR, "#FFFFFFFF", "", "", rustColorString(id, "color", 0xFFFFFFFF)));
+            configs.add(config("shape", ctx.getString(R.string.rust_gui_setting_shape),
+                    UnifiedMod.ConfigType.RADIO, "plus", "", "", rustSettingString(id, "shape", "plus")));
         } else if ("keystrokes".equals(id)) {
-            configs.add(config("size", ctx.getString(R.string.rust_gui_setting_size, 24),
-                    UnifiedMod.ConfigType.SLIDER_INT, "24", "12", "48", "24"));
+            configs.add(config("size", ctx.getString(R.string.rust_gui_setting_size, rustInt(id, "size", 24)),
+                    UnifiedMod.ConfigType.SLIDER_INT, "24", "12", "48", rustSettingString(id, "size", 24)));
             configs.add(config("mouse_buttons", ctx.getString(R.string.rust_gui_setting_mouse_buttons),
-                    UnifiedMod.ConfigType.TOGGLE, "false", "", "", "false"));
+                    UnifiedMod.ConfigType.TOGGLE, "false", "", "", rustSettingString(id, "mouse_buttons", false)));
+            configs.add(config("background_opacity", ctx.getString(R.string.rust_gui_setting_background_opacity, rustInt(id, "background_opacity", 40)),
+                    UnifiedMod.ConfigType.SLIDER_INT, "40", "0", "100", rustSettingString(id, "background_opacity", 40)));
+            configs.add(config("text_opacity", ctx.getString(R.string.rust_gui_setting_text_opacity, rustInt(id, "text_opacity", 100)),
+                    UnifiedMod.ConfigType.SLIDER_INT, "100", "10", "100", rustSettingString(id, "text_opacity", 100)));
+            configs.add(config("highlight_color", ctx.getString(R.string.rust_gui_setting_highlight_color),
+                    UnifiedMod.ConfigType.COLOR, "#FF4CAF50", "", "", rustColorString(id, "highlight_color", 0xFF4CAF50)));
+            configs.add(config("show_touch", ctx.getString(R.string.rust_gui_setting_show_touch),
+                    UnifiedMod.ConfigType.TOGGLE, "false", "", "", rustSettingString(id, "show_touch", false)));
         } else if ("reach".equals(id)) {
-            configs.add(config("decimals", "Decimal places",
-                    UnifiedMod.ConfigType.SLIDER_INT, "1", "0", "3", "1"));
-        } else if ("ping".equals(id) || "coords".equals(id)) {
-            configs.add(config("scale_percent", ctx.getString(R.string.rust_gui_hud_scale, 100),
-                    UnifiedMod.ConfigType.SLIDER_INT, "100", "50", "200", "100"));
+            configs.add(config("decimals", ctx.getString(R.string.rust_gui_setting_decimals, rustInt(id, "decimals", 1)),
+                    UnifiedMod.ConfigType.SLIDER_INT, "1", "0", "3", rustSettingString(id, "decimals", 1)));
+        } else if ("coords".equals(id)) {
+            configs.add(config("show_axis_labels", ctx.getString(R.string.rust_gui_setting_show_axis_labels),
+                    UnifiedMod.ConfigType.TOGGLE, "true", "", "", rustSettingString(id, "show_axis_labels", true)));
+        } else if ("config_autosave".equals(id)) {
+            configs.add(config("interval_seconds", ctx.getString(R.string.rust_gui_setting_interval, rustInt(id, "interval_seconds", 30)),
+                    UnifiedMod.ConfigType.SLIDER_INT, "30", "5", "60", rustSettingString(id, "interval_seconds", 30)));
         }
 
-        // Tüm modüller için opacity
-        configs.add(config("opacity", "Opacity %",
-                UnifiedMod.ConfigType.SLIDER_INT, "100", "10", "100", "100"));
+        if (hudType) {
+            int scale = rustHudScale(id);
+            configs.add(config("scale_percent", ctx.getString(R.string.rust_gui_hud_scale, scale),
+                    UnifiedMod.ConfigType.SLIDER_INT, "100", "50", "200", String.valueOf(scale)));
+        }
+        if (overlayType || hudType) {
+            configs.add(config("opacity", ctx.getString(R.string.rust_gui_setting_opacity, rustInt(id, "opacity", 100)),
+                    UnifiedMod.ConfigType.SLIDER_INT, "100", "10", "100", rustSettingString(id, "opacity", 100)));
+        }
+        if ("ping".equals(id) || "coords".equals(id)) {
+            configs.add(config("background_opacity", ctx.getString(R.string.rust_gui_setting_background_opacity, rustInt(id, "background_opacity", 40)),
+                    UnifiedMod.ConfigType.SLIDER_INT, "40", "0", "100", rustSettingString(id, "background_opacity", 40)));
+        }
+        if (overlayType || hudType) {
+            int[] pos = overlayType ? rustOverlayDefaultPosition(ctx, id) : rustHudPosition(id);
+            int px = rustInt(id, "position_x", pos[0]);
+            int py = rustInt(id, "position_y", pos[1]);
+            configs.add(config("position_x", ctx.getString(R.string.rust_gui_setting_position_x, px),
+                    UnifiedMod.ConfigType.SLIDER_INT, String.valueOf(pos[0]), "0", "4096", String.valueOf(px)));
+            configs.add(config("position_y", ctx.getString(R.string.rust_gui_setting_position_y, py),
+                    UnifiedMod.ConfigType.SLIDER_INT, String.valueOf(pos[1]), "0", "4096", String.valueOf(py)));
+        }
 
-        return new UnifiedMod(id, ctx.getString(nameRes), ctx.getString(descRes), MOD_ID,
+        UnifiedMod result = new UnifiedMod(id, ctx.getString(nameRes), ctx.getString(descRes), MOD_ID,
                 UnifiedMod.Source.INBUILT, RustCore.INSTANCE.isModuleEnabled(id),
                 configs, true, GROUP_ID, groupName,
                 (mod, enabled) -> {
                     RustCore.INSTANCE.setModuleEnabled(mod.getId(), enabled);
+                    RustCore.INSTANCE.save();
                     RustClientOverlay o = RustClientOverlay.getCurrent();
-                    if (o != null) { o.onModuleToggle(mod.getId(), enabled); o.onHudConfigChanged(); }
+                    if (o != null) o.onModuleToggle(mod.getId(), enabled);
                 },
-                (mod, config, value) -> {
-                    RustCore.INSTANCE.setModuleSetting(mod.getId(), config.key, value);
+                (mod, entry, value) -> {
+                    applyRustSetting(mod.getId(), entry, value);
                     RustClientOverlay o = RustClientOverlay.getCurrent();
-                    if (o != null) { o.onModuleSettingChanged(mod.getId()); o.onHudConfigChanged(); }
+                    if (o != null) o.onModuleSettingChanged(mod.getId());
                 });
+        result.setLocalConfigSchema(createRustConfigSchema(ctx, result));
+        return result;
+    }
+
+    private static int rustInt(String modId, String key, int fallback) {
+        Object v = RustCore.INSTANCE.moduleSetting(modId, key, fallback);
+        return v instanceof Number ? ((Number) v).intValue() : fallback;
+    }
+
+    private static String rustSettingString(String modId, String key, Object fallback) {
+        return String.valueOf(RustCore.INSTANCE.moduleSetting(modId, key, fallback));
+    }
+
+    private static String rustColorString(String modId, String key, int fallback) {
+        Object v = RustCore.INSTANCE.moduleSetting(modId, key, fallback);
+        int color = v instanceof Number ? ((Number) v).intValue() : parseColor(String.valueOf(v), fallback);
+        return String.format(java.util.Locale.ROOT, "#%08X", color);
+    }
+
+    private static int parseColor(String value, int fallback) {
+        if (value == null || value.isEmpty()) return fallback;
+        try { return android.graphics.Color.parseColor(value.trim()); } catch (Exception ignored) { }
+        try { return (int) Long.parseLong(value.trim()); } catch (Exception ignored) { }
+        return fallback;
+    }
+
+    private static RustCore.HudValue rustHudValue(String id) {
+        for (RustCore.HudValue v : RustCore.INSTANCE.hudSnapshot()) {
+            if (v.getId().equals(id)) return v;
+        }
+        return null;
+    }
+
+    private static int rustHudScale(String id) {
+        RustCore.HudValue v = rustHudValue(id);
+        return v != null ? Math.round(v.getScale() * 100f) : 100;
+    }
+
+    private static int[] rustHudPosition(String id) {
+        RustCore.HudValue v = rustHudValue(id);
+        return new int[]{v != null ? v.getX() : 24, v != null ? v.getY() : 24};
+    }
+
+    private static int[] rustOverlayDefaultPosition(Context ctx, String id) {
+        android.util.DisplayMetrics m = ctx.getResources().getDisplayMetrics();
+        int d = Math.max(1, Math.round(m.density));
+        if ("crosshair".equals(id)) {
+            int side = 144 * d;
+            return new int[]{Math.max(0, (m.widthPixels - side) / 2), Math.max(0, (m.heightPixels - side) / 2)};
+        }
+        int height = 280 * d;
+        return new int[]{18 * d, Math.max(m.heightPixels - height - 28 * d, 24 * d)};
+    }
+
+    /** BUG 4: persist with the correct JSON type, mirror HUD layout keys, flush. */
+    private static void applyRustSetting(String modId, UnifiedMod.ConfigEntry entry, String value) {
+        Object typed;
+        switch (entry.type) {
+            case TOGGLE: typed = parseBoolean(value); break;
+            case COLOR: typed = parseColor(value, parseColor(entry.defaultValue, 0xFFFFFFFF)); break;
+            case SLIDER_INT: typed = parseInt(value, parseInt(entry.defaultValue, 0)); break;
+            default: typed = value; break;
+        }
+        RustCore.INSTANCE.setModuleSetting(modId, entry.key, typed);
+        if ("scale_percent".equals(entry.key) || "position_x".equals(entry.key) || "position_y".equals(entry.key)) {
+            RustCore.HudValue v = rustHudValue(modId);
+            if (v != null) {
+                int x = v.getX();
+                int y = v.getY();
+                int scale = Math.round(v.getScale() * 100f);
+                if ("position_x".equals(entry.key)) x = parseInt(value, x);
+                if ("position_y".equals(entry.key)) y = parseInt(value, y);
+                if ("scale_percent".equals(entry.key)) scale = parseInt(value, scale);
+                RustCore.INSTANCE.setHudElement(modId, x, y, scale, v.getStyle());
+            }
+        }
+        RustCore.INSTANCE.save();
+    }
+
+    private static RuntimeConfigSchema createRustConfigSchema(Context context, UnifiedMod mod) {
+        try {
+            JSONArray categories = new JSONArray();
+            categories.put(configCategory(context, "appearance", R.string.mod_config_category_appearance));
+            categories.put(configCategory(context, "behavior", R.string.mod_config_category_behavior));
+            JSONArray nodes = new JSONArray();
+            for (UnifiedMod.ConfigEntry entry : mod.getConfigEntries()) {
+                JSONObject node = configNode(mod, entry.key, rustSettingCategory(entry.key));
+                node.put("current_value", entry.currentValue);
+                if ("shape".equals(entry.key)) {
+                    JSONArray options = new JSONArray();
+                    options.put(new JSONObject().put("value", "plus").put("label", context.getString(R.string.rust_gui_shape_plus)));
+                    options.put(new JSONObject().put("value", "cross").put("label", context.getString(R.string.rust_gui_shape_cross)));
+                    options.put(new JSONObject().put("value", "dot").put("label", context.getString(R.string.rust_gui_shape_dot)));
+                    options.put(new JSONObject().put("value", "circle").put("label", context.getString(R.string.rust_gui_shape_circle)));
+                    node.put("options", options);
+                }
+                nodes.put(node);
+            }
+            return RuntimeConfigSchema.parse(new JSONObject().put("version", 2)
+                    .put("default_category", "appearance")
+                    .put("categories", categories).put("nodes", nodes).toString());
+        } catch (JSONException e) {
+            throw new IllegalStateException("Unable to build rust config schema", e);
+        }
+    }
+
+    private static String rustSettingCategory(String key) {
+        switch (key) {
+            case "mouse_buttons":
+            case "show_touch":
+            case "show_axis_labels":
+            case "interval_seconds":
+            case "decimals":
+                return "behavior";
+            default:
+                return "appearance";
+        }
     }
     private static List<RustCore.ModuleDef> fallbackRustCatalog() {
         List<RustCore.ModuleDef> c = new ArrayList<>();

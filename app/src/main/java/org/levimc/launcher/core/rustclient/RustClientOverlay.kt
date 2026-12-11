@@ -19,6 +19,8 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
 import org.levimc.launcher.R
+import org.levimc.launcher.core.mods.inbuilt.manager.InbuiltModManager
+import org.levimc.launcher.core.mods.inbuilt.model.ModIds
 import org.levimc.launcher.core.mods.inbuilt.overlay.InbuiltOverlayManager
 import org.levimc.launcher.core.mods.inbuilt.nativemod.FpsMod
 import org.levimc.launcher.preloader.PreloaderInput
@@ -47,6 +49,11 @@ class RustClientOverlay(
     private var reticleView: ReticleView? = null
     private var keystrokesView: KeystrokesView? = null
     private val pressedKeys = mutableSetOf<Int>()
+    private val hiddenHudIds = mutableSetOf<String>()
+    private val hudOpacityCache = HashMap<String, Int>()
+    private var reachDecimals = 1
+    private var coordsAxisLabels = true
+    private var keystrokesSettings: OverlaySettings? = null
 
     private val hudTick = object : Runnable {
         override fun run() {
@@ -54,6 +61,21 @@ class RustClientOverlay(
             refreshHudValues()
             applyRuntimeVisibility()
             handler.postDelayed(this, 250L)
+        }
+    }
+
+    /** BUG 6: config_autosave interval_seconds drives a real periodic flush. */
+    private val autosaveTick = object : Runnable {
+        override fun run() {
+            if (!hudRunning) return
+            var delay = 5000L
+            if (RustCore.isAvailable() && RustCore.isModuleEnabled("config_autosave")) {
+                val interval = (RustCore.moduleSetting("config_autosave", "interval_seconds", 30) as? Number)
+                    ?.toInt()?.coerceIn(5, 60) ?: 30
+                RustCore.save()
+                delay = interval * 1000L
+            }
+            handler.postDelayed(this, delay)
         }
     }
 
@@ -69,6 +91,10 @@ class RustClientOverlay(
         if (current === this) current = null
         hudRunning = false
         handler.removeCallbacks(hudTick)
+        handler.removeCallbacks(autosaveTick)
+        hiddenHudIds.clear()
+        hudOpacityCache.clear()
+        keystrokesSettings = null
         hudEditMode = false
         hudViews.values.forEach { safeRemove(it) }
         hudViews.clear()
@@ -92,10 +118,14 @@ class RustClientOverlay(
 
     fun onModuleToggle(moduleId: String, enabled: Boolean) {
         if (moduleId == "crosshair" || moduleId == "keystrokes") refreshModuleOverlays()
+        // BUG 1: every toggle rebuilds the HUD so newly enabled elements
+        // (fps, ping, coords, reach, ...) appear immediately in game.
+        rebuildHud()
     }
 
     fun onModuleSettingChanged(moduleId: String) {
         if (moduleId == "crosshair" || moduleId == "keystrokes") refreshModuleOverlays()
+        rebuildHud()
     }
 
     /** Tracks real hardware keys before they are forwarded to the game. */
@@ -139,9 +169,13 @@ class RustClientOverlay(
         }
         val view = reticleView ?: ReticleView(activity).also { reticleView = it }
         view.configure(readOverlaySettings("crosshair"))
+        val side = dp(144f)
+        val metrics = activity.resources.displayMetrics
+        val defX = (metrics.widthPixels - side) / 2
+        val defY = (metrics.heightPixels - side) / 2
+        val px = (RustCore.moduleSetting("crosshair", "position_x", defX) as? Number)?.toInt() ?: defX
+        val py = (RustCore.moduleSetting("crosshair", "position_y", defY) as? Number)?.toInt() ?: defY
         if (view.parent == null) {
-            val side = dp(144f)
-            val metrics = activity.resources.displayMetrics
             val params = WindowManager.LayoutParams(
                 side, side, WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
@@ -151,11 +185,19 @@ class RustClientOverlay(
                 PixelFormat.TRANSLUCENT
             ).apply {
                 gravity = Gravity.TOP or Gravity.START
-                x = (metrics.widthPixels - side) / 2
-                y = (metrics.heightPixels - side) / 2
+                x = px
+                y = py
                 token = activity.window.decorView.windowToken
             }
             safeAdd(view, params)
+        } else {
+            (view.layoutParams as? WindowManager.LayoutParams)?.let { lp ->
+                if (lp.x != px || lp.y != py) {
+                    lp.x = px
+                    lp.y = py
+                    safeUpdate(view, lp)
+                }
+            }
         }
     }
 
@@ -163,15 +205,22 @@ class RustClientOverlay(
         if (!enabled) {
             keystrokesView?.let { safeRemove(it) }
             keystrokesView = null
+            keystrokesSettings = null
             pressedKeys.clear()
             return
         }
         val view = keystrokesView ?: KeystrokesView(activity).also { keystrokesView = it }
-        view.configure(readOverlaySettings("keystrokes"), pressedKeys)
+        val settings = readOverlaySettings("keystrokes")
+        keystrokesSettings = settings
+        view.configure(settings, pressedKeys)
+        val width = dp(224f)
+        val height = dp(280f)
+        val metrics = activity.resources.displayMetrics
+        val defX = dp(18f)
+        val defY = (metrics.heightPixels - height - dp(28f)).coerceAtLeast(dp(24f))
+        val px = (RustCore.moduleSetting("keystrokes", "position_x", defX) as? Number)?.toInt() ?: defX
+        val py = (RustCore.moduleSetting("keystrokes", "position_y", defY) as? Number)?.toInt() ?: defY
         if (view.parent == null) {
-            val width = dp(224f)
-            val height = dp(280f)
-            val metrics = activity.resources.displayMetrics
             val params = WindowManager.LayoutParams(
                 width, height, WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
@@ -181,11 +230,19 @@ class RustClientOverlay(
                 PixelFormat.TRANSLUCENT
             ).apply {
                 gravity = Gravity.TOP or Gravity.START
-                x = dp(18f)
-                y = (metrics.heightPixels - height - dp(28f)).coerceAtLeast(dp(24f))
+                x = px
+                y = py
                 token = activity.window.decorView.windowToken
             }
             safeAdd(view, params)
+        } else {
+            (view.layoutParams as? WindowManager.LayoutParams)?.let { lp ->
+                if (lp.x != px || lp.y != py) {
+                    lp.x = px
+                    lp.y = py
+                    safeUpdate(view, lp)
+                }
+            }
         }
     }
 
@@ -196,33 +253,53 @@ class RustClientOverlay(
             RustCore.moduleSetting(moduleId, key, fallback) as? Boolean ?: fallback
         fun text(key: String, fallback: String): String =
             RustCore.moduleSetting(moduleId, key, fallback) as? String ?: fallback
+        fun color(key: String, fallback: Int): Int {
+            val v = RustCore.moduleSetting(moduleId, key, fallback)
+            if (v is Number) return v.toInt()
+            if (v is String) return runCatching { Color.parseColor(v) }.getOrDefault(fallback)
+            return fallback
+        }
+        val crosshair = moduleId == "crosshair"
         return OverlaySettings(
-            size = int("size", 32),
-            thickness = int("thickness", 3),
-            gap = int("gap", 6),
-            color = int("color", if (moduleId == "crosshair") Color.WHITE else Color.parseColor("#B6A2E3")),
+            size = int("size", if (crosshair) 6 else 24),
+            thickness = int("thickness", 2),
+            gap = int("gap", 2),
+            color = color("color", if (crosshair) Color.WHITE else Color.parseColor("#B6A2E3")),
             shape = text("shape", "plus"),
             outline = bool("outline", true),
-            mouseButtons = bool("mouse_buttons", true)
+            mouseButtons = bool("mouse_buttons", false),
+            opacity = int("opacity", 100).coerceIn(10, 100),
+            backgroundOpacity = int("background_opacity", 40).coerceIn(0, 100),
+            textOpacity = int("text_opacity", 100).coerceIn(10, 100),
+            highlightColor = color("highlight_color", if (crosshair) Color.WHITE else Color.parseColor("#4CAF50")),
+            showTouch = bool("show_touch", false)
         )
     }
 
     private fun rebuildHud() {
         hudViews.values.forEach { safeRemove(it) }
         hudViews.clear()
+        hiddenHudIds.clear()
+        hudOpacityCache.clear()
+        reachDecimals = (RustCore.moduleSetting("reach", "decimals", 1) as? Number)?.toInt()?.coerceIn(0, 3) ?: 1
+        coordsAxisLabels = RustCore.moduleSetting("coords", "show_axis_labels", true) as? Boolean ?: true
         RustCore.hudSnapshot().forEach { value ->
+            hudOpacityCache[value.id] =
+                (RustCore.moduleSetting(value.id, "opacity", 100) as? Number)?.toInt()?.coerceIn(10, 100) ?: 100
             // The editor must expose every HUD item, including disabled items.
             // During gameplay only enabled values are rendered.
             if (!hudEditMode && (!value.enabled || !value.available)) return@forEach
+            // BUG 5: an active Java FPS/CPS card fully replaces the Rust element.
+            if (!hudEditMode && isJavaCardActive(value.id)) return@forEach
             val text = TextView(activity).apply {
-                text = if (value.enabled) value.value
+                text = if (value.enabled) formatHudText(value.id, value.value)
                 else "✦ ${value.label}  •  OFF  •  tap to enable"
                 setTextColor(Color.parseColor("#F5F3FF"))
                 setTypeface(Typeface.create("monospace", Typeface.NORMAL))
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f * value.scale)
                 setPadding(dp(10f), dp(5f), dp(10f), dp(5f))
-                background = hudBackground(value.style)
-                alpha = if (value.enabled) 1f else 0.72f
+                background = hudBackground(value.style, value.id)
+                alpha = moduleOpacity(value.id, value.enabled)
             }
             val params = WindowManager.LayoutParams(
                 WindowManager.LayoutParams.WRAP_CONTENT,
@@ -266,6 +343,8 @@ class RustClientOverlay(
                                 value.id, params.x, params.y,
                                 (value.scale * 100).toInt(), value.style
                             )
+                            RustCore.setModuleSetting(value.id, "position_x", params.x)
+                            RustCore.setModuleSetting(value.id, "position_y", params.y)
                         }
                         if (hudEditMode) onHudConfigChanged()
                         true
@@ -282,11 +361,23 @@ class RustClientOverlay(
             // never disappear from the HUD editor.
             addHudEditorMarker("crosshair", "Crosshair", dp(24f), dp(260f))
             addHudEditorMarker("keystrokes", "Keystrokes", dp(24f), dp(318f))
+            // BUG 2: every other catalog module without a HUD view also gets a
+            // draggable "editor:$id" marker so the editor lists the full catalog.
+            var markerY = dp(376f)
+            RustCore.modules().forEach { def ->
+                val id = def.id
+                if (id == "crosshair" || id == "keystrokes") return@forEach
+                if (hudViews.containsKey(id) || hudViews.containsKey("editor:$id")) return@forEach
+                addHudEditorMarker(id, def.name, dp(24f), markerY)
+                markerY += dp(44f)
+            }
         }
         applyRuntimeVisibility()
     }
 
     private fun addHudEditorMarker(id: String, label: String, x: Int, y: Int) {
+        val px = (RustCore.moduleSetting(id, "position_x", x) as? Number)?.toInt() ?: x
+        val py = (RustCore.moduleSetting(id, "position_y", y) as? Number)?.toInt() ?: y
         val marker = TextView(activity).apply {
             text = "✦ $label  •  ${if (RustCore.isModuleEnabled(id)) "ON" else "OFF"}"
             setTextColor(Color.WHITE)
@@ -305,14 +396,14 @@ class RustClientOverlay(
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            this.x = x
-            this.y = y
+            this.x = px
+            this.y = py
             token = activity.window.decorView.windowToken
         }
         var downX = 0f
         var downY = 0f
-        var startX = x
-        var startY = y
+        var startX = px
+        var startY = py
         marker.setOnTouchListener { _, event ->
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
@@ -329,7 +420,22 @@ class RustClientOverlay(
                     true
                 }
                 MotionEvent.ACTION_UP -> {
-                    RustCore.setModuleEnabled(id, true)
+                    val moved = Math.abs(markerParams.x - startX) > dp(6f) ||
+                        Math.abs(markerParams.y - startY) > dp(6f)
+                    if (moved) {
+                        // BUG 2: dragging a marker persists the module position.
+                        RustCore.setModuleSetting(id, "position_x", markerParams.x)
+                        RustCore.setModuleSetting(id, "position_y", markerParams.y)
+                        RustCore.setHudElement(id, markerParams.x, markerParams.y, 100, "glass")
+                        RustCore.save()
+                    } else {
+                        val enable = !RustCore.isModuleEnabled(id)
+                        RustCore.setModuleEnabled(id, enable)
+                        runCatching {
+                            InbuiltModManager.getInstance(activity).setInbuiltModEnabled(id, enable)
+                            overlayManager?.handleModToggle(id, enable)
+                        }
+                    }
                     refreshModuleOverlays()
                     onHudConfigChanged()
                     true
@@ -357,8 +463,13 @@ class RustClientOverlay(
     }.getOrDefault(false)
 
     private fun applyRuntimeVisibility() {
-        val visibility = if (hudEditMode || isInGame()) View.VISIBLE else View.GONE
-        hudViews.values.forEach { if (it.visibility != visibility) it.visibility = visibility }
+        val inGame = isInGame()
+        hudViews.forEach { (id, view) ->
+            val visible = hudEditMode || (inGame && id !in hiddenHudIds)
+            val target = if (visible) View.VISIBLE else View.GONE
+            if (view.visibility != target) view.visibility = target
+        }
+        val visibility = if (hudEditMode || inGame) View.VISIBLE else View.GONE
         reticleView?.let { if (it.visibility != visibility) it.visibility = visibility }
         keystrokesView?.let { if (it.visibility != visibility) it.visibility = visibility }
     }
@@ -370,34 +481,130 @@ class RustClientOverlay(
             fpsReady = runCatching { FpsMod.init() }.getOrDefault(false)
         }
         handler.post(hudTick)
+        handler.post(autosaveTick)
     }
 
     private fun refreshHudValues() {
-        if (hudViews.isEmpty()) return
         if (fpsReady) {
             val fps = runCatching { FpsMod.nativeGetFps() }.getOrDefault(0)
             RustCore.setFps(fps)
         }
         RustCore.sampleCps(SystemClock.elapsedRealtime())
+        var needsRebuild = false
         RustCore.hudSnapshot().forEach { value ->
-            val v = hudViews[value.id] ?: return@forEach
-            if (value.available) { v.text = value.value; v.visibility = View.VISIBLE }
-            else if (!hudEditMode) v.visibility = View.GONE
+            // BUG 5: suppress the Rust element while the Java card is active.
+            val javaActive = isJavaCardActive(value.id)
+            val suppress = javaActive || !value.enabled || !value.available
+            if (suppress) hiddenHudIds.add(value.id) else hiddenHudIds.remove(value.id)
+            val v = hudViews[value.id]
+            if (v == null) {
+                // BUG 1: data may arrive after the module was enabled (ping,
+                // coords, reach); create the missing view once it can show.
+                if (!hudEditMode && value.enabled && value.available && !javaActive) needsRebuild = true
+                return@forEach
+            }
+            if (value.enabled) {
+                v.text = formatHudText(value.id, value.value)
+                v.alpha = moduleOpacity(value.id, true)
+            } else if (hudEditMode) {
+                v.text = "✦ ${value.label}  •  OFF  •  tap to enable"
+                v.alpha = moduleOpacity(value.id, false)
+            }
+        }
+        if (needsRebuild) rebuildHud()
+    }
+
+    /** BUG 5: the Java FPS/CPS overlay cards own the screen when active. */
+    private fun isJavaCardActive(rustId: String): Boolean {
+        val javaId = when (rustId) {
+            "fps" -> ModIds.FPS_DISPLAY
+            "cps" -> ModIds.CPS_DISPLAY
+            else -> return false
+        }
+        return try {
+            overlayManager?.isModActive(javaId)
+                ?: InbuiltModManager.getInstance(activity).resolveInbuiltModEnabled(javaId, false)
+        } catch (e: Exception) {
+            false
         }
     }
 
-    private fun hudBackground(style: String): GradientDrawable = GradientDrawable().apply {
+    private fun moduleOpacity(moduleId: String, enabled: Boolean): Float {
+        val percent = hudOpacityCache[moduleId] ?: 100
+        val base = percent / 100f
+        return if (enabled) base else base * 0.72f
+    }
+
+    /** BUG 6: Java-side formatting for reach decimals / coords axis labels. */
+    private fun formatHudText(id: String, raw: String): String {
+        if (!RustCore.isAvailable()) return raw
+        return when (id) {
+            "reach" -> Regex("\\d+\\.\\d+").replace(raw) { m ->
+                runCatching { String.format(java.util.Locale.US, "%.${reachDecimals}f", m.value.toDouble()) }
+                    .getOrDefault(m.value)
+            }
+            "coords" -> if (coordsAxisLabels) raw
+                else raw.replace(Regex("(?i)\\b[xyz]\\s*[:=]\\s*"), "")
+            else -> raw
+        }
+    }
+
+    /** BUG 3: best-effort touch tracking for the Keystrokes overlay. Bedrock does
+     *  not expose its touch buttons, so screen zones approximate the movement pad
+     *  (bottom-left) and jump/sneak (bottom-right) while "show_touch" is on. */
+    fun onGameTouchEvent(event: MotionEvent) {
+        if (!RustCore.isAvailable() || keystrokesView == null) return
+        val settings = keystrokesSettings ?: return
+        if (!settings.showTouch || !RustCore.isModuleEnabled("keystrokes")) return
+        val metrics = activity.resources.displayMetrics
+        val w = metrics.widthPixels.toFloat()
+        val h = metrics.heightPixels.toFloat()
+        val touchKeys = mutableSetOf<Int>()
+        val lifting = event.actionMasked == MotionEvent.ACTION_UP ||
+            event.actionMasked == MotionEvent.ACTION_CANCEL
+        if (!lifting) {
+            for (i in 0 until event.pointerCount) {
+                if (event.actionMasked == MotionEvent.ACTION_POINTER_UP && i == event.actionIndex) continue
+                val x = event.getX(i)
+                val y = event.getY(i)
+                if (x < w * 0.38f && y > h * 0.52f) {
+                    val dx = x - w * 0.17f
+                    val dy = y - h * 0.76f
+                    val dead = w * 0.035f
+                    if (dy < -dead) touchKeys.add(KeyEvent.KEYCODE_W)
+                    if (dy > dead) touchKeys.add(KeyEvent.KEYCODE_S)
+                    if (dx < -dead) touchKeys.add(KeyEvent.KEYCODE_A)
+                    if (dx > dead) touchKeys.add(KeyEvent.KEYCODE_D)
+                } else if (x > w * 0.72f && y > h * 0.5f) {
+                    if (y > h * 0.82f) touchKeys.add(KeyEvent.KEYCODE_SHIFT_LEFT)
+                    else touchKeys.add(KeyEvent.KEYCODE_SPACE)
+                }
+            }
+        }
+        val merged = pressedKeys.filter { it !in TOUCH_KEYS }.toMutableSet()
+        merged.addAll(touchKeys)
+        if (merged != pressedKeys) {
+            pressedKeys.clear()
+            pressedKeys.addAll(merged)
+            keystrokesView?.configure(settings, pressedKeys)
+        }
+    }
+
+    private fun hudBackground(style: String, moduleId: String): GradientDrawable = GradientDrawable().apply {
         cornerRadius = dp(8f).toFloat()
+        val bgPercent = (RustCore.moduleSetting(moduleId, "background_opacity", 40) as? Number)
+            ?.toInt()?.coerceIn(0, 100) ?: 40
+        val bgAlpha = bgPercent * 255 / 100
         when (style) {
             "minimal" -> {
                 setColor(Color.TRANSPARENT)
             }
             "outline" -> {
-                setColor(Color.parseColor("#6609090F"))
+                setColor(Color.argb(bgAlpha, 9, 9, 15))
                 setStroke(dp(1f), Color.parseColor("#8B5CF6"))
             }
             else -> {
-                setColor(Color.parseColor("#CC15141F"))
+                setColor(Color.argb(bgAlpha, 21, 20, 31))
                 setStroke(dp(1f), Color.parseColor("#66302842"))
             }
         }
@@ -431,7 +638,12 @@ class RustClientOverlay(
         val color: Int,
         val shape: String,
         val outline: Boolean,
-        val mouseButtons: Boolean
+        val mouseButtons: Boolean,
+        val opacity: Int,
+        val backgroundOpacity: Int,
+        val textOpacity: Int,
+        val highlightColor: Int,
+        val showTouch: Boolean
     )
 
     private inner class ReticleView(context: android.content.Context) : View(context) {
@@ -440,6 +652,7 @@ class RustClientOverlay(
 
         fun configure(value: OverlaySettings) {
             settings = value
+            alpha = settings.opacity / 100f
             invalidate()
         }
 
@@ -491,6 +704,7 @@ class RustClientOverlay(
         fun configure(value: OverlaySettings, pressed: Set<Int>) {
             settings = value
             down = pressed.toSet()
+            alpha = settings.opacity / 100f
             invalidate()
         }
 
@@ -499,13 +713,18 @@ class RustClientOverlay(
             val key = dp(settings.size.toFloat()).toFloat()
             val spacing = dp(5f).toFloat()
             val left = (width - (key * 3f + spacing * 2f)) / 2f
-            drawKey(canvas, left + key + spacing, 0f, key, key, "W", KeyEvent.KEYCODE_W)
-            drawKey(canvas, left, key + spacing, key, key, "A", KeyEvent.KEYCODE_A)
-            drawKey(canvas, left + key + spacing, key + spacing, key, key, "S", KeyEvent.KEYCODE_S)
-            drawKey(canvas, left + (key + spacing) * 2f, key + spacing, key, key, "D", KeyEvent.KEYCODE_D)
+            // BUG 3: touch mode relabels the cells and adds a SNEAK cell.
+            val touch = settings.showTouch
+            drawKey(canvas, left + key + spacing, 0f, key, key, if (touch) "▲" else "W", KeyEvent.KEYCODE_W)
+            drawKey(canvas, left, key + spacing, key, key, if (touch) "◀" else "A", KeyEvent.KEYCODE_A)
+            drawKey(canvas, left + key + spacing, key + spacing, key, key, if (touch) "▼" else "S", KeyEvent.KEYCODE_S)
+            drawKey(canvas, left + (key + spacing) * 2f, key + spacing, key, key, if (touch) "▶" else "D", KeyEvent.KEYCODE_D)
             drawKey(canvas, left, (key + spacing) * 2f, key * 3f + spacing * 2f, key,
-                "SPACE", KeyEvent.KEYCODE_SPACE)
-            if (settings.mouseButtons) {
+                if (touch) "JUMP" else "SPACE", KeyEvent.KEYCODE_SPACE)
+            if (touch) {
+                drawKey(canvas, left, (key + spacing) * 3f, key * 3f + spacing * 2f, key,
+                    "SNEAK", KeyEvent.KEYCODE_SHIFT_LEFT)
+            } else if (settings.mouseButtons) {
                 val buttonWidth = (key * 3f + spacing) / 2f
                 drawKey(canvas, left, (key + spacing) * 3f, buttonWidth, key, "LMB", KeyEvent.KEYCODE_BUTTON_1)
                 drawKey(canvas, left + buttonWidth + spacing, (key + spacing) * 3f,
@@ -516,18 +735,21 @@ class RustClientOverlay(
         private fun drawKey(canvas: Canvas, x: Float, y: Float, w: Float, h: Float, text: String, code: Int) {
             val active = code in down
             val rect = RectF(x, y, x + w, y + h)
+            val bgAlpha = settings.backgroundOpacity * 255 / 100
+            val textAlpha = settings.textOpacity * 255 / 100
             paint.style = Paint.Style.FILL
-            paint.color = if (active) settings.color else Color.argb(218, 18, 17, 26)
+            paint.color = if (active) settings.highlightColor else Color.argb(bgAlpha, 18, 17, 26)
             canvas.drawRoundRect(rect, dp(7f).toFloat(), dp(7f).toFloat(), paint)
             paint.style = Paint.Style.STROKE
             paint.strokeWidth = dp(1f).toFloat()
             paint.color = if (active) Color.WHITE else Color.argb(170, 139, 92, 246)
             canvas.drawRoundRect(rect, dp(7f).toFloat(), dp(7f).toFloat(), paint)
             paint.style = Paint.Style.FILL
-            paint.color = if (active && settings.color == Color.WHITE) Color.BLACK else Color.WHITE
+            paint.color = if (active && settings.highlightColor == Color.WHITE) Color.argb(textAlpha, 0, 0, 0)
+                else Color.argb(textAlpha, 255, 255, 255)
             paint.typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
             paint.textAlign = Paint.Align.CENTER
-            paint.textSize = dp(if (text == "SPACE") 10f else 12f).toFloat()
+            paint.textSize = dp(if (text == "SPACE" || text == "JUMP" || text == "SNEAK") 10f else 12f).toFloat()
             canvas.drawText(text, rect.centerX(), rect.centerY() - (paint.ascent() + paint.descent()) / 2f, paint)
         }
     }
@@ -541,7 +763,12 @@ class RustClientOverlay(
             private set
         private val KEYSTROKE_KEYS = setOf(
             KeyEvent.KEYCODE_W, KeyEvent.KEYCODE_A, KeyEvent.KEYCODE_S, KeyEvent.KEYCODE_D,
-            KeyEvent.KEYCODE_SPACE, KeyEvent.KEYCODE_BUTTON_1, KeyEvent.KEYCODE_BUTTON_2
+            KeyEvent.KEYCODE_SPACE, KeyEvent.KEYCODE_SHIFT_LEFT,
+            KeyEvent.KEYCODE_BUTTON_1, KeyEvent.KEYCODE_BUTTON_2
+        )
+        private val TOUCH_KEYS = setOf(
+            KeyEvent.KEYCODE_W, KeyEvent.KEYCODE_A, KeyEvent.KEYCODE_S, KeyEvent.KEYCODE_D,
+            KeyEvent.KEYCODE_SPACE, KeyEvent.KEYCODE_SHIFT_LEFT
         )
     }
 

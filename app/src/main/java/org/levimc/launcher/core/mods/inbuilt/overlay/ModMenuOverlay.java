@@ -1212,6 +1212,7 @@ public class ModMenuOverlay {
         saveVisibleScrollPosition();
         searchHandler.removeCallbacks(searchRunnable);
         RuntimeConfigView.stop(overlayView.findViewById(R.id.mod_config_content));
+        org.levimc.launcher.rust.RustCore.INSTANCE.save();
 
         InbuiltOverlayManager overlayManager = InbuiltOverlayManager.getInstance();
         if (overlayManager != null) {

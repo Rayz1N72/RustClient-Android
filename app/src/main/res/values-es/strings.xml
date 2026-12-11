@@ -1286,4 +1286,16 @@
     <string name="rust_gui_style">ESTILO</string>
     <string name="rust_gui_module_zoom_description">Mantén pulsado para acercar la cámara.</string>
     <string name="rust_gui_module_zoom_name">Zoom</string>
+    <string name="rust_gui_setting_opacity">Opacidad · %1$d%%</string>
+    <string name="rust_gui_setting_background_opacity">Opacidad del fondo · %1$d%%</string>
+    <string name="rust_gui_setting_text_opacity">Opacidad del texto · %1$d%%</string>
+    <string name="rust_gui_setting_highlight_color">Color de resaltado</string>
+    <string name="rust_gui_setting_show_touch">Mostrar entrada táctil</string>
+    <string name="rust_gui_setting_show_axis_labels">Mostrar etiquetas de ejes</string>
+    <string name="rust_gui_setting_interval">Intervalo de guardado · %1$d segundos</string>
+    <string name="rust_gui_setting_position">Posición</string>
+    <string name="rust_gui_setting_position_x">Posición X · %1$d px</string>
+    <string name="rust_gui_setting_position_y">Posición Y · %1$d px</string>
+    <string name="rust_gui_setting_decimals">Decimales · %1$d</string>
+    <string name="rust_gui_keystrokes_note">Las teclas físicas se rastrean directamente; los controles táctiles se aproximan cuando Mostrar entrada táctil está activado.</string>
 </resources>

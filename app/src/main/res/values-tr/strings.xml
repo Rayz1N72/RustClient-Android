@@ -1276,7 +1276,7 @@
     <string name="rust_gui_setting_color">RENK</string>
     <string name="rust_gui_setting_outline">Siyah dış çizgi</string>
     <string name="rust_gui_setting_mouse_buttons">Fare tuşlarını göster</string>
-    <string name="rust_gui_keystrokes_note">Yalnızca fiziksel klavye ve fare olaylarını gösterir. Oyunun dokunmatik kontrolleri sağlamıyor.</string>
+    <string name="rust_gui_keystrokes_note">Fiziksel tuşlar doğrudan izlenir; dokunmatik kontroller, Dokunmatik girişi göster açıkken yaklaşık olarak izlenir.</string>
     <string name="rust_gui_shape_plus">Artı</string>
     <string name="rust_gui_shape_cross">Çarpı</string>
     <string name="rust_gui_shape_dot">Nokta</string>
@@ -1306,4 +1306,15 @@
     <string name="rust_gui_style">STİL</string>
     <string name="rust_gui_module_zoom_description">Kamerayı yakınlaştırmak için basılı tut.</string>
     <string name="rust_gui_module_zoom_name">Yakınlaştırma</string>
+    <string name="rust_gui_setting_opacity">Opaklık · %1$d%%</string>
+    <string name="rust_gui_setting_background_opacity">Arka plan opaklığı · %1$d%%</string>
+    <string name="rust_gui_setting_text_opacity">Metin opaklığı · %1$d%%</string>
+    <string name="rust_gui_setting_highlight_color">Vurgu rengi</string>
+    <string name="rust_gui_setting_show_touch">Dokunmatik girişi göster</string>
+    <string name="rust_gui_setting_show_axis_labels">Eksen etiketlerini göster</string>
+    <string name="rust_gui_setting_interval">Kayıt aralığı · %1$d saniye</string>
+    <string name="rust_gui_setting_position">Konum</string>
+    <string name="rust_gui_setting_position_x">Konum X · %1$d px</string>
+    <string name="rust_gui_setting_position_y">Konum Y · %1$d px</string>
+    <string name="rust_gui_setting_decimals">Ondalık basamak · %1$d</string>
 </resources>

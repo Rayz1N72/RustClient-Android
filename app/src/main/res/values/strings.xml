@@ -1286,7 +1286,7 @@
     <string name="rust_gui_setting_color">COLOR</string>
     <string name="rust_gui_setting_outline">Black outline</string>
     <string name="rust_gui_setting_mouse_buttons">Show mouse buttons</string>
-    <string name="rust_gui_keystrokes_note">Shows physical keyboard and mouse events only. Touch controls are not exposed by the game.</string>
+    <string name="rust_gui_keystrokes_note">Physical keys are tracked directly; touch controls are approximated when Show touch input is enabled.</string>
     <string name="rust_gui_shape_plus">Plus</string>
     <string name="rust_gui_shape_cross">Cross</string>
     <string name="rust_gui_shape_dot">Dot</string>
@@ -1323,4 +1323,15 @@
     <string name="rust_gui_module_hotbar_slot_description">Adds a quick hotbar slot control to the overlay.</string>
     <string name="rust_gui_module_chick_pet_name">Chick Pet</string>
     <string name="rust_gui_module_chick_pet_description">Shows the optional chick companion overlay.</string>
+    <string name="rust_gui_setting_opacity">Opacity · %1$d%%</string>
+    <string name="rust_gui_setting_background_opacity">Background opacity · %1$d%%</string>
+    <string name="rust_gui_setting_text_opacity">Text opacity · %1$d%%</string>
+    <string name="rust_gui_setting_highlight_color">Highlight color</string>
+    <string name="rust_gui_setting_show_touch">Show touch input</string>
+    <string name="rust_gui_setting_show_axis_labels">Show axis labels</string>
+    <string name="rust_gui_setting_interval">Save interval · %1$d seconds</string>
+    <string name="rust_gui_setting_position">Position</string>
+    <string name="rust_gui_setting_position_x">Position X · %1$d px</string>
+    <string name="rust_gui_setting_position_y">Position Y · %1$d px</string>
+    <string name="rust_gui_setting_decimals">Decimal places · %1$d</string>
 </resources>

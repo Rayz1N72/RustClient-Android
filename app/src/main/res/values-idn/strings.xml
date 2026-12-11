@@ -1286,4 +1286,16 @@
     <string name="rust_gui_style">GAYA</string>
     <string name="rust_gui_module_zoom_description">Tahan untuk memperbesar tampilan kamera.</string>
     <string name="rust_gui_module_zoom_name">Zoom</string>
+    <string name="rust_gui_setting_opacity">Opasitas · %1$d%%</string>
+    <string name="rust_gui_setting_background_opacity">Opasitas latar · %1$d%%</string>
+    <string name="rust_gui_setting_text_opacity">Opasitas teks · %1$d%%</string>
+    <string name="rust_gui_setting_highlight_color">Warna sorotan</string>
+    <string name="rust_gui_setting_show_touch">Tampilkan input sentuh</string>
+    <string name="rust_gui_setting_show_axis_labels">Tampilkan label sumbu</string>
+    <string name="rust_gui_setting_interval">Interval simpan · %1$d detik</string>
+    <string name="rust_gui_setting_position">Posisi</string>
+    <string name="rust_gui_setting_position_x">Posisi X · %1$d px</string>
+    <string name="rust_gui_setting_position_y">Posisi Y · %1$d px</string>
+    <string name="rust_gui_setting_decimals">Angka desimal · %1$d</string>
+    <string name="rust_gui_keystrokes_note">Tombol fisik dilacak langsung; kontrol sentuh dilacak secara perkiraan saat Tampilkan input sentuh aktif.</string>
 </resources>
