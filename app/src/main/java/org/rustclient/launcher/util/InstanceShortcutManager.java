@@ -23,8 +23,8 @@ import java.util.List;
 
 public final class InstanceShortcutManager {
     public static final String ACTION_LAUNCH_INSTANCE = "org.rustclient.launcher.action.LAUNCH_INSTANCE_SHORTCUT";
-    public static final String EXTRA_INSTANCE_TYPE = "org.rustclient.launcher.extra.SHORTCUT_INSTANCE_TYPE";
-    public static final String EXTRA_INSTANCE_KEY = "org.rustclient.launcher.extra.SHORTCUT_INSTANCE_KEY";
+    public static final String EXTRA_INSTANCE_TYPE = "org.levimc.launcher.extra.SHORTCUT_INSTANCE_TYPE";
+    public static final String EXTRA_INSTANCE_KEY = "org.levimc.launcher.extra.SHORTCUT_INSTANCE_KEY";
     public static final String TYPE_INSTALLED = "installed";
     public static final String TYPE_CUSTOM = "custom";
 

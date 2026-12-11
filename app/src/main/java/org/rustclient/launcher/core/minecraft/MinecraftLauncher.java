@@ -26,13 +26,13 @@ public class MinecraftLauncher {
     private static final String TAG = "MinecraftLauncher";
     private final Context context;
     public static final String MC_PACKAGE_NAME = "com.mojang.minecraftpe";
-    public static final String EXTRA_MOD_MENU_ENABLED = "org.rustclient.launcher.extra.MOD_MENU_ENABLED";
-    public static final String EXTRA_GAME_VERSION = "org.rustclient.launcher.extra.GAME_VERSION";
-    public static final String EXTRA_STORAGE_PROFILE_ID = "org.rustclient.launcher.extra.STORAGE_PROFILE_ID";
-    public static final String EXTRA_STORAGE_FILES_DIR = "org.rustclient.launcher.extra.STORAGE_FILES_DIR";
-    public static final String EXTRA_STORAGE_EXTERNAL_FILES_DIR = "org.rustclient.launcher.extra.STORAGE_EXTERNAL_FILES_DIR";
-    public static final String EXTRA_STORAGE_DATA_DIR = "org.rustclient.launcher.extra.STORAGE_DATA_DIR";
-    public static final String EXTRA_STORAGE_CACHE_DIR = "org.rustclient.launcher.extra.STORAGE_CACHE_DIR";
+    public static final String EXTRA_MOD_MENU_ENABLED = "org.levimc.launcher.extra.MOD_MENU_ENABLED";
+    public static final String EXTRA_GAME_VERSION = "org.levimc.launcher.extra.GAME_VERSION";
+    public static final String EXTRA_STORAGE_PROFILE_ID = "org.levimc.launcher.extra.STORAGE_PROFILE_ID";
+    public static final String EXTRA_STORAGE_FILES_DIR = "org.levimc.launcher.extra.STORAGE_FILES_DIR";
+    public static final String EXTRA_STORAGE_EXTERNAL_FILES_DIR = "org.levimc.launcher.extra.STORAGE_EXTERNAL_FILES_DIR";
+    public static final String EXTRA_STORAGE_DATA_DIR = "org.levimc.launcher.extra.STORAGE_DATA_DIR";
+    public static final String EXTRA_STORAGE_CACHE_DIR = "org.levimc.launcher.extra.STORAGE_CACHE_DIR";
 
     public interface LaunchCallback {
         void onLaunchStarted();

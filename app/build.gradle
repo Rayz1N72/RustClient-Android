@@ -69,7 +69,7 @@ android {
     namespace 'org.rustclient.launcher'
     compileSdkVersion 36
     defaultConfig {
-        applicationId "org.rustclient.launcher"
+        applicationId "org.levimc.launcher"
         minSdkVersion 28
         targetSdkVersion 35
         versionCode getVersionCodeByTimestamp()

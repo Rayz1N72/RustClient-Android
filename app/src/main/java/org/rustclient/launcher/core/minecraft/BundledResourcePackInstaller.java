@@ -29,8 +29,8 @@ import java.util.Set;
 final class BundledResourcePackInstaller {
     private static final String RESOURCE_ROOT = "resources/minecraft_resource_packs";
     private static final String BEHAVIOR_ROOT = "resources/minecraft_behavior_packs";
-    private static final String MANAGED_STATE = "rustclient_bundled_mod_packs.json";
-    private static final String LEGACY_STATE = "rustclient_bundled_resource_packs.json";
+    private static final String MANAGED_STATE = "levilauncher_bundled_mod_packs.json";
+    private static final String LEGACY_STATE = "levilauncher_bundled_resource_packs.json";
     private static final String GLOBAL_RESOURCE_PACKS = "global_resource_packs.json";
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -98,7 +98,7 @@ final class BundledResourcePackInstaller {
             if (uuid.isEmpty() || version == null || version.size() < 3) return null;
             JsonArray versionCopy = new JsonArray();
             for (JsonElement element : version) versionCopy.add(element.deepCopy());
-            String prefix = type == PackType.RESOURCE ? "rustclient_rp_" : "rustclient_bp_";
+            String prefix = type == PackType.RESOURCE ? "levilauncher_rp_" : "levilauncher_bp_";
             String targetName = prefix + uuid.replaceAll("[^a-z0-9._-]", "_");
             return new Pack(modId, root, uuid, versionCopy, targetName, type);
         } catch (Exception ignored) {
@@ -150,7 +150,7 @@ final class BundledResourcePackInstaller {
                 targetFingerprints.put(key, cached.targetFingerprint);
                 continue;
             }
-            File staging = new File(parent, pack.targetName + ".rustclient_tmp");
+            File staging = new File(parent, pack.targetName + ".levilauncher_tmp");
             deleteRecursively(staging);
             copyRecursively(pack.source, staging);
             deleteRecursively(target);
@@ -185,7 +185,7 @@ final class BundledResourcePackInstaller {
                     type = PackType.BEHAVIOR;
                 }
                 String target = object.get("target").getAsString();
-                if (!target.startsWith("rustclient_") || !target.equals(new File(target).getName())) continue;
+                if (!target.startsWith("levilauncher_") || !target.equals(new File(target).getName())) continue;
                 String sourceFingerprint = object.has("source_fingerprint")
                         ? object.get("source_fingerprint").getAsString() : "";
                 String targetFingerprint = object.has("target_fingerprint")
@@ -254,7 +254,7 @@ final class BundledResourcePackInstaller {
             } catch (Exception ignored) {}
         }
         ensureDirectory(target.getParentFile());
-        File temp = new File(target.getParentFile(), target.getName() + ".rustclient_tmp");
+        File temp = new File(target.getParentFile(), target.getName() + ".levilauncher_tmp");
         try (FileWriter writer = new FileWriter(temp, false)) {
             GSON.toJson(json, writer);
         }

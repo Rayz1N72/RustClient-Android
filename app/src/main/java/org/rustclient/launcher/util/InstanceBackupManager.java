@@ -58,7 +58,7 @@ public class InstanceBackupManager {
     public static final String ZIP_EXTENSION = ".zip";
 
     private static final String TAG = "InstanceBackupManager";
-    private static final String FORMAT_ID = "rustclient_instance_backup";
+    private static final String FORMAT_ID = "levilauncher_instance_backup";
     private static final int SCHEMA_VERSION = 1;
     private static final int BUFFER_SIZE = 131072;
     private static final String MANIFEST_ENTRY = "manifest.json";
@@ -384,7 +384,7 @@ public class InstanceBackupManager {
 
     private String buildBackupFileName(BackupManifest manifest) {
         String timestamp = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date(manifest.createdAt));
-        return "rustclient_instance_"
+        return "levilauncher_instance_"
                 + sanitizeFileName(firstNonEmpty(manifest.directoryName, manifest.instanceName, "instance"))
                 + "_"
                 + timestamp

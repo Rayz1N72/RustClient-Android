@@ -17,7 +17,7 @@ public class InstanceBackupManagerTest {
     @Test
     public void manifestRoundTripsUnknownFieldsIgnored() {
         String json = "{"
-                + "\"format\":\"rustclient_instance_backup\","
+                + "\"format\":\"levilauncher_instance_backup\","
                 + "\"schemaVersion\":1,"
                 + "\"instanceName\":\"Demo\","
                 + "\"directoryName\":\"Minecraft_1.21.80\","
@@ -32,7 +32,7 @@ public class InstanceBackupManagerTest {
 
         InstanceBackupManager.BackupManifest manifest = InstanceBackupManager.parseManifestJson(json);
 
-        assertEquals("rustclient_instance_backup", manifest.format);
+        assertEquals("levilauncher_instance_backup", manifest.format);
         assertEquals(1, manifest.schemaVersion);
         assertEquals("Demo", manifest.instanceName);
         assertEquals("Minecraft_1.21.80", manifest.directoryName);

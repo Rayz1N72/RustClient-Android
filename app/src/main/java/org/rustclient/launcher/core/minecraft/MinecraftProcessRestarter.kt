@@ -33,9 +33,9 @@ import org.rustclient.launcher.ui.activities.RustHomeActivity
 import org.rustclient.launcher.util.PersonalizationManager
 import kotlin.system.exitProcess
 
-private const val EXTRA_OLD_MAIN_PROCESS_PID = "org.rustclient.launcher.extra.OLD_MAIN_PROCESS_PID"
+private const val EXTRA_OLD_MAIN_PROCESS_PID = "org.levimc.launcher.extra.OLD_MAIN_PROCESS_PID"
 const val EXTRA_CLOSE_RESTART_ACTIVITY_ON_FIRST_DRAW =
-    "org.rustclient.launcher.extra.CLOSE_RESTART_ACTIVITY_ON_FIRST_DRAW"
+    "org.levimc.launcher.extra.CLOSE_RESTART_ACTIVITY_ON_FIRST_DRAW"
 const val ACTION_MAIN_ACTIVITY_FIRST_DRAWN =
     "org.rustclient.launcher.action.MAIN_ACTIVITY_FIRST_DRAWN"
 private const val LEGACY_LAUNCHER_RESTART_REQUEST_CODE = 0x1E72
