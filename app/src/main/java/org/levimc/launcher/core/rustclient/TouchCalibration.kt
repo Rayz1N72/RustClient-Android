@@ -26,20 +26,27 @@ object TouchCalibration {
     private const val M = "keystrokes"
 
     fun radius(): Float =
-        RustOverlaySettings.getFloat(M, "touch_radius", 0.09f).coerceIn(0.04f, 0.20f)
+        RustOverlaySettings.getFloat(M, "touch_radius", 0.12f).coerceIn(0.04f, 0.20f)
 
     fun setRadius(r: Float) {
         RustOverlaySettings.set(M, "touch_radius", r.coerceIn(0.04f, 0.20f))
     }
 
-    private fun center(key: String): FloatArray? {
-        val x = RustOverlaySettings.getFloat(M, "${key}_x", -1f)
-        val y = RustOverlaySettings.getFloat(M, "${key}_y", -1f)
-        return if (x < 0f || y < 0f) null else floatArrayOf(x, y)
+    // v1.8.66: varsayılan Bedrock dokunmatik yerleşimi — kalibrasyonsuz da çalışır.
+    private val DEFAULTS = mapOf(
+        JUMP to floatArrayOf(0.88f, 0.68f),
+        SNEAK to floatArrayOf(0.88f, 0.88f),
+        JOY to floatArrayOf(0.18f, 0.78f)
+    )
+
+    private fun center(key: String): FloatArray {
+        val d = DEFAULTS[key] ?: floatArrayOf(0.5f, 0.5f)
+        val x = RustOverlaySettings.getFloat(M, "${key}_x", d[0])
+        val y = RustOverlaySettings.getFloat(M, "${key}_y", d[1])
+        return floatArrayOf(x, y)
     }
 
-    fun isCalibrated(): Boolean =
-        center(JUMP) != null && center(SNEAK) != null && center(JOY) != null
+    fun isCalibrated(): Boolean = true
 
     private fun save(key: String, nx: Float, ny: Float) {
         RustOverlaySettings.set(M, "${key}_x", nx.coerceIn(0f, 1f))
@@ -52,7 +59,7 @@ object TouchCalibration {
         var best: String? = null
         var bestDist = Float.MAX_VALUE
         for (key in listOf(JUMP, SNEAK, JOY)) {
-            val c = center(key) ?: continue
+            val c = center(key)
             val d = hypot(px - c[0] * w, py - c[1] * h)
             if (d <= r && d < bestDist) { bestDist = d; best = key }
         }
@@ -61,7 +68,7 @@ object TouchCalibration {
 
     /** WASD from the joystick vector, with a deadzone around the center. */
     fun joyKeys(px: Float, py: Float, w: Float, h: Float): Set<Int> {
-        val c = center(JOY) ?: return emptySet()
+        val c = center(JOY)
         val r = radius() * minOf(w, h)
         val dead = r * 0.35f
         val dx = px - c[0] * w

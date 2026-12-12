@@ -49,8 +49,10 @@ class RustClientOverlay(
     private var reticleView: ReticleView? = null
     private var keystrokesView: KeystrokesView? = null
     private val pressedKeys = mutableSetOf<Int>()
+    private val settingsRebuild = Runnable { rebuildHud(); refreshModuleOverlays() }
     private val settingsListener = Runnable {
-        handler.post { rebuildHud(); refreshModuleOverlays() }
+        handler.removeCallbacks(settingsRebuild)
+        handler.postDelayed(settingsRebuild, 120L)
     }
     private val hiddenHudIds = mutableSetOf<String>()
     private val hudOpacityCache = HashMap<String, Int>()
@@ -292,7 +294,7 @@ class RustClientOverlay(
             // Editor exposes every HUD item; gameplay renders every enabled module
             // even before live data arrives (native supplies a "--" placeholder).
             if (!hudEditMode && !enabled) return@forEach
-            if (!hudEditMode && isJavaCardActive(value.id)) return@forEach
+            if (isJavaCardActive(value.id)) return@forEach
             val live = value.available
             val text = TextView(activity).apply {
                 text = when {
@@ -364,16 +366,11 @@ class RustClientOverlay(
             hudViews[value.id] = text
         }
         if (hudEditMode) {
+            // v1.8.66: yalnızca gerçek Rust HUD öğeleri + crosshair/keystrokes.
+            // Native buton modülleri (zoom, gyro, auto_sprint...) InbuiltOverlayManager
+            // editörüne aittir; burada marker basmak kopya/görünmez öğe + lag yapardı.
             addHudEditorMarker("crosshair", "Crosshair", dp(24f), dp(260f))
             addHudEditorMarker("keystrokes", "Keystrokes", dp(24f), dp(318f))
-            var markerY = dp(376f)
-            RustCore.modules().forEach { def ->
-                val id = def.id
-                if (id == "crosshair" || id == "keystrokes") return@forEach
-                if (hudViews.containsKey(id) || hudViews.containsKey("editor:$id")) return@forEach
-                addHudEditorMarker(id, def.name, dp(24f), markerY)
-                markerY += dp(44f)
-            }
         }
         applyRuntimeVisibility()
     }
@@ -539,15 +536,8 @@ class RustClientOverlay(
     /** v1.8.65: honest placeholder text when a HUD element has no live data. */
     private fun displayHudText(value: RustCore.HudValue): String {
         if (value.available) return formatHudText(value.id, value.value)
-        return when (value.id) {
-            "ping" -> when {
-                HudDataBridge.isLocalWorld() -> "${value.label}  ·  Yerel"
-                HudDataBridge.hasAddress() -> "${value.label}  ·  ${value.value}"
-                else -> "${value.label}  ·  adres yok"
-            }
-            "coords", "reach" -> "${value.label}  ·  veri kaynağı yok"
-            else -> "${value.label}  ·  ${value.value}"
-        }
+        if (value.id == "ping" && HudDataBridge.isLocalWorld()) return "${value.label}  ·  Yerel"
+        return "${value.label}  ·  --"
     }
 
     /** BUG 6: Java-side formatting for reach decimals / coords axis labels. */

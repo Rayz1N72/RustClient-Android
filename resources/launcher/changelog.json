@@ -1,40 +1,38 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.65",
-  "summary": "Ping artık gerçek RakNet/UDP RTT ölçümü; modül ayarları kalıcı Java deposunda (allow-list reddi sorun değil); Keystrokes kalibrasyon + en yakın merkez eşlemesi; HUD editör null/katman düzeltmesi. main'deki derlemeyi kıran ara commit onarıldı.",
+  "headline": "RUST CLIENT v1.8.66",
+  "summary": "HUD editördeki kopya/görünmez marker'lar ve kasma giderildi; Keystrokes kalibrasyon yapmadan da dokunuşları gösterir; ping/coords/reach temiz '--' placeholder.",
   "sections": [
-    {
-      "title": "Ping / Coords / Reach",
-      "items": [
-        {
-          "text": "Ping: Bedrock RakNet/UDP kullandığı için TCP değil, gerçek unconnected-ping/pong RTT ölçülür (hareketli ortalama). Ping modül ayarlarından 'Sunucu adresi (host:port)' girilir; 'Yerel dünya' açılınca 'Yerel' gösterir."
-        },
-        {
-          "text": "Coords/Reach: launcher tarafında veri kaynağı yok (native getter doğrulandı, yok). Uydurma sayı basılmaz; net 'veri kaynağı yok' mesajı gösterilir."
-        }
-      ]
-    },
-    {
-      "title": "Modül Ayarları",
-      "items": [
-        {
-          "text": "SharedPreferences tabanlı RustOverlaySettings tek doğruluk kaynağı oldu. Panel kapat-aç ayarları korur, değişim overlay'i anında yeniler. Rust allow-list reddederse sorun olmaz (best-effort ayna). Mevcut Rust ayarları tek seferlik taşınır."
-        }
-      ]
-    },
-    {
-      "title": "Keystrokes Dokunmatik",
-      "items": [
-        {
-          "text": "Yatay çizgi tahmini kaldırıldı. 3 adımlı kalibrasyon (Zıplama → Eğilme → Joystick merkezi) + yarıçap içinde en yakın merkez eşlemesi. Merkezler/yarıçap ayarlanabilir; Keystrokes seçim panelinden başlatılır."
-        }
-      ]
-    },
     {
       "title": "HUD Düzenleyici",
       "items": [
         {
-          "text": "getCurrent() null kontrolü güçlendirildi; editörde tüm HUD öğeleri ve katalog marker'ları koşulsuz görünür. main'de getCurrent()/setHudEditorMode() API'sini kaldıran ve derlemeyi kıran ara commit, v1.8.64 tabanı onarılarak düzeltildi."
+          "text": "Native buton modülleri (zoom, gyro, auto_sprint, snaplook...) için oluşturulan kopya ve ekranda karşılığı olmayan marker'lar kaldırıldı. Onlar Java overlay editörüne ait; Rust editöründe yalnızca gerçek HUD öğeleri + crosshair/keystrokes gösterilir."
+        },
+        {
+          "text": "FPS/CPS Java kartı aktifken editörde ikinci kez Rust marker'ı basılması (kopya) önlendi."
+        },
+        {
+          "text": "Ayar değişiminde rebuild 120ms debounce edildi ve editördeki pencere sayısı ~25'ten ~7'ye indirildi — kasma giderildi."
+        }
+      ]
+    },
+    {
+      "title": "Keystrokes",
+      "items": [
+        {
+          "text": "Varsayılan zıplama/eğilme/joystick merkezleri eklendi: kalibrasyon yapmadan dokunduğun tuşlar anında vurgulanır. Hassas eşleme için Kalibrasyon (Keystrokes seçim paneli) opsiyonel."
+        },
+        {
+          "text": "Varsayılan algılama yarıçapı genişletildi (%9 → %12)."
+        }
+      ]
+    },
+    {
+      "title": "HUD Metinleri",
+      "items": [
+        {
+          "text": "'veri kaynağı yok' / 'adres yok' mesajları kaldırıldı; veri yokken temiz '--' gösterilir. Ping yerel dünyada 'Yerel', sunucu adresi girilince gerçek RTT."
         }
       ]
     }
