@@ -32,25 +32,38 @@ object TouchCalibration {
         RustOverlaySettings.set(M, "touch_radius", r.coerceIn(0.04f, 0.20f))
     }
 
-    // v1.8.66: varsayılan Bedrock dokunmatik yerleşimi — kalibrasyonsuz da çalışır.
-    private val DEFAULTS = mapOf(
+    // v1.8.67: orientasyon-bazlı merkezler (portrait/landscape)
+    private val DEFAULTS_PORTRAIT = mapOf(
         JUMP to floatArrayOf(0.88f, 0.68f),
         SNEAK to floatArrayOf(0.88f, 0.88f),
         JOY to floatArrayOf(0.18f, 0.78f)
     )
+    private val DEFAULTS_LANDSCAPE = mapOf(
+        JUMP to floatArrayOf(0.92f, 0.72f),
+        SNEAK to floatArrayOf(0.92f, 0.88f),
+        JOY to floatArrayOf(0.12f, 0.82f)
+    )
+
+    private fun isLandscape(): Boolean {
+        val ctx = android.app.ActivityThread.currentApplication() ?: return false
+        return ctx.resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
+    }
 
     private fun center(key: String): FloatArray {
-        val d = DEFAULTS[key] ?: floatArrayOf(0.5f, 0.5f)
-        val x = RustOverlaySettings.getFloat(M, "${key}_x", d[0])
-        val y = RustOverlaySettings.getFloat(M, "${key}_y", d[1])
+        val defaults = if (isLandscape()) DEFAULTS_LANDSCAPE else DEFAULTS_PORTRAIT
+        val d = defaults[key] ?: floatArrayOf(0.5f, 0.5f)
+        val orient = if (isLandscape()) "_landscape" else "_portrait"
+        val x = RustOverlaySettings.getFloat(M, "${key}_x${orient}", d[0])
+        val y = RustOverlaySettings.getFloat(M, "${key}_y${orient}", d[1])
         return floatArrayOf(x, y)
     }
 
     fun isCalibrated(): Boolean = true
 
     private fun save(key: String, nx: Float, ny: Float) {
-        RustOverlaySettings.set(M, "${key}_x", nx.coerceIn(0f, 1f))
-        RustOverlaySettings.set(M, "${key}_y", ny.coerceIn(0f, 1f))
+        val orient = if (isLandscape()) "_landscape" else "_portrait"
+        RustOverlaySettings.set(M, "${key}_x${orient}", nx.coerceIn(0f, 1f))
+        RustOverlaySettings.set(M, "${key}_y${orient}", ny.coerceIn(0f, 1f))
     }
 
     /** Nearest center within radius wins; null when outside every radius. */
@@ -66,19 +79,33 @@ object TouchCalibration {
         return best
     }
 
-    /** WASD from the joystick vector, with a deadzone around the center. */
+    /** WASD from the joystick vector, with 8-direction support and radial deadzone.
+     *  v1.8.67: diagonal movement when angle is within 45° of corner directions. */
     fun joyKeys(px: Float, py: Float, w: Float, h: Float): Set<Int> {
         val c = center(JOY)
         val r = radius() * minOf(w, h)
         val dead = r * 0.35f
         val dx = px - c[0] * w
         val dy = py - c[1] * h
-        if (hypot(dx, dy) < dead) return emptySet()
+        val dist = hypot(dx, dy)
+        if (dist < dead) return emptySet()
+        
+        // 8-direction angle detection (45° sectors)
+        val angle = Math.toDegrees(Math.atan2(dy.toDouble(), dx.toDouble()))
+        val normalized = ((angle + 360) % 360).toInt()
+        val sector = (normalized + 22) / 45  // 0-7 sectors
+        
         val out = mutableSetOf<Int>()
-        if (dy < -dead) out.add(KeyEvent.KEYCODE_W)
-        if (dy > dead) out.add(KeyEvent.KEYCODE_S)
-        if (dx < -dead) out.add(KeyEvent.KEYCODE_A)
-        if (dx > dead) out.add(KeyEvent.KEYCODE_D)
+        when (sector) {
+            0 -> out.add(KeyEvent.KEYCODE_D)           // Right
+            1 -> { out.add(KeyEvent.KEYCODE_D); out.add(KeyEvent.KEYCODE_S) }  // Down-Right
+            2 -> out.add(KeyEvent.KEYCODE_S)           // Down
+            3 -> { out.add(KeyEvent.KEYCODE_S); out.add(KeyEvent.KEYCODE_A) }  // Down-Left
+            4 -> out.add(KeyEvent.KEYCODE_A)           // Left
+            5 -> { out.add(KeyEvent.KEYCODE_A); out.add(KeyEvent.KEYCODE_W) }  // Up-Left
+            6 -> out.add(KeyEvent.KEYCODE_W)           // Up
+            7 -> { out.add(KeyEvent.KEYCODE_W); out.add(KeyEvent.KEYCODE_D) }  // Up-Right
+        }
         return out
     }
 
