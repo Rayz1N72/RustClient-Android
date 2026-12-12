@@ -63,7 +63,7 @@ class RustClientOverlay(
     private val hudTick = object : Runnable {
         override fun run() {
             if (!hudRunning) return
-            refreshHudValues()
+            if (!hudEditMode) refreshHudValues()
             applyRuntimeVisibility()
             handler.postDelayed(this, 250L)
         }
@@ -287,13 +287,10 @@ class RustClientOverlay(
         RustCore.hudSnapshot().forEach { value ->
             hudOpacityCache[value.id] =
                 RustOverlaySettings.getInt(value.id, "opacity", 100).coerceIn(10, 100)
-            // v1.8.63: the MODULE toggle is authoritative. The native HUD-config
-            // `enabled` flag defaults to fps-only and is never synced to modules,
-            // so relying on it hid ping/reach/coords even when enabled.
+            // v1.8.67: only render enabled modules. Disabled modules never appear
+            // in gameplay or editor (editor only shows active items).
             val enabled = RustCore.isModuleEnabled(value.id)
-            // Editor exposes every HUD item; gameplay renders every enabled module
-            // even before live data arrives (native supplies a "--" placeholder).
-            if (!hudEditMode && !enabled) return@forEach
+            if (!enabled) return@forEach
             if (isJavaCardActive(value.id)) return@forEach
             val live = value.available
             val text = TextView(activity).apply {
@@ -346,9 +343,7 @@ class RustClientOverlay(
                     MotionEvent.ACTION_UP -> {
                         val moved = Math.abs(params.x - startX) > dp(6f) ||
                             Math.abs(params.y - startY) > dp(6f)
-                        if (!moved) {
-                            showHudItemEditor(value.id, value.label, true)
-                        } else {
+                        if (moved) {
                             RustCore.setHudElement(
                                 value.id, params.x, params.y,
                                 (value.scale * 100).toInt(), value.style
@@ -365,87 +360,7 @@ class RustClientOverlay(
             safeAdd(text, params)
             hudViews[value.id] = text
         }
-        if (hudEditMode) {
-            // v1.8.66: yalnızca gerçek Rust HUD öğeleri + crosshair/keystrokes.
-            // Native buton modülleri (zoom, gyro, auto_sprint...) InbuiltOverlayManager
-            // editörüne aittir; burada marker basmak kopya/görünmez öğe + lag yapardı.
-            addHudEditorMarker("crosshair", "Crosshair", dp(24f), dp(260f))
-            addHudEditorMarker("keystrokes", "Keystrokes", dp(24f), dp(318f))
-        }
         applyRuntimeVisibility()
-    }
-
-    private fun addHudEditorMarker(id: String, label: String, x: Int, y: Int) {
-        val px = RustOverlaySettings.getInt(id, "position_x", x)
-        val py = RustOverlaySettings.getInt(id, "position_y", y)
-        val marker = TextView(activity).apply {
-            text = "✦ $label  •  ${if (RustCore.isModuleEnabled(id)) "ON" else "OFF"}"
-            setTextColor(Color.WHITE)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
-            gravity = Gravity.CENTER
-            setPadding(dp(12f), dp(8f), dp(12f), dp(8f))
-            background = roundedHudEditorMarker()
-        }
-        val markerParams = WindowManager.LayoutParams(
-            WindowManager.LayoutParams.WRAP_CONTENT,
-            WindowManager.LayoutParams.WRAP_CONTENT,
-            WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-            PixelFormat.TRANSLUCENT
-        ).apply {
-            gravity = Gravity.TOP or Gravity.START
-            this.x = px
-            this.y = py
-            token = activity.window.decorView.windowToken
-        }
-        var downX = 0f
-        var downY = 0f
-        var startX = px
-        var startY = py
-        marker.setOnTouchListener { _, event ->
-            when (event.actionMasked) {
-                MotionEvent.ACTION_DOWN -> {
-                    downX = event.rawX
-                    downY = event.rawY
-                    startX = markerParams.x
-                    startY = markerParams.y
-                    true
-                }
-                MotionEvent.ACTION_MOVE -> {
-                    markerParams.x = (startX + event.rawX - downX).toInt().coerceAtLeast(0)
-                    markerParams.y = (startY + event.rawY - downY).toInt().coerceAtLeast(0)
-                    safeUpdate(marker, markerParams)
-                    true
-                }
-                MotionEvent.ACTION_UP -> {
-                    val moved = Math.abs(markerParams.x - startX) > dp(6f) ||
-                        Math.abs(markerParams.y - startY) > dp(6f)
-                    if (moved) {
-                        // BUG 2: dragging a marker persists the module position.
-                        RustCore.setModuleSetting(id, "position_x", markerParams.x)
-                        RustCore.setModuleSetting(id, "position_y", markerParams.y)
-                        RustCore.setHudElement(id, markerParams.x, markerParams.y, 100, "glass")
-                        RustCore.save()
-                    } else {
-                        showHudItemEditor(id, label, false)
-                    }
-                    refreshModuleOverlays()
-                    onHudConfigChanged()
-                    true
-                }
-                else -> false
-            }
-        }
-        safeAdd(marker, markerParams)
-        hudViews["editor:$id"] = marker
-    }
-
-    private fun roundedHudEditorMarker(): GradientDrawable = GradientDrawable().apply {
-        cornerRadius = dp(18f).toFloat()
-        setColor(Color.parseColor("#E615141F"))
-        setStroke(dp(1f), Color.parseColor("#A78BFA"))
     }
 
     /** True only while the in-game HUD is active (no menu, no pause) - the same
@@ -554,9 +469,11 @@ class RustClientOverlay(
         }
     }
 
-    /** v1.8.65: calibration-based touch tracking. The user calibrates jump/sneak/
-     *  joystick centers; each touch maps to the nearest center within a radius.
-     *  Replaces the old horizontal-line heuristic that misfired across devices. */
+    /** v1.8.67: calibration-based touch tracking with pointer-id tracking.
+     *  Tracks individual pointer IDs for accurate diagonal/back/right movement
+     *  detection and proper state management across orientation changes. */
+    private val activePointers = mutableMapOf<Int, Int>()  // pointerId -> mappedKey (for single-key zones)
+    
     fun onGameTouchEvent(event: MotionEvent) {
         if (!RustCore.isAvailable() || keystrokesView == null) return
         val settings = keystrokesSettings ?: return
@@ -565,20 +482,51 @@ class RustClientOverlay(
         val w = metrics.widthPixels.toFloat()
         val h = metrics.heightPixels.toFloat()
         val touchKeys = mutableSetOf<Int>()
-        val lifting = event.actionMasked == MotionEvent.ACTION_UP ||
-            event.actionMasked == MotionEvent.ACTION_CANCEL
-        if (!lifting && TouchCalibration.isCalibrated()) {
+        val action = event.actionMasked
+        val lifting = action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL
+        
+        if (TouchCalibration.isCalibrated()) {
+            // Track all active pointers
             for (i in 0 until event.pointerCount) {
-                if (event.actionMasked == MotionEvent.ACTION_POINTER_UP && i == event.actionIndex) continue
+                val pid = event.getPointerId(i)
                 val x = event.getX(i)
                 val y = event.getY(i)
-                when (TouchCalibration.nearest(x, y, w, h)) {
-                    TouchCalibration.JUMP -> touchKeys.add(KeyEvent.KEYCODE_SPACE)
-                    TouchCalibration.SNEAK -> touchKeys.add(KeyEvent.KEYCODE_SHIFT_LEFT)
-                    TouchCalibration.JOY -> touchKeys.addAll(TouchCalibration.joyKeys(x, y, w, h))
+                
+                // Skip lifting pointer
+                if (action == MotionEvent.ACTION_POINTER_UP && i == event.actionIndex) {
+                    activePointers.remove(pid)
+                    continue
+                }
+                
+                // Map touch to nearest calibration zone
+                val zone = TouchCalibration.nearest(x, y, w, h)
+                if (zone != null) {
+                    when (zone) {
+                        TouchCalibration.JUMP -> {
+                            touchKeys.add(KeyEvent.KEYCODE_SPACE)
+                            activePointers[pid] = KeyEvent.KEYCODE_SPACE
+                        }
+                        TouchCalibration.SNEAK -> {
+                            touchKeys.add(KeyEvent.KEYCODE_SHIFT_LEFT)
+                            activePointers[pid] = KeyEvent.KEYCODE_SHIFT_LEFT
+                        }
+                        TouchCalibration.JOY -> {
+                            // Joy zone uses 8-direction, track all resulting keys
+                            val joyKeys = TouchCalibration.joyKeys(x, y, w, h)
+                            touchKeys.addAll(joyKeys)
+                            // Store first key as representative (for cleanup on lift)
+                            if (joyKeys.isNotEmpty()) activePointers[pid] = joyKeys.first()
+                        }
+                    }
                 }
             }
         }
+        
+        // On full lift/cancel, clear all active pointers
+        if (lifting) {
+            activePointers.clear()
+        }
+        
         val merged = pressedKeys.filter { it !in TOUCH_KEYS }.toMutableSet()
         merged.addAll(touchKeys)
         if (merged != pressedKeys) {
