@@ -907,7 +907,11 @@ public class ModMenuOverlay {
             overlayManager.setHudEditorMode(true);
         }
         RustClientOverlay rust = RustClientOverlay.getCurrent();
-        if (rust != null) rust.setHudEditorMode(true);
+        if (rust != null) {
+            rust.setHudEditorMode(true);
+        } else {
+            android.util.Log.w("ModMenuOverlay", "HUD editor: RustClientOverlay.getCurrent() null - Rust HUD markerlari acilamadi");
+        }
     }
 
     private void exitHudEditorMode(View modMenuContainer, View hudEditorTools) {

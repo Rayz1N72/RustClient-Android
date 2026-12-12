@@ -1,27 +1,32 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.64",
-  "summary": "Keystrokes dokunmatik varsayılan açık, koordinat eksen anahtarı çalışıyor, Konum X/Y kaldırıldı, HUD düzenleyicide tek tek seçim + boyut/stil paneli.",
+  "headline": "RUST CLIENT v1.8.65",
+  "summary": "Ping artık gerçek RakNet/UDP RTT ölçümü; modül ayarları kalıcı Java deposunda (allow-list reddi sorun değil); Keystrokes kalibrasyon + en yakın merkez eşlemesi; HUD editör null/katman düzeltmesi. main'deki derlemeyi kıran ara commit onarıldı.",
   "sections": [
     {
-      "title": "Keystrokes Dokunmatik",
+      "title": "Ping / Coords / Reach",
       "items": [
         {
-          "text": "'Dokunmatik girişi göster' artık varsayılan olarak açık — telefonla ileri/geri/sağ/sol yapınca hücreler anında vurgulanıyor."
+          "text": "Ping: Bedrock RakNet/UDP kullandığı için TCP değil, gerçek unconnected-ping/pong RTT ölçülür (hareketli ortalama). Ping modül ayarlarından 'Sunucu adresi (host:port)' girilir; 'Yerel dünya' açılınca 'Yerel' gösterir."
         },
         {
-          "text": "Joystick ve zıplama/eğilme bölgeleri genişletildi, ölü bölge büyütüldü; hatalı tetiklemeler azaldı."
+          "text": "Coords/Reach: launcher tarafında veri kaynağı yok (native getter doğrulandı, yok). Uydurma sayı basılmaz; net 'veri kaynağı yok' mesajı gösterilir."
         }
       ]
     },
     {
-      "title": "Ayar Düzeltmeleri",
+      "title": "Modül Ayarları",
       "items": [
         {
-          "text": "Koordinat 'eksen etiketlerini göster' anahtarı artık gerçekten çalışıyor (native biçim boşluklu, regex düzeltildi)."
-        },
+          "text": "SharedPreferences tabanlı RustOverlaySettings tek doğruluk kaynağı oldu. Panel kapat-aç ayarları korur, değişim overlay'i anında yeniler. Rust allow-list reddederse sorun olmaz (best-effort ayna). Mevcut Rust ayarları tek seferlik taşınır."
+        }
+      ]
+    },
+    {
+      "title": "Keystrokes Dokunmatik",
+      "items": [
         {
-          "text": "Modül ayarlarından gereksiz Konum X/Y kaydırıcıları kaldırıldı — konum HUD düzenleyicide sürükleyerek ayarlanır."
+          "text": "Yatay çizgi tahmini kaldırıldı. 3 adımlı kalibrasyon (Zıplama → Eğilme → Joystick merkezi) + yarıçap içinde en yakın merkez eşlemesi. Merkezler/yarıçap ayarlanabilir; Keystrokes seçim panelinden başlatılır."
         }
       ]
     },
@@ -29,15 +34,7 @@
       "title": "HUD Düzenleyici",
       "items": [
         {
-          "text": "Bir öğeye dokununca seçim paneli açılıyor: aç/kapat, boyut (%50–200) ve stil (Glass/Outline/Minimal). Sürükleyerek konum değiştiriliyor."
-        }
-      ]
-    },
-    {
-      "title": "Bilinen Kısıt",
-      "items": [
-        {
-          "text": "Ping/Reach/Coords, Bedrock bu verileri launcher'a sağlamadığında '--' gösterir. Modül aktiftir ve gerçek veri geldiğinde otomatik güncellenir; uydurma değer basılmaz."
+          "text": "getCurrent() null kontrolü güçlendirildi; editörde tüm HUD öğeleri ve katalog marker'ları koşulsuz görünür. main'de getCurrent()/setHudEditorMode() API'sini kaldıran ve derlemeyi kıran ara commit, v1.8.64 tabanı onarılarak düzeltildi."
         }
       ]
     }

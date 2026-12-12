@@ -1,0 +1,144 @@
+package org.levimc.launcher.core.rustclient
+
+import android.app.Activity
+import android.graphics.Color
+import android.graphics.PixelFormat
+import android.view.Gravity
+import android.view.KeyEvent
+import android.view.MotionEvent
+import android.view.WindowManager
+import android.widget.FrameLayout
+import android.widget.TextView
+import kotlin.math.hypot
+
+/**
+ * v1.8.65: calibration-based touch mapping for Keystrokes.
+ *
+ * The old horizontal-line heuristic (y > 80% -> SNEAK) misfired because Bedrock
+ * button positions vary per device / UI scale. Instead the user calibrates three
+ * centers (jump, sneak, joystick); each touch maps to the nearest center within
+ * an adjustable radius. Centers are stored normalized (0..1) in RustOverlaySettings.
+ */
+object TouchCalibration {
+    const val JUMP = "jump"
+    const val SNEAK = "sneak"
+    const val JOY = "joy"
+    private const val M = "keystrokes"
+
+    fun radius(): Float =
+        RustOverlaySettings.getFloat(M, "touch_radius", 0.09f).coerceIn(0.04f, 0.20f)
+
+    fun setRadius(r: Float) {
+        RustOverlaySettings.set(M, "touch_radius", r.coerceIn(0.04f, 0.20f))
+    }
+
+    private fun center(key: String): FloatArray? {
+        val x = RustOverlaySettings.getFloat(M, "${key}_x", -1f)
+        val y = RustOverlaySettings.getFloat(M, "${key}_y", -1f)
+        return if (x < 0f || y < 0f) null else floatArrayOf(x, y)
+    }
+
+    fun isCalibrated(): Boolean =
+        center(JUMP) != null && center(SNEAK) != null && center(JOY) != null
+
+    private fun save(key: String, nx: Float, ny: Float) {
+        RustOverlaySettings.set(M, "${key}_x", nx.coerceIn(0f, 1f))
+        RustOverlaySettings.set(M, "${key}_y", ny.coerceIn(0f, 1f))
+    }
+
+    /** Nearest center within radius wins; null when outside every radius. */
+    fun nearest(px: Float, py: Float, w: Float, h: Float): String? {
+        val r = radius() * minOf(w, h)
+        var best: String? = null
+        var bestDist = Float.MAX_VALUE
+        for (key in listOf(JUMP, SNEAK, JOY)) {
+            val c = center(key) ?: continue
+            val d = hypot(px - c[0] * w, py - c[1] * h)
+            if (d <= r && d < bestDist) { bestDist = d; best = key }
+        }
+        return best
+    }
+
+    /** WASD from the joystick vector, with a deadzone around the center. */
+    fun joyKeys(px: Float, py: Float, w: Float, h: Float): Set<Int> {
+        val c = center(JOY) ?: return emptySet()
+        val r = radius() * minOf(w, h)
+        val dead = r * 0.35f
+        val dx = px - c[0] * w
+        val dy = py - c[1] * h
+        if (hypot(dx, dy) < dead) return emptySet()
+        val out = mutableSetOf<Int>()
+        if (dy < -dead) out.add(KeyEvent.KEYCODE_W)
+        if (dy > dead) out.add(KeyEvent.KEYCODE_S)
+        if (dx < -dead) out.add(KeyEvent.KEYCODE_A)
+        if (dx > dead) out.add(KeyEvent.KEYCODE_D)
+        return out
+    }
+
+    /** Three-step capture: jump -> sneak -> joystick center. */
+    class CalibrationSession(private val activity: Activity, private val onDone: () -> Unit) {
+        private val steps = listOf(
+            JUMP to "1/3  Zıplama tuşuna bas",
+            SNEAK to "2/3  Eğilme tuşuna bas",
+            JOY to "3/3  Joystick merkezine bas"
+        )
+        private var index = 0
+        private val wm = activity.getSystemService(Activity.WINDOW_SERVICE) as WindowManager
+        private var root: FrameLayout? = null
+
+        fun start() {
+            if (root != null) return
+            val label = TextView(activity).apply {
+                text = steps[0].second
+                setTextColor(Color.WHITE)
+                textSize = 18f
+                gravity = Gravity.CENTER
+                setBackgroundColor(Color.parseColor("#CC15141F"))
+                setPadding(24, 24, 24, 24)
+            }
+            val cancel = TextView(activity).apply {
+                text = "İptal"
+                setTextColor(Color.parseColor("#A78BFA"))
+                textSize = 14f
+                setPadding(24, 16, 24, 16)
+                setOnClickListener { finish(false) }
+            }
+            val container = FrameLayout(activity).apply {
+                setBackgroundColor(Color.parseColor("#66000000"))
+                addView(label, FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+                addView(cancel, FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.WRAP_CONTENT,
+                    FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END))
+                setOnTouchListener { v, e ->
+                    if (e.actionMasked == MotionEvent.ACTION_DOWN) {
+                        val w = v.width.toFloat().coerceAtLeast(1f)
+                        val h = v.height.toFloat().coerceAtLeast(1f)
+                        save(steps[index].first, e.x / w, e.y / h)
+                        index++
+                        if (index >= steps.size) finish(true) else label.text = steps[index].second
+                    }
+                    true
+                }
+            }
+            val params = WindowManager.LayoutParams(
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.MATCH_PARENT,
+                WindowManager.LayoutParams.TYPE_APPLICATION_PANEL,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT
+            ).apply { token = activity.window.decorView.windowToken }
+            runCatching { wm.addView(container, params) }
+            root = container
+        }
+
+        private fun finish(completed: Boolean) {
+            root?.let { runCatching { wm.removeView(it) } }
+            root = null
+            if (completed) onDone()
+        }
+    }
+}

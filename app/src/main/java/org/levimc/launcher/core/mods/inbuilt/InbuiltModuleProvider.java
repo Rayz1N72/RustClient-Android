@@ -14,6 +14,7 @@ import org.levimc.launcher.core.mods.inbuilt.overlay.InbuiltOverlayManager;
 import org.levimc.launcher.core.mods.inbuilt.overlay.MoreButtonsEditor;
 
 import org.levimc.launcher.core.rustclient.RustClientOverlay;
+import org.levimc.launcher.core.rustclient.RustOverlaySettings;
 import org.levimc.launcher.rust.RustCore;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -545,6 +546,7 @@ public final class InbuiltModuleProvider {
     private static List<UnifiedMod> loadRustCatalogMods(Activity activity, Context stringsContext,
             InbuiltModManager manager, InbuiltOverlayManager overlayManager,
             String groupName, List<UnifiedMod> existing) {
+        RustOverlaySettings.init(activity);
         Set<String> present = new HashSet<>();
         for (UnifiedMod mod : existing) present.add(mod.getId());
         List<RustCore.ModuleDef> catalog = RustCore.INSTANCE.modules();
@@ -626,6 +628,12 @@ public final class InbuiltModuleProvider {
             configs.add(config("background_opacity", ctx.getString(R.string.rust_gui_setting_background_opacity, rustInt(id, "background_opacity", 40)),
                     UnifiedMod.ConfigType.SLIDER_INT, "40", "0", "100", rustSettingString(id, "background_opacity", 40)));
         }
+        if ("ping".equals(id)) {
+            configs.add(config("server_address", "Sunucu adresi (host:port)",
+                    UnifiedMod.ConfigType.TEXT, "", "", "", rustSettingString(id, "server_address", "")));
+            configs.add(config("local_world", "Yerel dünya (ping 'Yerel' gösterir)",
+                    UnifiedMod.ConfigType.TOGGLE, "false", "", "", rustSettingString(id, "local_world", false)));
+        }
 
         UnifiedMod result = new UnifiedMod(id, ctx.getString(nameRes), ctx.getString(descRes), MOD_ID,
                 UnifiedMod.Source.INBUILT, RustCore.INSTANCE.isModuleEnabled(id),
@@ -646,17 +654,15 @@ public final class InbuiltModuleProvider {
     }
 
     private static int rustInt(String modId, String key, int fallback) {
-        Object v = RustCore.INSTANCE.moduleSetting(modId, key, fallback);
-        return v instanceof Number ? ((Number) v).intValue() : fallback;
+        return RustOverlaySettings.getInt(modId, key, fallback);
     }
 
     private static String rustSettingString(String modId, String key, Object fallback) {
-        return String.valueOf(RustCore.INSTANCE.moduleSetting(modId, key, fallback));
+        return RustOverlaySettings.getString(modId, key, String.valueOf(fallback));
     }
 
     private static String rustColorString(String modId, String key, int fallback) {
-        Object v = RustCore.INSTANCE.moduleSetting(modId, key, fallback);
-        int color = v instanceof Number ? ((Number) v).intValue() : parseColor(String.valueOf(v), fallback);
+        int color = RustOverlaySettings.getColor(modId, key, fallback);
         return String.format(java.util.Locale.ROOT, "#%08X", color);
     }
 
@@ -688,6 +694,9 @@ public final class InbuiltModuleProvider {
             case SLIDER_INT: typed = parseInt(value, parseInt(entry.defaultValue, 0)); break;
             default: typed = value; break;
         }
+        // v1.8.65: Java store is the source of truth (always persists). The Rust
+        // allow-list may reject this key; the mirror is best-effort, never required.
+        RustOverlaySettings.set(modId, entry.key, typed);
         RustCore.INSTANCE.setModuleSetting(modId, entry.key, typed);
         if ("scale_percent".equals(entry.key) || "position_x".equals(entry.key) || "position_y".equals(entry.key)) {
             RustCore.HudValue v = rustHudValue(modId);
