@@ -601,7 +601,7 @@ public final class InbuiltModuleProvider {
             configs.add(config("highlight_color", ctx.getString(R.string.rust_gui_setting_highlight_color),
                     UnifiedMod.ConfigType.COLOR, "#FF4CAF50", "", "", rustColorString(id, "highlight_color", 0xFF4CAF50)));
             configs.add(config("show_touch", ctx.getString(R.string.rust_gui_setting_show_touch),
-                    UnifiedMod.ConfigType.TOGGLE, "false", "", "", rustSettingString(id, "show_touch", false)));
+                    UnifiedMod.ConfigType.TOGGLE, "true", "", "", rustSettingString(id, "show_touch", true)));
         } else if ("reach".equals(id)) {
             configs.add(config("decimals", ctx.getString(R.string.rust_gui_setting_decimals, rustInt(id, "decimals", 1)),
                     UnifiedMod.ConfigType.SLIDER_INT, "1", "0", "3", rustSettingString(id, "decimals", 1)));
@@ -625,15 +625,6 @@ public final class InbuiltModuleProvider {
         if ("ping".equals(id) || "coords".equals(id)) {
             configs.add(config("background_opacity", ctx.getString(R.string.rust_gui_setting_background_opacity, rustInt(id, "background_opacity", 40)),
                     UnifiedMod.ConfigType.SLIDER_INT, "40", "0", "100", rustSettingString(id, "background_opacity", 40)));
-        }
-        if (overlayType || hudType) {
-            int[] pos = overlayType ? rustOverlayDefaultPosition(ctx, id) : rustHudPosition(id);
-            int px = rustInt(id, "position_x", pos[0]);
-            int py = rustInt(id, "position_y", pos[1]);
-            configs.add(config("position_x", ctx.getString(R.string.rust_gui_setting_position_x, px),
-                    UnifiedMod.ConfigType.SLIDER_INT, String.valueOf(pos[0]), "0", "4096", String.valueOf(px)));
-            configs.add(config("position_y", ctx.getString(R.string.rust_gui_setting_position_y, py),
-                    UnifiedMod.ConfigType.SLIDER_INT, String.valueOf(pos[1]), "0", "4096", String.valueOf(py)));
         }
 
         UnifiedMod result = new UnifiedMod(id, ctx.getString(nameRes), ctx.getString(descRes), MOD_ID,
@@ -688,23 +679,7 @@ public final class InbuiltModuleProvider {
         return v != null ? Math.round(v.getScale() * 100f) : 100;
     }
 
-    private static int[] rustHudPosition(String id) {
-        RustCore.HudValue v = rustHudValue(id);
-        return new int[]{v != null ? v.getX() : 24, v != null ? v.getY() : 24};
-    }
-
-    private static int[] rustOverlayDefaultPosition(Context ctx, String id) {
-        android.util.DisplayMetrics m = ctx.getResources().getDisplayMetrics();
-        int d = Math.max(1, Math.round(m.density));
-        if ("crosshair".equals(id)) {
-            int side = 144 * d;
-            return new int[]{Math.max(0, (m.widthPixels - side) / 2), Math.max(0, (m.heightPixels - side) / 2)};
-        }
-        int height = 280 * d;
-        return new int[]{18 * d, Math.max(m.heightPixels - height - 28 * d, 24 * d)};
-    }
-
-    /** BUG 4: persist with the correct JSON type, mirror HUD layout keys, flush. */
+            /** BUG 4: persist with the correct JSON type, mirror HUD layout keys, flush. */
     private static void applyRustSetting(String modId, UnifiedMod.ConfigEntry entry, String value) {
         Object typed;
         switch (entry.type) {

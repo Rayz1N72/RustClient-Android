@@ -1,27 +1,43 @@
 {
   "schemaVersion": 1,
-  "headline": "RUST CLIENT v1.8.63",
-  "summary": "HUD görünürlük düzeltmesi: ping/reach/coords ve tüm modüller artık aktif edilince hem oyunda hem HUD düzenleyicide görünüyor.",
+  "headline": "RUST CLIENT v1.8.64",
+  "summary": "Keystrokes dokunmatik varsayılan açık, koordinat eksen anahtarı çalışıyor, Konum X/Y kaldırıldı, HUD düzenleyicide tek tek seçim + boyut/stil paneli.",
   "sections": [
     {
-      "title": "HUD Görünürlük Düzeltmesi",
+      "title": "Keystrokes Dokunmatik",
       "items": [
         {
-          "text": "Kök neden: modül açma/kapama, native HUD-config 'enabled' bayrağıyla eşitlenmiyordu (varsayılan sadece FPS). Artık modül anahtarı esas alınıyor."
+          "text": "'Dokunmatik girişi göster' artık varsayılan olarak açık — telefonla ileri/geri/sağ/sol yapınca hücreler anında vurgulanıyor."
         },
         {
-          "text": "Ping/Reach/Coords aktif edilince veri gelmese bile görünüyor: native '--' placeholder'ı gösteriliyor, gerçek veri gelince otomatik güncelleniyor."
-        },
-        {
-          "text": "HUD düzenleyicide tüm modüller koşulsuz görünür ve sürüklenebilir; dokunarak etkinleştirme artık oyun içine de yansıyor."
+          "text": "Joystick ve zıplama/eğilme bölgeleri genişletildi, ölü bölge büyütüldü; hatalı tetiklemeler azaldı."
         }
       ]
     },
     {
-      "title": "Önceki Sürümden Korunanlar",
+      "title": "Ayar Düzeltmeleri",
       "items": [
         {
-          "text": "v1.8.62'deki 6 hata düzeltmesi ve detaylı modül ayarları (16 dil) aynen korundu."
+          "text": "Koordinat 'eksen etiketlerini göster' anahtarı artık gerçekten çalışıyor (native biçim boşluklu, regex düzeltildi)."
+        },
+        {
+          "text": "Modül ayarlarından gereksiz Konum X/Y kaydırıcıları kaldırıldı — konum HUD düzenleyicide sürükleyerek ayarlanır."
+        }
+      ]
+    },
+    {
+      "title": "HUD Düzenleyici",
+      "items": [
+        {
+          "text": "Bir öğeye dokununca seçim paneli açılıyor: aç/kapat, boyut (%50–200) ve stil (Glass/Outline/Minimal). Sürükleyerek konum değiştiriliyor."
+        }
+      ]
+    },
+    {
+      "title": "Bilinen Kısıt",
+      "items": [
+        {
+          "text": "Ping/Reach/Coords, Bedrock bu verileri launcher'a sağlamadığında '--' gösterir. Modül aktiftir ve gerçek veri geldiğinde otomatik güncellenir; uydurma değer basılmaz."
         }
       ]
     }

@@ -272,7 +272,7 @@ class RustClientOverlay(
             backgroundOpacity = int("background_opacity", 40).coerceIn(0, 100),
             textOpacity = int("text_opacity", 100).coerceIn(10, 100),
             highlightColor = color("highlight_color", if (crosshair) Color.WHITE else Color.parseColor("#4CAF50")),
-            showTouch = bool("show_touch", false)
+            showTouch = bool("show_touch", true)
         )
     }
 
@@ -345,8 +345,8 @@ class RustClientOverlay(
                     MotionEvent.ACTION_UP -> {
                         val moved = Math.abs(params.x - startX) > dp(6f) ||
                             Math.abs(params.y - startY) > dp(6f)
-                        if (!moved && !enabled) {
-                            RustCore.setModuleEnabled(value.id, true)
+                        if (!moved) {
+                            showHudItemEditor(value.id, value.label, true)
                         } else {
                             RustCore.setHudElement(
                                 value.id, params.x, params.y,
@@ -433,12 +433,7 @@ class RustClientOverlay(
                         RustCore.setHudElement(id, markerParams.x, markerParams.y, 100, "glass")
                         RustCore.save()
                     } else {
-                        val enable = !RustCore.isModuleEnabled(id)
-                        RustCore.setModuleEnabled(id, enable)
-                        runCatching {
-                            InbuiltModManager.getInstance(activity).setInbuiltModEnabled(id, enable)
-                            overlayManager?.handleModToggle(id, enable)
-                        }
+                        showHudItemEditor(id, label, false)
                     }
                     refreshModuleOverlays()
                     onHudConfigChanged()
@@ -552,7 +547,7 @@ class RustClientOverlay(
                     .getOrDefault(m.value)
             }
             "coords" -> if (coordsAxisLabels) raw
-                else raw.replace(Regex("(?i)\\b[xyz]\\s*[:=]\\s*"), "")
+                else raw.replace(Regex("(?i)\\b[xyz]\\s+"), "")
             else -> raw
         }
     }
@@ -575,16 +570,17 @@ class RustClientOverlay(
                 if (event.actionMasked == MotionEvent.ACTION_POINTER_UP && i == event.actionIndex) continue
                 val x = event.getX(i)
                 val y = event.getY(i)
-                if (x < w * 0.38f && y > h * 0.52f) {
-                    val dx = x - w * 0.17f
-                    val dy = y - h * 0.76f
-                    val dead = w * 0.035f
+                if (x < w * 0.50f && y > h * 0.35f) {
+                    val dx = x - w * 0.22f
+                    val dy = y - h * 0.75f
+                    val dead = w * 0.06f
                     if (dy < -dead) touchKeys.add(KeyEvent.KEYCODE_W)
                     if (dy > dead) touchKeys.add(KeyEvent.KEYCODE_S)
                     if (dx < -dead) touchKeys.add(KeyEvent.KEYCODE_A)
                     if (dx > dead) touchKeys.add(KeyEvent.KEYCODE_D)
-                } else if (x > w * 0.72f && y > h * 0.5f) {
-                    if (y > h * 0.82f) touchKeys.add(KeyEvent.KEYCODE_SHIFT_LEFT)
+                }
+                if (x > w * 0.60f && y > h * 0.45f) {
+                    if (y > h * 0.80f) touchKeys.add(KeyEvent.KEYCODE_SHIFT_LEFT)
                     else touchKeys.add(KeyEvent.KEYCODE_SPACE)
                 }
             }
@@ -596,6 +592,75 @@ class RustClientOverlay(
             pressedKeys.addAll(merged)
             keystrokesView?.configure(settings, pressedKeys)
         }
+    }
+
+    /** v1.8.64: per-item HUD editor. Tap an item to enable/disable it and set
+     *  its size (scale) and style; drag it to move. */
+    private fun showHudItemEditor(id: String, label: String, isHudElement: Boolean) {
+        val pad = dp(16f)
+        val box = android.widget.LinearLayout(activity).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(pad, pad, pad, pad)
+        }
+        val enabledCheck = android.widget.CheckBox(activity).apply {
+            text = label
+            isChecked = RustCore.isModuleEnabled(id)
+        }
+        box.addView(enabledCheck)
+        var scale = 100
+        var style = "glass"
+        if (isHudElement) {
+            val current = RustCore.hudSnapshot().firstOrNull { it.id == id }
+            if (current != null) {
+                scale = (current.scale * 100).toInt().coerceIn(50, 200)
+                style = current.style
+            }
+            val scaleLabel = TextView(activity).apply {
+                text = activity.getString(org.levimc.launcher.R.string.rust_gui_hud_scale, scale)
+            }
+            box.addView(scaleLabel)
+            box.addView(android.widget.SeekBar(activity).apply {
+                max = 150
+                progress = scale - 50
+                setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
+                    override fun onProgressChanged(sb: android.widget.SeekBar?, p: Int, fromUser: Boolean) {
+                        scale = p + 50
+                        scaleLabel.text = activity.getString(org.levimc.launcher.R.string.rust_gui_hud_scale, scale)
+                    }
+                    override fun onStartTrackingTouch(sb: android.widget.SeekBar?) {}
+                    override fun onStopTrackingTouch(sb: android.widget.SeekBar?) {}
+                })
+            })
+            val row = android.widget.LinearLayout(activity).apply {
+                orientation = android.widget.LinearLayout.HORIZONTAL
+            }
+            listOf(
+                "glass" to org.levimc.launcher.R.string.rust_gui_style_glass,
+                "outline" to org.levimc.launcher.R.string.rust_gui_style_outline,
+                "minimal" to org.levimc.launcher.R.string.rust_gui_style_minimal
+            ).forEach { pair ->
+                row.addView(android.widget.Button(activity).apply {
+                    text = activity.getString(pair.second)
+                    setOnClickListener { style = pair.first }
+                })
+            }
+            box.addView(row)
+        }
+        android.app.AlertDialog.Builder(activity)
+            .setTitle(label)
+            .setView(android.widget.ScrollView(activity).apply { addView(box) })
+            .setPositiveButton(android.R.string.ok) { _, _ ->
+                RustCore.setModuleEnabled(id, enabledCheck.isChecked)
+                if (isHudElement) {
+                    val v = RustCore.hudSnapshot().firstOrNull { it.id == id }
+                    RustCore.setHudElement(id, v?.x ?: dp(24f), v?.y ?: dp(24f), scale, style)
+                }
+                RustCore.save()
+                refreshModuleOverlays()
+                onHudConfigChanged()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun hudBackground(style: String, moduleId: String): GradientDrawable = GradientDrawable().apply {
